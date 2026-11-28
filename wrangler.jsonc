@@ -10,7 +10,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  "triggers": { "crons": ["*/5 * * * *", "0 15 * * 1"] },
+  "triggers": { "crons": ["*/5 * * * *", "0 15 * * 1", "0 3 * * *"] },
   "d1_databases": [{ "binding": "DB", "database_name": "bci-jobs", "migrations_dir": "worker/migrations" }],
   "r2_buckets": [{ "binding": "SNAPSHOTS", "bucket_name": "bci-jobs-data" }],
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["weekly@bci.jobs"] }],
@@ -26,7 +26,7 @@
       "name": "bci-jobs",
       "workers_dev": false,
       "routes": [{ "pattern": "bci.jobs", "custom_domain": true }],
-      "triggers": { "crons": ["*/5 * * * *", "0 15 * * 1"] },
+      "triggers": { "crons": ["*/5 * * * *", "0 15 * * 1", "0 3 * * *"] },
       "d1_databases": [{ "binding": "DB", "database_name": "bci-jobs", "migrations_dir": "worker/migrations" }],
       "r2_buckets": [{ "binding": "SNAPSHOTS", "bucket_name": "bci-jobs-data" }],
       "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["weekly@bci.jobs"] }],

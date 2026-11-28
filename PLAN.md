@@ -82,7 +82,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Waiting on: the sending domain onboarded on Cloudflare (owner).
   - Done when: `pnpm exec vitest run tests/collector/subscribe.test.ts tests/collector/digest.test.ts`
   - Scope: `src/adapters/subscribe.ts`, `worker/subscribe.ts`, `worker/digest.ts`
-- [ ] 23. F. Agent surface and the dataset files
+- [x] 23. F. Agent surface and the dataset files
   - Problem: agents should read the board without scraping it: /roles.json, a JSON and a markdown twin per role, /llms.txt, and the events and roles dataset (CC BY 4.0) rebuilt nightly into R2 and served from the site.
   - Done when: `pnpm exec vitest run tests/collector/surface.test.ts`
   - Scope: `worker/surface.ts`, `src/pages/`

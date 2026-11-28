@@ -2,6 +2,8 @@ import { isRoleAddress } from "../src/core/address.ts";
 import { textOrNullField } from "../src/core/door.ts";
 import { type Database, rowFields } from "./database.ts";
 import { type ObjectStore } from "./object-store.ts";
+import { DATASET_PATHS, DATASET_LICENSE, DATASET_LICENSE_URL, licenseText } from "../src/core/surface.ts";
+import { DATASET_KEYS } from "./datasets.ts";
 import { readPointer } from "./pointer.ts";
 import { CONFIRM_PATH, SUBSCRIBE_PATH, UNSUBSCRIBE_PATH, handleConfirm, handleSubscribe, handleUnsubscribe, type MailEnvironment } from "./subscribe.ts";
 
@@ -30,10 +32,37 @@ async function snapshotResponse(env: ServeEnvironment): Promise<Response> {
   return new Response(body, { headers: { "content-type": "application/json", "cache-control": "no-store", [SNAPSHOT_KEY_HEADER]: pointer.snapshotKey } });
 }
 
+const DATASET_ROUTES: Readonly<Record<string, { key: string; type: string }>> = {
+  [DATASET_PATHS.roles]: { key: DATASET_KEYS.roles, type: "application/json" },
+  [DATASET_PATHS.events]: { key: DATASET_KEYS.events, type: "application/x-ndjson" },
+};
+
+function openDataHeaders(type: string): Record<string, string> {
+  return { "content-type": `${type}; charset=utf-8`, "cache-control": "public, max-age=3600", "access-control-allow-origin": "*", "x-license": DATASET_LICENSE, link: `<${DATASET_LICENSE_URL}>; rel="license"` };
+}
+
+async function datasetResponse(env: ServeEnvironment, path: string): Promise<Response | null> {
+  if (path === DATASET_PATHS.license) {
+    return new Response(licenseText(), { headers: openDataHeaders("text/plain") });
+  }
+  const route = DATASET_ROUTES[path];
+  if (route === undefined) {
+    return null;
+  }
+  const body = await env.store.get(route.key);
+  return body === null ? new Response("This file has not been built yet. It is rebuilt nightly.", { status: 404, headers: { "cache-control": "no-store" } }) : new Response(body, { headers: openDataHeaders(route.type) });
+}
+
 export async function handleRequest(request: Request, env: ServeEnvironment): Promise<Response> {
   const url = new URL(request.url);
   if (url.pathname === SNAPSHOT_PATH) {
     return snapshotResponse(env);
+  }
+  if (url.pathname.startsWith("/data/") && (request.method === "GET" || request.method === "HEAD")) {
+    const dataset = await datasetResponse(env, url.pathname);
+    if (dataset !== null) {
+      return dataset;
+    }
   }
   const mailRoute = url.pathname === SUBSCRIBE_PATH ? handleSubscribe : url.pathname === CONFIRM_PATH ? handleConfirm : url.pathname === UNSUBSCRIBE_PATH ? handleUnsubscribe : null;
   if (mailRoute !== null) {

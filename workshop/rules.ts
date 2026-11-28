@@ -89,8 +89,14 @@ export function wiringViolations(inputs: {
   readonly claudeSettings: string | undefined;
   readonly hooksPath: string | undefined;
   readonly inCi: boolean;
+  readonly crons?: readonly string[];
 }): Violation[] {
   const found: Violation[] = [];
+  for (const cron of inputs.crons ?? []) {
+    if ((inputs.wranglerConfig ?? "").split(`"${cron}"`).length - 1 < 2) {
+      found.push({ file: "wrangler.jsonc", message: `The schedule "${cron}" must be in the triggers of both the default and the production configuration, or the job it names never runs there.` });
+    }
+  }
   if (!inputs.preCommit?.includes("pnpm check")) {
     found.push({ file: ".githooks/pre-commit", message: "The commit hook must run `pnpm check`." });
   }

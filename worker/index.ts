@@ -9,7 +9,8 @@ import { confirmLive } from "./live.ts";
 import { sendDigests } from "./digest.ts";
 import { isBucket, storeFromBucket } from "./object-store.ts";
 import { isEmailSender, isLimiter } from "./outgoing.ts";
-import { DIGEST_CRON } from "./schedule.ts";
+import { buildDatasets } from "./datasets.ts";
+import { DATASET_CRON, DIGEST_CRON } from "./schedule.ts";
 import { makeClient, postRequest } from "./runtime.ts";
 import { handleRequest, type ServeEnvironment } from "./serve.ts";
 
@@ -45,6 +46,11 @@ export default {
   },
   scheduled(controller: ScheduledController, env: Env, context: ExecutionContext): void {
     const at = new Date(controller.scheduledTime).toISOString();
+    if (controller.cron === DATASET_CRON) {
+      const { db, store } = serveEnvironment(env);
+      context.waitUntil(buildDatasets(db, store, parseCatalogue(catalogueFile), at));
+      return;
+    }
     if (controller.cron === DIGEST_CRON) {
       const { mail } = serveEnvironment(env);
       const digestFlag: string = env.DIGEST_ENABLED;

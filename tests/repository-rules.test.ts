@@ -108,6 +108,9 @@ describe("the three wires are checked", () => {
   test("each missing wire is refused with the file to fix", () => {
     expect(wiringViolations({ ...good, preCommit: undefined })[0]?.file).toBe(".githooks/pre-commit");
     expect(wiringViolations({ ...good, wranglerConfig: '"command": "pnpm build"' })[0]?.file).toBe("wrangler.jsonc");
+    const scheduled = { ...good, crons: ["0 3 * * *"] };
+    expect(wiringViolations({ ...scheduled, wranglerConfig: `${good.wranglerConfig} "0 3 * * *" "0 3 * * *"` })).toEqual([]);
+    expect(wiringViolations({ ...scheduled, wranglerConfig: `${good.wranglerConfig} "0 3 * * *"` })[0]?.message).toContain("both the default and the production");
     expect(wiringViolations({ ...good, claudeSettings: "{}" })[0]?.file).toBe(".claude/settings.json");
     expect(wiringViolations({ ...good, hooksPath: "" })[0]?.message).toContain("core.hooksPath");
   });
