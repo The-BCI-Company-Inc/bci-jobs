@@ -5,9 +5,9 @@ import { DATASET_PATHS, llmsText, licenseText, roleJson, roleMarkdown, roleRecor
 import { type Database } from "../../worker/database.ts";
 import { DATASET_KEYS, buildDatasets } from "../../worker/datasets.ts";
 import { recordEvent } from "../../worker/events.ts";
-import { type ObjectStore } from "../../worker/object-store.ts";
 import { handleRequest } from "../../worker/serve.ts";
 import { openLocalDatabase, type LocalDatabase } from "../../workshop/local-database.ts";
+import { memoryStore } from "./memory-store.ts";
 
 const SCHEME = "https";
 const ORIGIN = `${SCHEME}://bci.jobs`;
@@ -90,11 +90,6 @@ describe("what an agent is told", () => {
 let local: LocalDatabase;
 let db: Database;
 const catalogue: CatalogueEntry[] = [{ id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" }];
-
-function memoryStore(): ObjectStore & { readonly keys: () => string[] } {
-  const objects = new Map<string, string>();
-  return { put: (key, body) => Promise.resolve(objects.set(key, body)), get: (key) => Promise.resolve(objects.get(key) ?? null), keys: () => [...objects.keys()] };
-}
 
 beforeAll(async () => {
   local = await openLocalDatabase("surface");

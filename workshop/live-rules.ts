@@ -1,6 +1,15 @@
 export const LIVE_P95_SECONDS = 900;
 export const MIN_TRIALS_FOR_P95 = 20;
 
+export const BEACON_HOST = "static.cloudflareinsights.com";
+
+export interface PageHeaders {
+  readonly path: string;
+  readonly cacheControl: string | null;
+  readonly contentSecurityPolicy: string | null;
+  readonly hasBeacon: boolean;
+}
+
 export interface LiveObservation {
   readonly origin: string;
   readonly snapshotStatus: number;
@@ -12,6 +21,7 @@ export interface LiveObservation {
   readonly samplePageStatus: number | null;
   readonly closedPageStatus: number | null;
   readonly answers: readonly { readonly path: string; readonly status: number; readonly expected: number }[];
+  readonly pages: readonly PageHeaders[];
   readonly www: { readonly status: number; readonly location: string | null } | null;
   readonly sitemapLocations: number;
   readonly budgetBytes: number;
@@ -50,6 +60,17 @@ export function liveFindings(seen: LiveObservation): string[] {
   for (const answer of seen.answers) {
     if (answer.status !== answer.expected) {
       found.push(`${seen.origin}${answer.path} answered ${answer.status} to a browser, not ${answer.expected}.`);
+    }
+  }
+  for (const page of seen.pages) {
+    if (page.cacheControl?.includes("no-transform") === true) {
+      found.push(`${seen.origin}${page.path} says Cache-Control: no-transform, so Cloudflare may not add its Web Analytics beacon.`);
+    }
+    if (page.contentSecurityPolicy !== null && !page.contentSecurityPolicy.includes(BEACON_HOST)) {
+      found.push(`${seen.origin}${page.path} sets a content policy that does not allow ${BEACON_HOST}, so the Web Analytics beacon is blocked.`);
+    }
+    if (!page.hasBeacon) {
+      found.push(`${seen.origin}${page.path} carries no Web Analytics beacon (${BEACON_HOST}).`);
     }
   }
   if (seen.www !== null && (seen.www.status !== 301 || seen.www.location !== `${seen.origin}/`)) {

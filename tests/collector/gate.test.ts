@@ -7,11 +7,11 @@ import { type Database } from "../../worker/database.ts";
 import { listEvents } from "../../worker/events.ts";
 import { publishHeld } from "../../worker/gate.ts";
 import { planSource } from "../../worker/lifecycle.ts";
-import { type ObjectStore } from "../../worker/object-store.ts";
 import { readPointer } from "../../worker/pointer.ts";
 import { publishSnapshot } from "../../worker/snapshot.ts";
 import { applyPlan, readOrganisationRoles, readTakenSlugs } from "../../worker/store.ts";
 import { openLocalDatabase, type LocalDatabase } from "../../workshop/local-database.ts";
+import { memoryStore } from "./memory-store.ts";
 
 const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" };
 const catalogue = [organisation];
@@ -33,15 +33,6 @@ function posting(index: number, change: Partial<Posting> = {}): Posting {
 
 function feed(count: number): Posting[] {
   return Array.from({ length: count }, (_, index) => posting(index));
-}
-
-function memoryStore(): ObjectStore & { readonly keys: () => string[] } {
-  const objects = new Map<string, string>();
-  return {
-    put: (key, body) => Promise.resolve(objects.set(key, body)),
-    get: (key) => Promise.resolve(objects.get(key) ?? null),
-    keys: () => [...objects.keys()],
-  };
 }
 
 let local: LocalDatabase;

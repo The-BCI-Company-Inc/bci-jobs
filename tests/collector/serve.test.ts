@@ -10,11 +10,12 @@ import { DATASET_KEYS } from "../../worker/datasets.ts";
 import { requestBuild } from "../../worker/deploy-hook.ts";
 import { listEvents, recordEvent } from "../../worker/events.ts";
 import { confirmLive } from "../../worker/live.ts";
-import { type ObjectStore } from "../../worker/object-store.ts";
 import { readPointer } from "../../worker/pointer.ts";
 import { handleRequest } from "../../worker/serve.ts";
 import { readOrganisationRoles } from "../../worker/store.ts";
 import { openLocalDatabase, type LocalDatabase } from "../../workshop/local-database.ts";
+import { type ObjectStore } from "../../worker/object-store.ts";
+import { memoryStore } from "./memory-store.ts";
 
 const SCHEME = "https";
 const HOOK = `${SCHEME}://example.com/hook`;
@@ -67,15 +68,6 @@ function listUrl(organisation: CatalogueEntry): string {
 
 function detailUrl(index: number): string {
   return `${vendorOrigin("greenhouse", "acme")}/v1/boards/acme/jobs/${7000 + index}`;
-}
-
-function memoryStore(): ObjectStore & { readonly keys: () => string[] } {
-  const objects = new Map<string, string>();
-  return {
-    put: (key, body) => Promise.resolve(objects.set(key, body)),
-    get: (key) => Promise.resolve(objects.get(key) ?? null),
-    keys: () => [...objects.keys()],
-  };
 }
 
 let local: LocalDatabase;
