@@ -10,6 +10,8 @@ interface Step {
 const steps: readonly Step[] = [
   { name: "types (core, no platform)", command: "pnpm", args: ["exec", "tsc", "-p", "src/core", "--noEmit"], build: false },
   { name: "types", command: "pnpm", args: ["exec", "tsc", "--noEmit"], build: false },
+  { name: "cloudflare types from wrangler.jsonc", command: "pnpm", args: ["exec", "wrangler", "types", "--strict-vars=false"], build: false },
+  { name: "types (worker)", command: "pnpm", args: ["exec", "tsc", "-p", "worker", "--noEmit"], build: false },
   { name: "lint (rules the repository refuses)", command: "pnpm", args: ["exec", "eslint", ".", "--max-warnings", "0"], build: false },
   { name: "generated files match their source", command: "node", args: ["workshop/generate.ts", "--check"], build: false },
   { name: "parts, names and wiring", command: "node", args: ["workshop/check-repository.ts"], build: false },

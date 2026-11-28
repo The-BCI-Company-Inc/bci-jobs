@@ -109,7 +109,7 @@ const sourceRules = {
 const astroTemplatesAreTypedByAstroCheck = { "@typescript-eslint/no-unsafe-return": "off" };
 
 export default tseslint.config(
-  { ignores: ["node_modules/**", "dist/**", ".astro/**", "eslint.config.mjs", ".scratch/**", "docs/pictures/**"] },
+  { ignores: ["node_modules/**", "dist/**", ".astro/**", ".wrangler/**", "eslint.config.mjs", ".scratch/**", "docs/pictures/**", "worker-configuration.d.ts"] },
   { linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: "error" } },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
@@ -154,7 +154,7 @@ export default tseslint.config(
     rules: { "no-restricted-syntax": syntaxRules({ allowEnvironment: true }) },
   },
   {
-    files: ["src/browser/load-roles.ts"],
+    files: ["src/browser/load-roles.ts", "worker/index.ts"],
     rules: {
       "no-restricted-globals": ["error", ...restrictedGlobals(true)],
       "no-restricted-properties": ["error", ...restrictedProperties(true)],

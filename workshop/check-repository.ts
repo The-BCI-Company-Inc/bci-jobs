@@ -33,7 +33,7 @@ for (const file of sourceFiles) {
 
 const hashes = forbiddenHashes();
 const textFiles = [
-  ...listFiles(".", (path) => /\.(ts|astro|json|md|css|yml|yaml|html|mjs|txt)$/.test(path) && !/(^|\/)(node_modules|dist|\.astro|\.git|\.scratch)\//.test(path) && !path.endsWith("pnpm-lock.yaml") && !path.endsWith("forbidden-words.json")),
+  ...listFiles(".", (path) => /\.(ts|astro|json|md|css|yml|yaml|html|mjs|txt)$/.test(path) && !/(^|\/)(node_modules|dist|\.astro|\.git|\.scratch|\.wrangler)\//.test(path) && !path.endsWith("pnpm-lock.yaml") && !path.endsWith("forbidden-words.json") && !path.endsWith("worker-configuration.d.ts")),
 ];
 for (const file of textFiles) {
   found.push(...identityViolations(file, readText(file), hashes));

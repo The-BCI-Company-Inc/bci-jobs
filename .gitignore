@@ -6,3 +6,4 @@ dist
 *.tsbuildinfo
 .scratch
 .vitest
+worker-configuration.d.ts

@@ -70,6 +70,15 @@
       ]
     },
     {
+      "name": "worker",
+      "path": "worker",
+      "holds": "What runs on Cloudflare's side, with no page: the cron collector's skeleton, the local database schema (roles, events, the published snapshot pointer) and the typed reads and writes over it. Platform-free except its entry file, which gets Cloudflare's types.",
+      "uses": [
+        "core"
+      ],
+      "packages": []
+    },
+    {
       "name": "config",
       "path": ".",
       "holds": "The build and test tool settings at the root of the repository.",
@@ -94,11 +103,13 @@
         "browser",
         "site",
         "pages",
-        "config"
+        "config",
+        "worker"
       ],
       "packages": [
         "node:*",
-        "typescript"
+        "typescript",
+        "wrangler"
       ]
     },
     {
@@ -113,12 +124,14 @@
         "site",
         "pages",
         "config",
-        "workshop"
+        "workshop",
+        "worker"
       ],
       "packages": [
         "vitest",
         "eslint",
-        "node:*"
+        "node:*",
+        "wrangler"
       ]
     }
   ],

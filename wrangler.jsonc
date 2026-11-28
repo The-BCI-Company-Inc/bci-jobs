@@ -1,19 +1,25 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "bci-jobs-local",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-28",
   "workers_dev": false,
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "bci-jobs", "migrations_dir": "worker/migrations" }],
+  "vars": { "ENVIRONMENT": "development" },
   "build": { "command": "pnpm build" },
   "env": {
     "production": {
       "name": "bci-jobs",
       "workers_dev": false,
       "routes": [{ "pattern": "bci.jobs", "custom_domain": true }],
+      "d1_databases": [{ "binding": "DB", "database_name": "bci-jobs", "migrations_dir": "worker/migrations" }],
       "vars": { "ENVIRONMENT": "production" },
       "build": { "command": "pnpm check && pnpm build:production" }
     }

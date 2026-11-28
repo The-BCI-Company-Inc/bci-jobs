@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
 export const repositoryRoot = join(import.meta.dirname, "..");
@@ -34,4 +34,8 @@ export function readBytes(path: string): Uint8Array | undefined {
 
 export function writeText(path: string, content: string): void {
   writeFileSync(join(repositoryRoot, path), content);
+}
+
+export function removeDirectory(path: string): void {
+  rmSync(join(repositoryRoot, path), { recursive: true, force: true });
 }
