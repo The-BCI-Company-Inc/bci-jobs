@@ -14,4 +14,5 @@ Each line here is a gap. When a check can hold it, write the check and delete th
 - Roles reach the site only through `src/data/source.ts`. The data system replaces that one module; do not design the data model here.
 - Sending is an act in the owner's name. `src/adapters/subscribe.ts` returns success locally and sends nothing. Do not add a send call, a stored address or a third-party request.
 - Every visible change is looked at in a browser of your own at 1280 px and 390 px, beside the prototype, before it is handed back. Green checks say the parts work, not that the whole is right.
-- The role page's header facts and section layout are not decided (PLAN.md step 14). Do not add a facts table, listed or confirmed lines, a second Apply or a small Apply in the bar until the decided layout arrives.
+- The role page's header facts and section layout are not decided (PLAN.md step 14). Do not add a facts table, listed or confirmed lines, a footnote, a second Apply or a small Apply in the bar until the decided layout arrives. The top bar holds only the back link; do not bring back position or previous and next.
+- A fixture's drawn text is marked `drawn: true` and never labelled on the page; the production build (`VERCEL_ENV=production`) refuses any role that carries it. Keep real descriptions out of the fixtures.

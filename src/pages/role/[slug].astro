@@ -8,18 +8,19 @@ import { roleMeta, similarRoles } from "../../core/pages.ts";
 
 export function getStaticPaths(): { params: { slug: string }; props: Props }[] {
   const roles = loadRoles();
-  return roles.map((role) => ({ params: { slug: role.slug }, props: { role, alike: similarRoles(role, roles, 3) } }));
+  return roles.map((role) => ({ params: { slug: role.slug }, props: { role, alike: similarRoles(role, roles, 3), openCount: roles.filter(isOpen).length } }));
 }
 
 interface Props {
   readonly role: Role;
   readonly alike: readonly Role[];
+  readonly openCount: number;
 }
 
-const { role, alike } = Astro.props;
+const { role, alike, openCount } = Astro.props;
 ---
-<Layout meta={roleMeta(role)} path={roleAddress(role.slug)} imagePath={`/og/role/${role.slug}.png`} indexable={isOpen(role)} preloadRoles={isOpen(role)}>
-  <RoleView role={role} alike={alike} />
+<Layout meta={roleMeta(role)} path={roleAddress(role.slug)} imagePath={`/og/role/${role.slug}.png`} indexable={isOpen(role)}>
+  <RoleView role={role} alike={alike} openCount={openCount} />
   <script>
     import "../../browser/role-page.ts";
   </script>

@@ -1,55 +1,59 @@
 ---
+import { roleAddress } from "../core/address.ts";
 import { formatShortDate } from "../core/dates.ts";
 import { parseDescription } from "../core/describe.ts";
 import { placeText } from "../core/places.ts";
-import { rowHtml } from "../core/markup.ts";
 import { isOpen, listedRole, type Role } from "../core/role.ts";
 
 interface Props {
   readonly role: Role;
   readonly alike: readonly Role[];
+  readonly openCount: number;
 }
 
-const { role, alike } = Astro.props;
+const { role, alike, openCount } = Astro.props;
 const open = isOpen(role);
-const eyebrow = role.lab === null ? role.employer : `${role.employer} · ${role.lab}`;
+const eyebrow = (other: Role): string => (other.lab === null ? other.employer : `${other.employer} · ${other.lab}`);
 const blocks = role.description === null ? [] : parseDescription(role.description.text);
-const similarRows = alike.map((other) => rowHtml(listedRole(other), false, "")).join("");
 ---
-<section class="view role" id="viewRole" aria-label="Role" data-role-id={role.id}>
+<section class="view role" id="viewRole" aria-label="Role">
   <div class="role-top">
     <a class="back" id="backLink" href="/">← Jobs</a>
-    <span class="pos" id="pos" hidden>
-      <a class="step" id="prevBtn" aria-label="Previous role" aria-disabled="true">‹</a>
-      <span id="posText"></span>
-      <a class="step" id="nextBtn" aria-label="Next role" aria-disabled="true">›</a>
-    </span>
   </div>
   <div class="role-title">
-    <div class="eb">{eyebrow}</div>
+    <div class="eb">{eyebrow(role)}</div>
     <h1>{role.title}</h1>
     <div class="pl">{placeText(listedRole(role))}</div>
   </div>
   {role.drawn ? <p class="drawn">Drawn example, not a real posting.</p> : null}
-  {open ? null : <p class="notice">This role closed on {formatShortDate(role.closedOn ?? role.listedOn)} and is no longer open.</p>}
+  {open ? null : <p class="notice">This role closed on {formatShortDate(role.closedOn ?? role.listedOn)}.</p>}
   {open ? (
     <div class="apply">
       <a class="btn btn-primary" data-apply href={role.applyUrl} target="_blank" rel="noopener noreferrer">Apply at {role.employer} ↗</a>
-      <p>Opens {role.employer}’s own page. BCI.JOBS does not take applications.</p>
     </div>
   ) : null}
   {blocks.length > 0 ? (
     <div class="desc">
-      {role.description?.drawn === true ? <p class="drawn" style="text-align:left;margin:30px 0 0">Description: drawn text for this design. The real one is the employer’s own.</p> : null}
       {blocks.map((block) =>
         block.kind === "heading" ? <h2>{block.text}</h2> : block.kind === "paragraph" ? <p>{block.text}</p> : <ul>{block.items.map((item) => <li>{item}</li>)}</ul>,
       )}
     </div>
   ) : null}
-  {open ? null : (
-    <div class="alike">
-      <h2>Open roles like it</h2>
-      <div class="list" set:html={similarRows}></div>
-    </div>
-  )}
+  {alike.length > 0 ? (
+    <section class="related" aria-labelledby="moreTitle">
+      <div class="more-head">
+        <h2 id="moreTitle">More roles like this</h2>
+        <a href="/">All {openCount} roles →</a>
+      </div>
+      <div class="cards">
+        {alike.map((other) => (
+          <a class="card" href={roleAddress(other.slug)}>
+            <span class="eb">{eyebrow(other)}</span>
+            <span class="ti">{other.title}</span>
+            <span class="pl">{placeText(listedRole(other))}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ) : null}
 </section>

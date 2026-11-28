@@ -1,8 +1,14 @@
 import { parseRoleFile } from "../core/parse.ts";
+import { refuseDrawn } from "../core/production.ts";
 import { type Role } from "../core/role.ts";
+import { readEnvironment } from "./environment.ts";
 import { readRepositoryText } from "./files.ts";
 
-export function loadRoles(): readonly Role[] {
+export function loadRoles(environment: (name: string) => string | undefined = readEnvironment): readonly Role[] {
   const raw: unknown = JSON.parse(readRepositoryText("fixtures/roles.json"));
-  return parseRoleFile(raw);
+  const roles = parseRoleFile(raw);
+  if (environment("VERCEL_ENV") === "production") {
+    refuseDrawn(roles);
+  }
+  return roles;
 }

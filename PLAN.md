@@ -70,8 +70,9 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Done when: `node workshop/check-observability.ts`
   - Scope: `src/pages/status.astro`, `workshop/`
 - [ ] 14. Role page: header facts and section layout
-  - Problem: the role page's header facts (what the role is, when it was listed and confirmed, where it was found), its section layout and the place of Apply and the sticky bar's small Apply are not decided; board 11 is being redrawn on a real posting.
-  - Built today: the route, the data wiring, the closed state, the sticky back, position and previous/next bar, a centred title block (employer in small capitals, role 28 px semibold, place 15 px grey), one Apply, and the description as sanitized text in a plain 680 px column. No facts table.
+  - Problem: the role page's header facts (what the role is, where it was found) and its section layout are not decided; board 11 is being redrawn on a real posting.
+  - Decided: the top bar carries only the back link (no position, no previous or next, no stepping keys); no footnote and no listed or confirmed line; one Apply; "More roles like this" at the foot (three newest roles sharing the role's modality, else its function, three cards side by side, sideways scroll with the next peeking on a phone, "All N roles" at the right of the heading); a drawn description carries `drawn: true` in the fixture and the production build refuses any role with it.
+  - Built today: the route, the data wiring, the closed state, the back-only sticky bar, a centred title block (employer in small capitals, role 28 px semibold, place 15 px grey), one Apply, the description as sanitized text in a plain 680 px column, the More roles cards. No facts table.
   - Waiting on: the decided layout from the lead, after board 11.
   - Done when: `pnpm exec vitest run tests/role-page.test.ts`
   - Scope: `src/site/RoleView.astro`, `src/site/styles/site.css`, `src/browser/role-page.ts`

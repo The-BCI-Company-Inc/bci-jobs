@@ -19,6 +19,7 @@ const mineOnly = [
   "mine-role-closed",
   "mine-role-sticky-bar",
   "mine-phone-role-long",
+  "mine-phone-role-more",
   "mine-phone-role-closed",
 ];
 

@@ -1,7 +1,7 @@
 import { formatShortDate } from "./dates.ts";
 import { placeText } from "./places.ts";
 import { LIST_DESCRIPTION, LIST_TITLE, SITE_NAME } from "./site.ts";
-import { isOpen, listedRole, type Role } from "./role.ts";
+import { NOT_STATED, isOpen, listedRole, type Role } from "./role.ts";
 
 export interface PageMeta {
   readonly title: string;
@@ -40,9 +40,13 @@ export function roleMeta(role: Role): PageMeta {
   };
 }
 
+function newestFirst(roles: readonly Role[]): Role[] {
+  return [...roles].sort((a, b) => (a.listedOn < b.listedOn ? 1 : a.listedOn > b.listedOn ? -1 : 0));
+}
+
 export function similarRoles(role: Role, roles: readonly Role[], limit: number): Role[] {
-  return roles
-    .filter((other) => other.id !== role.id && isOpen(other) && other.fn === role.fn)
-    .sort((a, b) => (a.listedOn < b.listedOn ? 1 : a.listedOn > b.listedOn ? -1 : 0))
-    .slice(0, limit);
+  const candidates = roles.filter((other) => other.id !== role.id && isOpen(other));
+  const sameModality = role.modality === NOT_STATED ? [] : newestFirst(candidates.filter((other) => other.modality === role.modality));
+  const sameFunction = newestFirst(candidates.filter((other) => other.fn === role.fn && !sameModality.includes(other)));
+  return [...sameModality, ...sameFunction].slice(0, limit);
 }
