@@ -416,6 +416,32 @@
       "admission": "registry",
       "window": "full",
       "cadence": "daily"
+    },
+    {
+      "id": "jobs-ac-uk",
+      "name": "jobs.ac.uk",
+      "country": "UK",
+      "segment": "academic",
+      "site": "jobs.ac.uk",
+      "vendor": "jsonld",
+      "token": "jobs-ac-uk",
+      "kind": "academic",
+      "admission": "registry",
+      "window": "full",
+      "cadence": "daily"
+    },
+    {
+      "id": "academictransfer",
+      "name": "AcademicTransfer",
+      "country": "Netherlands",
+      "segment": "academic",
+      "site": "academictransfer.com",
+      "vendor": "jsonld",
+      "token": "academictransfer",
+      "kind": "academic",
+      "admission": "registry",
+      "window": "full",
+      "cadence": "daily"
     }
   ],
   "documentedApis": {

@@ -41,7 +41,7 @@ function withoutMarkup(text: string): string {
   return plainText(text.replace(/<[^>]*>/g, " "));
 }
 
-function admitted(organisation: CatalogueEntry, posting: Posting, alreadyHeld: boolean, labs: readonly Lab[]): boolean {
+export function admitted(organisation: CatalogueEntry, posting: Posting, alreadyHeld: boolean, labs: readonly Lab[]): boolean {
   if (organisation.admission === "company") {
     return true;
   }

@@ -7,9 +7,9 @@ import { type PoliteClient } from "./conduct.ts";
 import { type Database } from "./database.ts";
 import { roleId } from "./door.ts";
 import { type NewEvent } from "./events.ts";
-import { planSource, type StoredRole } from "./lifecycle.ts";
+import { admitted, planSource, type StoredRole } from "./lifecycle.ts";
 import { type SourceState, writeSource } from "./sources.ts";
-import { applyPlan, readOrganisationRoles, readTakenSlugs } from "./store.ts";
+import { applyPlan, readOrganisationRoles, readSeenPostings, readTakenSlugs, recordSeenPostings, seenKey } from "./store.ts";
 
 export interface DetailBudget {
   remaining: number;
@@ -52,36 +52,78 @@ function needsDetail(posting: Posting, previous: StoredRole | undefined): boolea
   return previous === undefined || previous.changeStamp === null || previous.changeStamp !== posting.changeStamp;
 }
 
-async function withDetail(ctx: ReadContext, organisation: CatalogueEntry, postings: readonly Posting[], stored: readonly StoredRole[]): Promise<Posting[]> {
+function fromStored(posting: Posting, previous: StoredRole): Posting {
+  const role = previous.role;
+  return { ...posting, title: role.title, employer: role.employer, place: role.places.join(", "), deadline: role.deadline, postedOn: role.listedOn, descriptionHtml: null };
+}
+
+interface Detailed {
+  readonly postings: readonly Posting[];
+  readonly examined: readonly Posting[];
+}
+
+async function withDetail(ctx: ReadContext, organisation: CatalogueEntry, postings: readonly Posting[], stored: readonly StoredRole[], seen: ReadonlySet<string>): Promise<Detailed> {
   const adapter = adapterFor(organisation.vendor);
   const byId = new Map(stored.map((entry) => [entry.role.id, entry]));
   const completed: Posting[] = [];
+  const examined: Posting[] = [];
+  let used = 0;
   for (const posting of postings) {
     const url = adapter?.detailUrl(organisation.token, posting) ?? null;
-    if (adapter === undefined || url === null || !needsDetail(posting, byId.get(roleId(organisation, posting.sourceId)))) {
+    const previous = byId.get(roleId(organisation, posting.sourceId));
+    if (adapter === undefined || url === null) {
       completed.push(posting);
       continue;
     }
-    if (ctx.budget.remaining <= 0) {
-      completed.push({ ...posting, changeStamp: null });
+    if (!needsDetail(posting, previous)) {
+      completed.push(adapter.detailRequired === true && previous !== undefined ? fromStored(posting, previous) : posting);
+      continue;
+    }
+    if (adapter.detailRequired === true && previous === undefined && seen.has(seenKey(posting.sourceId, posting.changeStamp ?? ""))) {
+      continue;
+    }
+    if (ctx.budget.remaining <= 0 || used >= (adapter.maxDetails ?? Number.MAX_SAFE_INTEGER)) {
+      if (adapter.detailRequired !== true) {
+        completed.push({ ...posting, changeStamp: null });
+      } else if (previous !== undefined) {
+        completed.push(fromStored(posting, previous));
+      }
       continue;
     }
     ctx.budget.remaining -= 1;
+    used += 1;
     const answer = await ctx.client.get(url, {});
     if (answer.kind === "ok") {
       try {
         const detail = adapter.parseDetail(answer.body);
-        completed.push(detail === null ? posting : { ...posting, descriptionHtml: detail.descriptionHtml, postedOn: detail.postedOn ?? posting.postedOn, pay: detail.pay ?? posting.pay });
-        continue;
+        if (detail !== null) {
+          const merged: Posting = {
+            ...posting,
+            title: detail.title ?? posting.title,
+            employer: detail.employer ?? posting.employer,
+            place: detail.place ?? posting.place,
+            deadline: detail.deadline ?? posting.deadline,
+            descriptionHtml: detail.descriptionHtml,
+            postedOn: detail.postedOn ?? posting.postedOn,
+            pay: detail.pay ?? posting.pay,
+          };
+          completed.push(merged);
+          examined.push(merged);
+          continue;
+        }
       } catch (error) {
         if (!(error instanceof DoorError)) {
           throw error;
         }
       }
     }
-    completed.push({ ...posting, changeStamp: null });
+    if (adapter.detailRequired !== true) {
+      completed.push({ ...posting, changeStamp: null });
+    } else if (previous !== undefined) {
+      completed.push(fromStored(posting, previous));
+    }
   }
-  return completed;
+  return { postings: completed, examined };
 }
 
 export async function readOrganisation(ctx: ReadContext, organisation: CatalogueEntry, before: SourceState | undefined): Promise<SourceReport> {
@@ -90,7 +132,11 @@ export async function readOrganisation(ctx: ReadContext, organisation: Catalogue
     return finish(ctx, organisation, before, "failed", { ok: false }, [event(ctx, "source.failed", organisation, { reason: "no adapter for this vendor" })], 0);
   }
   const waiting = (await readOrganisationRoles(ctx.db, organisation.id)).some((entry) => entry.changeStamp === null && entry.role.closedOn === null);
-  const answer = await ctx.client.get(adapter.listUrl(organisation.token), before?.etag === null || before === undefined || waiting ? {} : { "If-None-Match": before.etag });
+  const listBody = adapter.listBody?.(organisation.token) ?? null;
+  const answer =
+    listBody === null
+      ? await ctx.client.get(adapter.listUrl(organisation.token), before?.etag === null || before === undefined || waiting ? {} : { "If-None-Match": before.etag })
+      : await ctx.client.post(adapter.listUrl(organisation.token), listBody);
   if (answer.kind === "not-modified") {
     return finish(ctx, organisation, before, "not-modified", { ok: true }, [], 0);
   }
@@ -108,9 +154,15 @@ export async function readOrganisation(ctx: ReadContext, organisation: Catalogue
     return finish(ctx, organisation, before, "unreadable", { ok: false }, [event(ctx, "source.unreadable", organisation, { reason: error.message.slice(0, 200) })], 0);
   }
   const stored = await readOrganisationRoles(ctx.db, organisation.id);
-  const detailed = await withDetail(ctx, organisation, postings, stored);
-  const plan = planSource({ organisation, now: ctx.now, stored, takenSlugs: await readTakenSlugs(ctx.db), postings: detailed, labs: ctx.labs });
+  const detailed = await withDetail(ctx, organisation, postings, stored, await readSeenPostings(ctx.db, organisation.id));
+  const plan = planSource({ organisation, now: ctx.now, stored, takenSlugs: await readTakenSlugs(ctx.db), postings: detailed.postings, labs: ctx.labs });
   await applyPlan(ctx.db, organisation.id, plan);
+  await recordSeenPostings(
+    ctx.db,
+    organisation.id,
+    detailed.examined.filter((posting) => !admitted(organisation, posting, false, ctx.labs)).map((posting) => ({ sourceId: posting.sourceId, stamp: posting.changeStamp ?? "" })),
+    ctx.now.slice(0, 10),
+  );
   const openCount = (await readOrganisationRoles(ctx.db, organisation.id)).filter((entry) => entry.role.closedOn === null).length;
   await writeSource(ctx.db, {
     organisationId: organisation.id,

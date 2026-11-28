@@ -75,6 +75,7 @@ describe("the institution and the person behind a paper", () => {
     expect(personKey("Dong Ming")).toBe(personKey("Ming D"));
     expect(personKey("Marc H Schieber")).toBe(personKey("Marc Schieber"));
     expect(personKey("Wei Li")).not.toBe(personKey("Wei Liu"));
+    expect(personKey("van Gerven M")).toBe(personKey("Marcel van Gerven"));
     expect(personKey("Plato")).toBe("");
   });
 });

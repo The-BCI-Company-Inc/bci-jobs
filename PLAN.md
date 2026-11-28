@@ -6,7 +6,7 @@ Product spec and the owner's words: `bci-web/SPEC.md` in the BCI studio. Design:
 
 Each step: the problem, what makes it done (commands in backticks), and the paths it touches.
 
-- [x] 1. Language, strictest settings, one command, three wires
+- [ ] 1. Language, strictest settings, one command, three wires
   - Problem: agents copy the nearest example, so the first files must be right and every later file checked.
   - Done when: `pnpm check:static`
   - Scope: `tsconfig.json`, `src/core/tsconfig.json`, `eslint.config.mjs`, `workshop/`, `.githooks/`, `wrangler.jsonc`, `.claude/`
@@ -146,10 +146,10 @@ The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academi
   - Problem: the Job Bank is the one vetted BCI list (5 academic posts in about five months) and UC Recruit carries ten campuses' staff and faculty posts (2,115 live; 2 name BCI words in their text). A 429 from UC Recruit stops that campus for the day.
   - Done when: `pnpm exec vitest run tests/academic/feeds.test.ts`
   - Scope: `worker/adapters/jobbank.ts`, `worker/adapters/ucrecruit.ts`, `worker/adapters/index.ts`, `worker/lifecycle.ts`, `src/core/feed.ts`, `src/core/extract.ts`, `data/organisations.json`, `fixtures/academic/`
-- [ ] 38. AC7. Boards through schema.org JobPosting markup
+- [x] 38. AC7. Boards through schema.org JobPosting markup
   - Problem: the 20 board and UC Recruit detail pages the study opened carry JobPosting markup, so one reader serves jobs.ac.uk, AcademicTransfer and others; the boards hold almost no BCI by title, so the reader is a filtered safety net. Hosts whose terms forbid copying or whose robots refuse us are not read; that list is data.
   - Done when: `pnpm exec vitest run tests/academic/jsonld.test.ts`
-  - Scope: `worker/adapters/jsonld.ts`, `worker/adapters/sitemap.ts`, `data/board-hosts.json`, `fixtures/academic/`
+  - Scope: `worker/adapters/jsonld.ts`, `worker/adapters/sitemap.ts`, `worker/read-source.ts`, `worker/migrations/`, `src/core/boards.ts`, `data/board-hosts.json`, `fixtures/academic/`
 - [ ] 39. AC8. Workday tenants of institutions that run known BCI groups
   - Problem: Workday carries 3 of the 16 gold openings found on HR systems. One search request per tenant per day for a small term list, detail only for hits; the tenant list is data.
   - Done when: `pnpm exec vitest run tests/academic/workday.test.ts`

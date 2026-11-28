@@ -32,6 +32,22 @@ export async function readTakenSlugs(db: Database): Promise<ReadonlySet<string>>
   return new Set(rowList(rows, "slugs").map((row, index) => textField(row, "slug", `slugs[${index}]`)));
 }
 
+export function seenKey(sourceId: string, stamp: string): string {
+  return `${sourceId}\u0000${stamp}`;
+}
+
+export async function readSeenPostings(db: Database, organisationId: string): Promise<ReadonlySet<string>> {
+  const rows = await db.prepare("SELECT source_id, stamp FROM seen_postings WHERE organisation_id = ?").bind(organisationId).all();
+  return new Set(rowList(rows, "seen postings").map((row, index) => seenKey(textField(row, "source_id", `seen[${index}]`), textField(row, "stamp", `seen[${index}]`))));
+}
+
+export async function recordSeenPostings(db: Database, organisationId: string, entries: readonly { readonly sourceId: string; readonly stamp: string }[], day: string): Promise<void> {
+  await runInBatches(
+    db,
+    entries.map((entry) => db.prepare("INSERT OR IGNORE INTO seen_postings (organisation_id, source_id, stamp, seen_on) VALUES (?, ?, ?, ?)").bind(organisationId, entry.sourceId, entry.stamp, day)),
+  );
+}
+
 function roleStatement(db: Database, organisationId: string, stored: StoredRole): Statement {
   const role: Role = stored.role;
   return db

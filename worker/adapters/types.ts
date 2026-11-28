@@ -18,6 +18,10 @@ export interface Detail {
   readonly descriptionHtml: string | null;
   readonly postedOn: string | null;
   readonly pay: string | null;
+  readonly title?: string | null;
+  readonly employer?: string | null;
+  readonly place?: string | null;
+  readonly deadline?: string | null;
 }
 
 export interface Adapter {
@@ -26,4 +30,7 @@ export interface Adapter {
   parseList(body: string, token: string): readonly Posting[];
   detailUrl(token: string, posting: Posting): string | null;
   parseDetail(body: string): Detail | null;
+  listBody?(token: string): string | null;
+  readonly detailRequired?: boolean;
+  readonly maxDetails?: number;
 }

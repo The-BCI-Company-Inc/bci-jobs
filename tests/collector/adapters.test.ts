@@ -12,11 +12,20 @@ function adapter(vendor: Vendor): Adapter {
   return found;
 }
 
+function tokenFor(vendor: Vendor): string {
+  return vendor === "jsonld" ? "jobs-ac-uk" : vendor === "ucrecruit" ? "ucsf" : "acme";
+}
+
 describe("every vendor in the table that we read has an adapter that builds its own list address", () => {
-  test("the six read vendors", () => {
+  test("the read vendors", () => {
     for (const vendor of VENDORS.filter((name) => name !== "smartrecruiters")) {
-      expect(adapter(vendor).listUrl("acme").startsWith(vendorOrigin(vendor, "acme"))).toBe(true);
+      expect(adapter(vendor).listUrl(tokenFor(vendor)).startsWith(vendorOrigin(vendor, tokenFor(vendor)))).toBe(true);
     }
+  });
+
+  test("a campus or a board that is not in the list of those read has no address", () => {
+    expect(() => adapter("ucrecruit").listUrl("elsewhere")).toThrow("campus");
+    expect(() => adapter("jsonld").listUrl("elsewhere")).toThrow("board");
   });
 });
 

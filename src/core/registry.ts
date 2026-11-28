@@ -149,7 +149,8 @@ export function personKey(fullName: string): string {
     return "";
   }
   const surnameFirst = /^[A-Z]{1,3}$/.test(last) && !/^[A-Z]{1,3}$/.test(first);
-  return surnameFirst ? `${first.toLowerCase()}|${last.charAt(0).toLowerCase()}` : `${last.toLowerCase()}|${first.charAt(0).toLowerCase()}`;
+  const surname = surnameFirst ? (parts.at(-2) ?? first) : last;
+  return `${surname.toLowerCase()}|${(surnameFirst ? last : first).charAt(0).toLowerCase()}`;
 }
 
 export function titleCase(name: string): string {

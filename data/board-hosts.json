@@ -1,0 +1,30 @@
+{
+ "boards": [
+  {
+   "token": "jobs-ac-uk",
+   "name": "jobs.ac.uk",
+   "sitemap": "https://www.jobs.ac.uk/sitemap.xml",
+   "jobPath": "^/job/([A-Za-z0-9]+)/(.+)$"
+  },
+  {
+   "token": "academictransfer",
+   "name": "AcademicTransfer",
+   "sitemap": "https://www.academictransfer.com/sitemap-vacancies.xml",
+   "jobPath": "^/en/jobs/(\\d+)/(.+?)/?$"
+  }
+ ],
+ "refused": [
+  {
+   "host": "www.academicpositions.com",
+   "reason": "its terms forbid copying its postings"
+  },
+  {
+   "host": "www.findaphd.com",
+   "reason": "its robots.txt refuses us"
+  },
+  {
+   "host": "www.nature.com",
+   "reason": "its robots.txt refuses the feed"
+  }
+ ]
+}

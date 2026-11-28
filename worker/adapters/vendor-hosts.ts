@@ -1,4 +1,6 @@
+import { DoorError } from "../../src/core/door.ts";
 import { type Vendor } from "../../src/core/catalogue.ts";
+import { boardOrigin } from "./jsonld.ts";
 
 export const CAMPUS_HOSTS: Readonly<Record<string, string>> = {
   ucsf: "aprecruit.ucsf.edu",
@@ -13,6 +15,14 @@ export const CAMPUS_HOSTS: Readonly<Record<string, string>> = {
   ucsc: "apo-recruit.ucsc.edu",
 };
 
+function campusHost(token: string): string {
+  const host = CAMPUS_HOSTS[token];
+  if (host === undefined) {
+    throw new DoorError(`campus ${token}`, "is not one of the campuses that are read");
+  }
+  return host;
+}
+
 const ORIGINS: Readonly<Record<Vendor, (token: string) => string>> = {
   greenhouse: () => "https://boards-api.greenhouse.io",
   lever: () => "https://api.lever.co",
@@ -23,7 +33,8 @@ const ORIGINS: Readonly<Record<Vendor, (token: string) => string>> = {
   smartrecruiters: () => "https://api.smartrecruiters.com",
   ashby: () => "https://api.ashbyhq.com",
   jobbank: () => "https://bcisociety.org",
-  ucrecruit: (token) => `https://${CAMPUS_HOSTS[token] ?? "unknown-campus.invalid"}`,
+  ucrecruit: (token) => `https://${campusHost(token)}`,
+  jsonld: (token) => boardOrigin(token),
 };
 
 const APPLY_DOMAINS: Readonly<Record<Vendor, readonly string[]>> = {
@@ -37,6 +48,7 @@ const APPLY_DOMAINS: Readonly<Record<Vendor, readonly string[]>> = {
   ashby: ["ashbyhq.com"],
   jobbank: ["bcisociety.org"],
   ucrecruit: Object.values(CAMPUS_HOSTS),
+  jsonld: [],
 };
 
 export function vendorOrigin(vendor: Vendor, token: string): string {
