@@ -58,10 +58,8 @@ function structuredDataViolations(address: string, html: string): string[] {
   if (fields["@type"] !== "JobPosting") {
     return [`Structured data is a ${String(fields["@type"])}, not a JobPosting.`];
   }
-  for (const forbidden of ["baseSalary", "validThrough"]) {
-    if (forbidden in fields) {
-      found.push(`The job markup carries ${forbidden}, which this site never states.`);
-    }
+  if ("baseSalary" in fields) {
+    found.push("The job markup carries baseSalary, which this site never states.");
   }
   if (fields["directApply"] !== false) {
     found.push("The job markup must say directApply false, because the application happens at the employer's own page.");
@@ -71,6 +69,9 @@ function structuredDataViolations(address: string, html: string): string[] {
     found.push(`The job markup title ${JSON.stringify(fields["title"])} is not the page's title ${JSON.stringify(plainText(heading))}.`);
   }
   const page = plainText(html.replace(/<head>[\s\S]*?<\/head>/, ""));
+  if ("validThrough" in fields && !page.includes(`Apply by ${String(fields["validThrough"])}`)) {
+    found.push(`The job markup carries validThrough ${JSON.stringify(fields["validThrough"])}, which the page does not state as its "Apply by" day.`);
+  }
   const description = typeof fields["description"] === "string" ? fields["description"] : "";
   for (const piece of description.matchAll(/<(?:h3|p|li)>([\s\S]*?)<\/(?:h3|p|li)>/g)) {
     const text = plainText(piece[1] ?? "");

@@ -68,7 +68,12 @@ describe("every page says what it is", () => {
       expect(htmlViolations(file, rolePage(posting({ description: "<p>Hidden pitch.</p>" })))[0]?.message).toContain("not text on the page");
       expect(htmlViolations(file, rolePage(posting({ baseSalary: { value: 1 } })))[0]?.message).toContain("baseSalary");
       expect(htmlViolations(file, rolePage(posting({ validThrough: "2027-01-01" })))[0]?.message).toContain("validThrough");
+      expect(htmlViolations(file, rolePage(posting({ validThrough: "2027-01-01" }), `${body}<p>Apply by 2027-01-02</p>`))[0]?.message).toContain("validThrough");
       expect(htmlViolations(file, rolePage(posting({ directApply: true })))[0]?.message).toContain("directApply false");
+    });
+
+    test("an expiry the page itself states as its Apply by day passes", () => {
+      expect(htmlViolations(file, rolePage(posting({ validThrough: "2027-01-01" }), `${body}<dl><dt>Apply by</dt><dd>2027-01-01</dd></dl>`))).toEqual([]);
     });
 
     test("a closed role with markup is refused", () => {
