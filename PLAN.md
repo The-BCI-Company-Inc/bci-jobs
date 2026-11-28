@@ -162,10 +162,10 @@ The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academi
   - Problem: the same opening appears on a lab page, a list and a board; listed twice it looks like noise, merged wrongly two postdocs in one lab become one. Key: institution, lab or PI surname, kind and title words; the earliest sighting sets first-public and every sighting is kept.
   - Done when: `pnpm exec vitest run tests/academic/merge.test.ts`
   - Scope: `src/core/merge.ts`, `worker/sightings.ts`, `worker/snapshot.ts`, `worker/migrations/`, `fixtures/academic/merge-gold.json`
-- [ ] 42. AC11. Lab pages of registry labs are watched for change
+- [x] 42. AC11. Lab pages of registry labs are watched for change
   - Problem: 34% of gold openings were first on a lab or group page, and a page has no feed. A hash of the page's text blocks, read weekly per registry lab with a known page, turns a change into a lead the admission rule reads in full.
   - Done when: `pnpm exec vitest run tests/academic/labpages.test.ts`
-  - Scope: `worker/labpages.ts`, `worker/migrations/`, `data/lab-pages.json`
+  - Scope: `worker/labpages.ts`, `src/core/lab-pages.ts`, `worker/leads.ts`, `worker/migrations/`, `data/lab-pages.json`
 - [x] 43. AC12. A lab posts in 60 seconds: the door, on the desktop and on the phone
   - Problem: a free door for labs, academic roles only, a short form verified by a university email address. 94% of openings are announced in one place only, and labs that announce on their own page alone are the ones nothing else reaches. Fields: title, kind, lab, institution, deadline (optional), apply link or email, description pasted. Confirm and remove by one emailed link each; a post ends at its deadline or after 90 days; no account anywhere; sent from weekly@bci.jobs; no link from the site.
   - Done when: `pnpm exec vitest run tests/academic/lab-door.test.ts`

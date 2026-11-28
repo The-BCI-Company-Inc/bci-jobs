@@ -1,6 +1,6 @@
 import leadListsFile from "../data/lead-lists.json" with { type: "json" };
 import domainsFile from "../data/university-domains.json" with { type: "json" };
-import { textField, textOrNullField } from "../src/core/door.ts";
+import { asFields, textField, textOrNullField } from "../src/core/door.ts";
 import { admission } from "../src/core/academic.ts";
 import { positionOf } from "../src/core/academic.ts";
 import { daysBetween } from "../src/core/dates.ts";
@@ -18,6 +18,7 @@ import {
   parsePipermailIndex,
   parsePipermailMessage,
   plainOfPage,
+  statesAnOpening,
   type LeadList,
   type ListItem,
 } from "../src/core/leads.ts";
@@ -34,6 +35,7 @@ import { DAILY_INTERVAL_MILLISECONDS, readSources, writeSource } from "./sources
 import { applyPlan, readOrganisationRoles, recordEvents } from "./store.ts";
 
 export const LEADS_ORGANISATION = "leads";
+export const LAB_PAGE_LIST = "labpages";
 export const MAX_MESSAGES_PER_RUN = 15;
 export const MAX_PAGES_PER_RUN = 10;
 export const NEWEST_MESSAGES = 150;
@@ -169,17 +171,41 @@ async function readList(ctx: LeadsContext, list: LeadList, events: NewEvent[]): 
   return { created, ok: readable > 0 };
 }
 
-interface PendingLead {
+export interface PendingLead {
   readonly id: string;
   readonly title: string;
   readonly postedOn: string | null;
   readonly link: string;
   readonly attempts: number;
+  readonly list: string;
+  readonly roleId: string | null;
+  readonly lab: string | null;
+  readonly institution: string | null;
 }
 
-async function pendingLeads(db: Database, limit: number): Promise<readonly PendingLead[]> {
-  const rows = rowList(await db.prepare("SELECT id, title, posted_on, link, attempts FROM leads WHERE state = 'link' ORDER BY posted_on DESC, first_seen_at LIMIT ?").bind(limit).all(), "pending leads");
-  return rows.map((row, index) => ({ id: textField(row, "id", `pending[${index}]`), title: textField(row, "title", `pending[${index}]`), postedOn: textOrNullField(row, "posted_on", `pending[${index}]`), link: textField(row, "link", `pending[${index}]`), attempts: integerField(row, "attempts", `pending[${index}]`) }));
+async function pendingLeads(db: Database, limit: number, now: string): Promise<readonly PendingLead[]> {
+  const retryCutoff = new Date(Date.parse(now) - DAILY_INTERVAL_MILLISECONDS).toISOString();
+  const rows = rowList(
+    await db
+      .prepare(
+        "SELECT leads.id AS id, leads.title AS title, leads.posted_on AS posted_on, leads.link AS link, leads.attempts AS attempts, leads.role_id AS role_id, leads.list AS list, lab_pages.lab AS lab, lab_pages.institution AS institution " +
+          "FROM leads LEFT JOIN lab_pages ON lab_pages.url = leads.link WHERE leads.state = 'link' AND (leads.attempts = 0 OR leads.updated_at <= ?) ORDER BY leads.posted_on DESC, leads.first_seen_at LIMIT ?",
+      )
+      .bind(retryCutoff, limit)
+      .all(),
+    "pending leads",
+  );
+  return rows.map((row, index) => ({
+    id: textField(row, "id", `pending[${index}]`),
+    title: textField(row, "title", `pending[${index}]`),
+    postedOn: textOrNullField(row, "posted_on", `pending[${index}]`),
+    link: textField(row, "link", `pending[${index}]`),
+    attempts: integerField(row, "attempts", `pending[${index}]`),
+    list: textField(row, "list", `pending[${index}]`),
+    roleId: textOrNullField(row, "role_id", `pending[${index}]`),
+    lab: textOrNullField(row, "lab", `pending[${index}]`),
+    institution: textOrNullField(row, "institution", `pending[${index}]`),
+  }));
 }
 
 async function setState(db: Database, id: string, state: string, reason: string | null, attempts: number, roleId: string | null, now: string): Promise<void> {
@@ -188,6 +214,7 @@ async function setState(db: Database, id: string, state: string, reason: string 
 
 export interface PageRead {
   readonly title: string;
+  readonly lab: string | null;
   readonly employer: string;
   readonly place: string | null;
   readonly deadline: string | null;
@@ -196,16 +223,22 @@ export interface PageRead {
   readonly descriptionHtml: string | null;
 }
 
-export function readPage(body: string, link: string): PageRead | null {
+export interface KnownPage {
+  readonly lab: string | null;
+  readonly institution: string | null;
+}
+
+export function readPage(body: string, link: string, known: KnownPage | null = null): PageRead | null {
   const posting = postingIn(body);
   const host = /^https:\/\/([^\s/@?#:]+)/i.exec(link)?.[1]?.toLowerCase() ?? "";
-  const employer = posting?.employer ?? institutionOf(DOMAINS, host)?.name ?? null;
+  const employer = posting?.employer ?? known?.institution ?? institutionOf(DOMAINS, host)?.name ?? null;
   if (employer === null) {
     return null;
   }
   const text = posting?.descriptionHtml === null || posting?.descriptionHtml === undefined ? plainOfPage(body) : plainOfPage(posting.descriptionHtml);
   return {
-    title: posting?.title ?? pageTitle(body) ?? "",
+    title: posting?.title ?? (known?.lab === null || known?.lab === undefined ? (pageTitle(body) ?? "") : `Open positions: ${known.lab}`),
+    lab: known?.lab ?? null,
     employer,
     place: posting?.place ?? null,
     deadline: posting?.deadline ?? deadlineOf(text),
@@ -215,7 +248,7 @@ export function readPage(body: string, link: string): PageRead | null {
   };
 }
 
-export function leadRole(lead: PendingLead, page: PageRead, slug: string, now: string): Role {
+export function leadRole(lead: Pick<PendingLead, "id" | "title" | "postedOn" | "link">, page: PageRead, slug: string, now: string): Role {
   const title = page.title === "" ? lead.title : page.title;
   const tags = tagTitle(title);
   const day = now.slice(0, 10);
@@ -225,7 +258,7 @@ export function leadRole(lead: PendingLead, page: PageRead, slug: string, now: s
     slug,
     title: title.slice(0, 200),
     employer: page.employer.slice(0, 200),
-    lab: null,
+    lab: page.lab,
     places: page.place === null ? [] : [page.place.slice(0, 120)],
     remote: false,
     fn: tags.fn,
@@ -247,35 +280,57 @@ export function leadRole(lead: PendingLead, page: PageRead, slug: string, now: s
   };
 }
 
-async function resolveLeads(ctx: LeadsContext, events: NewEvent[]): Promise<{ listed: number; rejected: number }> {
+async function slugOf(db: Database, roleId: string): Promise<string | null> {
+  const row = await db.prepare("SELECT slug FROM roles WHERE id = ?").bind(roleId).first();
+  return row === null ? null : textField(asFields(row, "role"), "slug", "role");
+}
+
+async function closeRole(db: Database, roleId: string, now: string): Promise<void> {
+  const stored = (await readOrganisationRoles(db, LEADS_ORGANISATION)).find((entry) => entry.role.id === roleId && entry.role.closedOn === null);
+  if (stored !== undefined) {
+    const today = now.slice(0, 10);
+    await applyPlan(db, LEADS_ORGANISATION, { outcome: "applied", writes: [{ ...stored, role: { ...stored.role, closedOn: today, updatedAt: now } }], events: [{ at: now, kind: "lead.ended", roleId, detail: { why: "the page no longer passes" } }] });
+  }
+}
+
+export async function resolveLeads(ctx: LeadsContext, events: NewEvent[]): Promise<{ listed: number; rejected: number }> {
   let listed = 0;
   let rejected = 0;
-  for (const lead of await pendingLeads(ctx.db, MAX_PAGES_PER_RUN)) {
+  for (const lead of await pendingLeads(ctx.db, MAX_PAGES_PER_RUN, ctx.now)) {
     if (lead.postedOn !== null && daysBetween(lead.postedOn, ctx.now.slice(0, 10)) > MAX_DAYS_LISTED) {
-      await setState(ctx.db, lead.id, "rejected", "older than ninety days", lead.attempts, null, ctx.now);
+      await setState(ctx.db, lead.id, "rejected", "older than ninety days", lead.attempts, lead.roleId, ctx.now);
       rejected += 1;
       continue;
     }
     const answer = await ctx.client.get(lead.link);
     if (answer.kind === "missing") {
-      await setState(ctx.db, lead.id, "rejected", "the page is gone", lead.attempts, null, ctx.now);
+      await setState(ctx.db, lead.id, "rejected", "the page is gone", lead.attempts, lead.roleId, ctx.now);
+      if (lead.roleId !== null) {
+        await closeRole(ctx.db, lead.roleId, ctx.now);
+      }
       rejected += 1;
       continue;
     }
     if (answer.kind !== "ok") {
       const attempts = lead.attempts + 1;
-      await setState(ctx.db, lead.id, attempts >= MAX_ATTEMPTS ? "failed" : "link", `the page could not be read (${answer.kind})`, attempts, null, ctx.now);
+      await setState(ctx.db, lead.id, attempts >= MAX_ATTEMPTS ? "failed" : "link", `the page could not be read (${answer.kind})`, attempts, lead.roleId, ctx.now);
       continue;
     }
-    const page = readPage(answer.body, lead.link);
-    const verdict = page === null ? "none" : admission(ctx.labs, { institution: page.employer, title: page.title === "" ? lead.title : page.title, lab: null, text: page.text });
+    const page = readPage(answer.body, lead.link, lead.lab === null && lead.institution === null ? null : { lab: lead.lab, institution: lead.institution });
+    const states = page === null || lead.list !== LAB_PAGE_LIST || statesAnOpening(page.text);
+    const verdict = page === null || !states ? "none" : admission(ctx.labs, { institution: page.employer, title: page.title === "" ? lead.title : page.title, lab: null, text: page.text });
     if (page === null || verdict === "none") {
-      await setState(ctx.db, lead.id, "rejected", page === null ? "the page names no institution" : "does not pass the admission rule", lead.attempts, null, ctx.now);
+      await setState(ctx.db, lead.id, "rejected", page === null ? "the page names no institution" : states ? "does not pass the admission rule" : "the page states no opening", lead.attempts, lead.roleId, ctx.now);
+      if (lead.roleId !== null) {
+        await closeRole(ctx.db, lead.roleId, ctx.now);
+      }
       events.push({ at: ctx.now, kind: "lead.rejected", roleId: null, detail: { lead: lead.id } });
       rejected += 1;
       continue;
     }
-    const role = leadRole(lead, page, await freeSlug(ctx.db, page.employer, page.title === "" ? lead.title : page.title, lead.id.split(":").join("-")), ctx.now);
+    const heading = page.title === "" ? lead.title : page.title;
+    const slug = (lead.roleId === null ? null : await slugOf(ctx.db, lead.roleId)) ?? (await freeSlug(ctx.db, page.employer, heading, lead.id.split(":").join("-")));
+    const role = leadRole(lead, page, slug, ctx.now);
     await applyPlan(ctx.db, LEADS_ORGANISATION, { outcome: "applied", writes: [{ role, misses: 0, missingSince: null, changeStamp: null }], events: [{ at: ctx.now, kind: "lead.listed", roleId: role.id, detail: { lead: lead.id, admitted: verdict, text: plainOf(role.description).length } }] });
     await setState(ctx.db, lead.id, "listed", null, lead.attempts, role.id, ctx.now);
     listed += 1;

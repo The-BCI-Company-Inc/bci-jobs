@@ -7,6 +7,7 @@ import { buildDue } from "./build-gate.ts";
 import { changesOf, type Database } from "./database.ts";
 import { recordEvent } from "./events.ts";
 import { endLabPosts } from "./lab-door.ts";
+import { runLabPages } from "./labpages.ts";
 import { endLeadRoles, runLeads } from "./leads.ts";
 import { type ObjectStore } from "./object-store.ts";
 import { readOrganisation, type SourceReport } from "./read-source.ts";
@@ -84,13 +85,14 @@ export async function collect(ctx: CollectContext, now: string): Promise<Collect
       }),
     );
     const reports = groups.flat();
+    if (ctx.leads === true) {
+      await runLeads({ db: ctx.db, client, labs, now });
+      await runLabPages({ db: ctx.db, client, labs, now });
+    }
     await recordEvents(
       ctx.db,
       client.events.map((entry) => ({ at: now, kind: entry.kind, roleId: null, detail: { host: entry.host, status: entry.status } })),
     );
-    if (ctx.leads === true) {
-      await runLeads({ db: ctx.db, client, labs, now });
-    }
     await endLabPosts(ctx.db, now);
     await endLeadRoles(ctx.db, now);
     const published = await publishSnapshot(ctx.db, ctx.store, ctx.catalogue, now);

@@ -1,0 +1,18 @@
+{
+  "pages": [
+    { "url": "https://www.willseylab.org/home/bci-research-positions", "lab": "Willsey Lab", "institution": "University of Michigan" },
+    { "url": "https://joefrancislab.org/", "lab": "Francis Lab", "institution": "University of Houston" },
+    { "url": "https://www.gla.ac.uk/schools/engineering/research/biomedical/phd/", "lab": "Biomedical Engineering BCI group", "institution": "University of Glasgow" },
+    { "url": "https://aibrain.kaist.ac.kr/openings", "lab": "Brain x Machine Intelligence Lab", "institution": "KAIST" },
+    { "url": "https://cone.hanyang.ac.kr/bbs/content.php?co_id=Positions", "lab": "CoNE Lab", "institution": "Hanyang University" },
+    { "url": "https://changlab.ucsf.edu/opportunities", "lab": "Chang Lab", "institution": "University of California, San Francisco" },
+    { "url": "https://www.rice-npl.com/", "lab": null, "institution": "Rice University" },
+    { "url": "https://bicr.atr.jp/dbi/en/open-positions/", "lab": "Dynamic Brain Imaging", "institution": "ATR" },
+    { "url": "https://binp.kaist.ac.kr/", "lab": "Brain Interface and Neural Prosthetics Lab", "institution": "KAIST" },
+    { "url": "https://www.bnilab.com/positions", "lab": "Bio and Neural Interfaces Lab", "institution": "Seoul National University" },
+    { "url": "https://nai.knu.ac.kr/join-us", "lab": "NeuroAI Lab", "institution": "Kyungpook National University" },
+    { "url": "https://www.braingate.org/our-team/join-our-team/", "lab": "BrainGate", "institution": "Mass General Brigham" },
+    { "url": "https://web.uri.edu/neuralpclab/open-positions/", "lab": "NeuralPC Lab", "institution": "University of Rhode Island" },
+    { "url": "https://ntu-cbcr.org/vacancies", "lab": "Centre for Brain Computing Research", "institution": "Nanyang Technological University" }
+  ]
+}

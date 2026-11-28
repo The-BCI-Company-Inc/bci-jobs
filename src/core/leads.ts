@@ -98,6 +98,12 @@ const POSITION_TITLE = /\b(post-?docs?|post-?doctoral|ph\.?d\.?s?|doctoral|facul
 const EVENT_TITLE = /(workshop|summer school|symposium|conference|course|seminar|webinar|call for (?:papers|abstracts|participation|workshop|proposals|submissions|registration)|lecture series|registration|\bCFP\b|abstract submission|challenge|early bird|meeting|contest|special (?:issue|session)|journal|save the date|masterclass|talks?\b|\bMSc\b|\bmaster\b)/i;
 const HIRING_TEXT = /(we are (?:currently )?(?:looking|recruiting|hiring|seeking|inviting)|is (?:looking|recruiting|hiring|seeking)|invites? applications|positions? (?:is|are) (?:available|open)|open(?:ing)? (?:positions?|for)|apply (?:by|before|to)|send (?:a |your )?(?:cv|resume)|applications? (?:will be|are) (?:reviewed|considered|accepted)|to apply)/i;
 
+const NO_OPENING = /(no (?:open )?(?:positions?|vacancies|openings)\b[^.]{0,40}\b(?:currently|at the moment|at this time|available|open)|not (?:currently |actively )?(?:hiring|recruiting|accepting applications|looking)|(?:positions?|vacancies|openings) (?:is|are) (?:filled|closed))/i;
+
+export function statesAnOpening(text: string): boolean {
+  return HIRING_TEXT.test(text) && !NO_OPENING.test(text);
+}
+
 export function offersPosition(title: string, body: string): boolean {
   if (EVENT_TITLE.test(title)) {
     return false;
