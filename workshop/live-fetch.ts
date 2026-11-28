@@ -28,21 +28,24 @@ export function parseCurlAnswer(output: string): LiveAnswer {
   return { status, text: output.slice(split).replace(/^\r?\n\r?\n/, ""), header: (name) => headers.get(name.toLowerCase()) ?? null };
 }
 
-async function throughResolver(url: URL): Promise<LiveAnswer> {
+async function throughResolver(url: URL, headers: readonly string[]): Promise<LiveAnswer> {
   const address = await addressOf(url.hostname);
-  const result = run("curl", ["-sS", "-i", "--max-time", "60", "--resolve", `${url.hostname}:443:${address}`, url.href]);
+  const result = run("curl", ["-sS", "-i", "--max-time", "60", ...headers.flatMap((header) => ["-H", header]), "--resolve", `${url.hostname}:443:${address}`, url.href]);
   if (!result.ok) {
     throw new Error(`curl could not read ${url.href}: ${result.output.slice(0, 200)}`);
   }
   return parseCurlAnswer(result.output);
 }
 
-export async function fetchLive(address: string): Promise<LiveAnswer> {
+const NAVIGATION_HEADERS: Readonly<Record<string, string>> = { accept: "text/html", "sec-fetch-mode": "navigate", "sec-fetch-dest": "document" };
+
+export async function fetchLive(address: string, asBrowserPage = false): Promise<LiveAnswer> {
   const url = new URL(address);
+  const sent = { "cache-control": "no-cache", ...(asBrowserPage ? NAVIGATION_HEADERS : {}) };
   try {
-    const response = await fetch(url, { headers: { "cache-control": "no-cache" } });
+    const response = await fetch(url, { headers: sent });
     return { status: response.status, text: await response.text(), header: (name) => response.headers.get(name) };
   } catch {
-    return throughResolver(url);
+    return throughResolver(url, Object.entries(sent).map(([name, value]) => `${name}: ${value}`));
   }
 }

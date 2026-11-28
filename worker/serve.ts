@@ -16,6 +16,7 @@ export interface ServeEnvironment {
 }
 
 export const SNAPSHOT_PATH = "/snapshot.json";
+export const WORKER_FIRST_PATHS = ["/snapshot.json", "/status", "/api/subscribe", "/confirm/", "/unsubscribe/", "/data/*", "/role/*"] as const;
 export const SNAPSHOT_KEY_HEADER = "x-snapshot-key";
 const GONE_PAGE = "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"><title>This role has closed</title><body><p>This role has closed.</p><p><a href=\"/\">See open roles</a></p></body></html>";
 

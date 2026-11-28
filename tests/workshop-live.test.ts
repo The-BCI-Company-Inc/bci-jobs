@@ -13,7 +13,7 @@ const good: LiveObservation = {
   samplePageGzipBytes: 6000,
   samplePageStatus: 200,
   closedPageStatus: 410,
-  answers: [{ path: "/", status: 200 }],
+  answers: [{ path: "/", status: 200, expected: 200 }],
   sitemapLocations: 50,
   budgetBytes: 12288,
   liveSeconds: [],
@@ -33,7 +33,7 @@ describe("what the live check refuses", () => {
   test("a heavy role page, a closed role that is not gone, a page that does not answer and a short sitemap are each said", () => {
     expect(liveFindings({ ...good, samplePageGzipBytes: 20000 })[0]).toContain("over the 12288 budget");
     expect(liveFindings({ ...good, closedPageStatus: 200 })[0]).toContain("not 410");
-    expect(liveFindings({ ...good, answers: [{ path: "/llms.txt", status: 404 }] })[0]).toContain("/llms.txt answered 404");
+    expect(liveFindings({ ...good, answers: [{ path: "/status", status: 404, expected: 200 }] })[0]).toContain("/status answered 404 to a browser, not 200");
     expect(liveFindings({ ...good, sitemapLocations: 10 })[0]).toContain("fewer than the 40");
   });
 

@@ -112,6 +112,9 @@ describe("the three wires are checked", () => {
     const scheduled = { ...good, crons: ["0 3 * * *"] };
     expect(wiringViolations({ ...scheduled, wranglerConfig: `${good.wranglerConfig} "0 3 * * *" "0 3 * * *"` })).toEqual([]);
     expect(wiringViolations({ ...scheduled, wranglerConfig: `${good.wranglerConfig} "0 3 * * *"` })[0]?.message).toContain("both the default and the production");
+    const routed = { ...good, workerPaths: ["/status"] };
+    expect(wiringViolations({ ...routed, wranglerConfig: `${good.wranglerConfig} "/status"` })).toEqual([]);
+    expect(wiringViolations(routed)[0]?.message).toContain("run_worker_first");
     expect(wiringViolations({ ...good, claudeSettings: "{}" })[0]?.file).toBe(".claude/settings.json");
     expect(wiringViolations({ ...good, hooksPath: "" })[0]?.message).toContain("core.hooksPath");
   });

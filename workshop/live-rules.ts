@@ -11,7 +11,7 @@ export interface LiveObservation {
   readonly samplePageGzipBytes: number | null;
   readonly samplePageStatus: number | null;
   readonly closedPageStatus: number | null;
-  readonly answers: readonly { readonly path: string; readonly status: number }[];
+  readonly answers: readonly { readonly path: string; readonly status: number; readonly expected: number }[];
   readonly sitemapLocations: number;
   readonly budgetBytes: number;
   readonly liveSeconds: readonly number[];
@@ -47,8 +47,8 @@ export function liveFindings(seen: LiveObservation): string[] {
     found.push(`A closed role answered ${seen.closedPageStatus}, not 410.`);
   }
   for (const answer of seen.answers) {
-    if (answer.status !== 200) {
-      found.push(`${seen.origin}${answer.path} answered ${answer.status}, not 200.`);
+    if (answer.status !== answer.expected) {
+      found.push(`${seen.origin}${answer.path} answered ${answer.status} to a browser, not ${answer.expected}.`);
     }
   }
   if (seen.sitemapLocations < seen.openInSnapshot) {

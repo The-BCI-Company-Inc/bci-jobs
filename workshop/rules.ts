@@ -90,11 +90,17 @@ export function wiringViolations(inputs: {
   readonly hooksPath: string | undefined;
   readonly inCi: boolean;
   readonly crons?: readonly string[];
+  readonly workerPaths?: readonly string[];
 }): Violation[] {
   const found: Violation[] = [];
   for (const cron of inputs.crons ?? []) {
     if ((inputs.wranglerConfig ?? "").split(`"${cron}"`).length - 1 < 2) {
       found.push({ file: "wrangler.jsonc", message: `The schedule "${cron}" must be in the triggers of both the default and the production configuration, or the job it names never runs there.` });
+    }
+  }
+  for (const path of inputs.workerPaths ?? []) {
+    if (!(inputs.wranglerConfig ?? "").includes(`"${path}"`)) {
+      found.push({ file: "wrangler.jsonc", message: `The Worker answers "${path}" but it is not in assets.run_worker_first. A browser opening that address would be given the static 404 page and the Worker would never run.` });
     }
   }
   if (!inputs.preCommit?.includes("pnpm check")) {
