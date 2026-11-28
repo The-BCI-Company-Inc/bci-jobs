@@ -5,7 +5,7 @@ import { isOpen } from "../src/core/role.ts";
 import { SITE_ORIGIN } from "../src/core/site.ts";
 import { ROLE_PAGE_GZIP_BYTES } from "./budget.ts";
 import { integerField } from "../worker/database.ts";
-import { fetchLive } from "./live-fetch.ts";
+import { fetchLive, fetchWithoutFollowing } from "./live-fetch.ts";
 import { liveFindings, p95 } from "./live-rules.ts";
 
 const originIndex = process.argv.indexOf("--origin");
@@ -32,6 +32,7 @@ const seconds = events.status === 200 ? liveSeconds(events.text) : [];
 const EXPECTED_FOR_A_BROWSER: readonly (readonly [string, number])[] = [["/", 200], ["/robots.txt", 200], ["/sitemap.xml", 200], ["/llms.txt", 200], ["/status", 200], ["/confirm/?t=check", 400], ["/unsubscribe/?t=check", 400], ["/data/LICENSE.txt", 200], ["/data/roles.json", 200], ["/data/events.jsonl", 200]];
 const answers = await Promise.all(EXPECTED_FOR_A_BROWSER.map(async ([path, expected]) => ({ path, expected, status: (await fetchLive(`${origin}${path}`, true)).status })));
 const sitemap = await get("/sitemap.xml");
+const wwwAnswer = origin === SITE_ORIGIN ? await fetchWithoutFollowing(`${new URL(origin).protocol}//www.${new URL(origin).host}/`) : null;
 
 function parseRoleDocumentCount(text: string): number {
   return asList(JSON.parse(text), "roles.json").length;
@@ -59,6 +60,7 @@ const findings = liveFindings({
   samplePageStatus: samplePage?.status ?? null,
   closedPageStatus: closedPage?.status ?? null,
   answers,
+  www: wwwAnswer === null ? null : { status: wwwAnswer.status, location: wwwAnswer.header("location") },
   sitemapLocations: (sitemap.text.match(/<loc>/g) ?? []).length,
   budgetBytes: ROLE_PAGE_GZIP_BYTES,
   liveSeconds: seconds,

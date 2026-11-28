@@ -12,6 +12,7 @@ export interface LiveObservation {
   readonly samplePageStatus: number | null;
   readonly closedPageStatus: number | null;
   readonly answers: readonly { readonly path: string; readonly status: number; readonly expected: number }[];
+  readonly www: { readonly status: number; readonly location: string | null } | null;
   readonly sitemapLocations: number;
   readonly budgetBytes: number;
   readonly liveSeconds: readonly number[];
@@ -50,6 +51,9 @@ export function liveFindings(seen: LiveObservation): string[] {
     if (answer.status !== answer.expected) {
       found.push(`${seen.origin}${answer.path} answered ${answer.status} to a browser, not ${answer.expected}.`);
     }
+  }
+  if (seen.www !== null && (seen.www.status !== 301 || seen.www.location !== `${seen.origin}/`)) {
+    found.push(`www answered ${seen.www.status} with ${seen.www.location ?? "no address"}, not a 301 to ${seen.origin}/.`);
   }
   if (seen.sitemapLocations < seen.openInSnapshot) {
     found.push(`The sitemap lists ${seen.sitemapLocations} addresses, fewer than the ${seen.openInSnapshot} open roles.`);

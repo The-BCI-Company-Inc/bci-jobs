@@ -99,3 +99,31 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Problem: green checks say the parts work, not that the whole is something a person would live in.
   - Done when: `node workshop/check-walked-live.ts`
   - Scope: `docs/pictures/live/`, `workshop/check-walked-live.ts`
+- [ ] 27. J. www.bci.jobs moves to bci.jobs
+  - Problem: www.bci.jobs does not resolve, so a link or a typed address with www reaches nothing. A second, tiny Worker owns that host and answers a 301 to the same path on bci.jobs; any other host is refused, so it cannot be pointed elsewhere.
+  - Done when: `pnpm exec vitest run tests/collector/www.test.ts` `node workshop/check-live.ts`
+  - Scope: `worker/www.ts`, `worker/www-redirect.ts`, `wrangler.www.jsonc`, `workshop/release.ts`, `workshop/check-live.ts`
+- [ ] 28. K1. Cloudflare Web Analytics reaches every page
+  - Problem: visits should be counted without a cookie, an address stored, or a script of ours. Cloudflare injects its beacon into HTML when it may: no response of ours may say `Cache-Control: no-transform`, any content policy must allow `static.cloudflareinsights.com` and `cloudflareinsights.com`, and the page budget must still pass with the beacon added. If it is still not injected 15 minutes after enabling, the site token is fetched and the snippet added to the layout with the token as a public build variable.
+  - Done when: `pnpm exec vitest run tests/collector/analytics.test.ts` `node workshop/check-live.ts`
+  - Scope: `worker/serve.ts`, `src/site/Layout.astro`, `workshop/check-live.ts`
+- [ ] 29. K2. Our own anonymous daily counters, shown on /status
+  - Problem: Web Analytics cannot count what is not a page (data files, role json and markdown, llms.txt, sitemap, agents). Per day, per kind of path, per country and per class of client (browser, a known crawler by name, agent-like, other) the Worker adds one to a D1 counter: no address and no user-agent string is stored, only the class. Static files the Worker never sees are not counted by us; Web Analytics counts the pages.
+  - Done when: `pnpm exec vitest run tests/collector/analytics.test.ts`
+  - Scope: `worker/analytics.ts`, `worker/migrations/`, `worker/status.ts`
+- [ ] 30. K3. Apply clicks counted by role, once a day
+  - Problem: the Apply button links to `/out/<role-slug>`, a 302 to the role's stored apply address with `utm_source=bci.jobs`, counted once per role per day. The redirect refuses any target that is not the role's stored apply address (an open redirect is the classic hole). robots.txt disallows `/out/`; the link is `rel=nofollow`.
+  - Done when: `pnpm exec vitest run tests/collector/outbound.test.ts`
+  - Scope: `worker/outbound.ts`, `src/site/RoleView.astro`, `src/pages/robots.txt.ts`
+- [ ] 31. L1. JobPosting markup on every role page
+  - Problem: Google lists a role as a job only with JobPosting structured data (guidelines read 2026-11-28). Title exactly the employer's; description the complete page text; datePosted the real source date; hiringOrganization; jobLocation with addressCountry (a role whose country is unknown gets no markup); a remote role uses applicantLocationRequirements and jobLocationType; no validThrough and no baseSalary; directApply false; only on single-role pages; a closed role stays 410.
+  - Done when: `pnpm exec vitest run tests/core/job-posting.test.ts`
+  - Scope: `src/core/job-posting.ts`, `src/core/places.ts`, `src/site/RoleView.astro`
+- [ ] 32. L2. Slice pages for modalities, places and employers
+  - Problem: people search "BCI jobs in Boston" or "EEG engineer jobs". About fifteen indexable pages (top modalities, places and employers by count, only where at least 5 roles are open), each with a canonical address, in the sitemap with a true lastmod, a short intro written from the data by a program (counts, top employers, newest, median time open when known; no model-written text) and a link into the filtered list. A slice that falls below 5 stops being linked and returns the list.
+  - Done when: `pnpm exec vitest run tests/core/slices.test.ts`
+  - Scope: `src/core/slices.ts`, `src/pages/`, `worker/serve.ts`
+- [ ] 33. L3. IndexNow for what changes, slice pages included
+  - Problem: new, changed and closed addresses, and slice pages whose count changed, are announced to IndexNow at the publish that changes them.
+  - Done when: `pnpm exec vitest run tests/collector/indexnow.test.ts`
+  - Scope: `worker/live.ts`, `worker/indexnow.ts`

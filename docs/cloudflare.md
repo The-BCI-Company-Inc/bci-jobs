@@ -70,6 +70,10 @@ A role has text unless its detail request failed or is waiting for the per-run l
 
 A role's modality is the one its title states (intracortical, ECoG, EEG, ultrasound, endovascular); when the title states none, it is the organisation's own (`modality` in `data/organisations.json`, set only where the organisation's own site or another primary source names one technology, with that page and the day it was read beside it in `modalitySource`; the table refuses a modality without its page), and the role record says which (`modalityBasis`: `title`, `organisation` or `none`). An organisation whose technology is several, is not named by a primary source, or fits none of the labels has no modality, so its roles stay "Not stated" rather than guessed. Checked and left unset on 2026-11-28: Echo Neurotechnologies (its site names no technology), Neuroelectrics (scalp EEG and scalp stimulation both), INBRAIN (a cortical film, no source says surface or penetrating), CoMind (optical blood-flow sensing) and Subsense (nanoparticles read optically).
 
+## www.bci.jobs
+
+A second Worker, `bci-jobs-www` (`wrangler.www.jsonc`, `worker/www.ts`), owns the host `www.bci.jobs` as a custom domain, which makes Cloudflare create the proxied DNS record itself. It answers a 301 to the same path on bci.jobs and refuses any other host. It never changes, so Workers Builds does not deploy it; `pnpm release` does. The Wrangler login has no DNS or redirect-rule scope, which is why this is a Worker and not a rule.
+
 ## Release, rollback and the live check
 
 - `pnpm release` refuses a dirty tree, a HEAD that is not on origin/main and a failing `pnpm check`; creates the D1 database and R2 bucket if they are missing, applies migrations to the remote database, and runs `wrangler deploy --env production` (whose build fetches the published snapshot, runs the static checks, builds and checks the site). The account is pinned in `wrangler.jsonc`, so it can only reach the BCI account.

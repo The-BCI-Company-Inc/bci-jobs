@@ -49,3 +49,13 @@ export async function fetchLive(address: string, asBrowserPage = false): Promise
     return throughResolver(url, Object.entries(sent).map(([name, value]) => `${name}: ${value}`));
   }
 }
+
+export async function fetchWithoutFollowing(address: string): Promise<LiveAnswer> {
+  const url = new URL(address);
+  try {
+    const response = await fetch(url, { redirect: "manual", headers: { "cache-control": "no-cache" } });
+    return { status: response.status, text: "", header: (name) => response.headers.get(name) };
+  } catch {
+    return throughResolver(url, ["cache-control: no-cache"]);
+  }
+}

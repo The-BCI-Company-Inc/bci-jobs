@@ -14,6 +14,7 @@ const good: LiveObservation = {
   samplePageStatus: 200,
   closedPageStatus: 410,
   answers: [{ path: "/", status: 200, expected: 200 }],
+  www: { status: 301, location: "https://bci.jobs/" },
   sitemapLocations: 50,
   budgetBytes: 12288,
   liveSeconds: [],
@@ -35,6 +36,12 @@ describe("what the live check refuses", () => {
     expect(liveFindings({ ...good, closedPageStatus: 200 })[0]).toContain("not 410");
     expect(liveFindings({ ...good, answers: [{ path: "/status", status: 404, expected: 200 }] })[0]).toContain("/status answered 404 to a browser, not 200");
     expect(liveFindings({ ...good, sitemapLocations: 10 })[0]).toContain("fewer than the 40");
+  });
+
+  test("www that does not move to the apex, or does not answer, is said", () => {
+    expect(liveFindings({ ...good, www: { status: 200, location: null } })[0]).toContain("not a 301 to https://bci.jobs/");
+    expect(liveFindings({ ...good, www: { status: 301, location: "https://example.com/" } })[0]).toContain("www answered 301");
+    expect(liveFindings({ ...good, www: null })).toEqual([]);
   });
 
   test("the fifteen-minute promise is judged only once there are enough publishes to have a 95th percentile", () => {

@@ -80,4 +80,6 @@ const output = wrangler(
   BOOTSTRAP ? { BOOTSTRAP: "1" } : {},
 );
 removeDirectory(SECRETS_DIRECTORY);
+const redirect = wrangler("deploy the www redirect", ["deploy", "-c", "wrangler.www.jsonc", "--message", message]);
+console.log(redirect.split("\n").slice(-4).join("\n"));
 console.log(output.split("\n").slice(-12).join("\n"));
