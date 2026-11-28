@@ -55,6 +55,14 @@ Dashboard click-path (the owner does these once; an agent never does):
 4. Store the URL as the Worker secret: `pnpm exec wrangler secret put DEPLOY_HOOK_URL --env production` (paste the URL).
 5. Set the second secret the same way: `MAIL_SECRET` (a long random value, for example `openssl rand -hex 32`).
 
+## Release, rollback and the live check
+
+- `pnpm release` refuses a dirty tree, a HEAD that is not on origin/main and a failing `pnpm check`; creates the D1 database and R2 bucket if they are missing, applies migrations to the remote database, and runs `wrangler deploy --env production` (whose build fetches the published snapshot, runs the static checks, builds and checks the site). The account is pinned in `wrangler.jsonc`, so it can only reach the BCI account.
+- The first deploy only: `pnpm release --bootstrap`. There is no snapshot to build from yet, so it deploys a placeholder page and writes the Worker's first secrets from a file it removes afterwards (`MAIL_SECRET` random, `DEPLOY_HOOK_URL` and `OWNER_EMAIL` empty until set with `wrangler secret put ... --env production`). Without `--bootstrap`, a missing snapshot stops the release; with it, an existing snapshot stops it.
+- `pnpm rollback [version-id]` moves production back to the previous Worker version (or the one named); the static pages roll back with it.
+- `pnpm check:live` compares the live site with its published snapshot: the built key equals the published key, the live list has the same open count, a role page is within its size budget, a closed role answers 410, the home page, robots.txt, sitemap.xml, llms.txt and /status answer, the sitemap lists every open role, and the 95th percentile of the recorded seconds from publish to live is within 900 (judged once there are 20 publishes). A page the laptop cannot resolve (a new name stays cached as absent for a while) is read through 1.1.1.1.
+- The test that a changed posting appears within 15 minutes is measured on real changes (the `snapshot.live` events, visible in `/data/events.jsonl`), not by planting a fake board on the live site.
+
 ## Who hears when something is wrong (no analytics, no outside account)
 
 A second Cron Trigger, every 15 minutes, runs `worker/watchdog.ts` and emails the owner at `OWNER_EMAIL` (a secret, never in the repository) from weekly@bci.jobs. Three things count:
