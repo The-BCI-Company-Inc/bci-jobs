@@ -275,8 +275,9 @@ describe("the door, on a database, with the emails it sends", () => {
     expect((await rolesNow()).some((role) => role.title.endsWith("to remove"))).toBe(false);
     const row = await db.prepare("SELECT status, record, email_hash FROM lab_posts WHERE slug = ?").bind(slugBefore.slug).first();
     expect(row).toMatchObject({ status: "removed", record: null });
-    const served = await handleRequest(new Request(absoluteUrl(`/role/${slugBefore.slug}/`)), { assets: { fetch: () => Promise.resolve(new Response("<html></html>", { status: 200 })) }, db, store: memoryStore(), mail: null });
+    const served = await handleRequest(new Request(absoluteUrl(`/role/${slugBefore.slug}/`)), { assets: { fetch: () => Promise.resolve(new Response("<html><h1>The text the lab typed</h1></html>", { status: 200 })) }, db, store: memoryStore(), mail: null });
     expect(served.status).toBe(410);
+    expect(await served.text()).not.toContain("The text the lab typed");
   }, 60000);
 
   test("case 15: a chemistry postdoc with no brain interface words, from a real university, is held and not listed", async () => {

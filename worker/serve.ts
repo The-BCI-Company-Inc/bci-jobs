@@ -100,7 +100,10 @@ async function route(request: Request, env: ServeEnvironment): Promise<Response>
   }
   if (isRoleAddress(url.pathname) && (request.method === "GET" || request.method === "HEAD")) {
     const slug = url.pathname.split("/")[2] ?? "";
-    if ((await closedOn(env.db, slug)) !== null || (await removedSlug(env.db, slug))) {
+    if (await removedSlug(env.db, slug)) {
+      return new Response(request.method === "GET" ? GONE_PAGE : null, { status: 410, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+    }
+    if ((await closedOn(env.db, slug)) !== null) {
       const page = await env.assets.fetch(request);
       const headers = new Headers({ "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300", "x-robots-tag": "noindex" });
       const body = page.status === 200 && request.method === "GET" ? withoutJobMarkup(await page.text()) : request.method === "GET" ? GONE_PAGE : null;
