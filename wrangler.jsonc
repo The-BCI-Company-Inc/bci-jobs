@@ -21,7 +21,7 @@
     { "name": "SUBSCRIBE_BY_EMAIL", "namespace_id": "1002", "simple": { "limit": 1, "period": 60 } }
   ],
   "secrets": { "required": ["DEPLOY_HOOK_URL", "MAIL_SECRET", "OWNER_EMAIL"] },
-  "vars": { "ENVIRONMENT": "development", "DIGEST_ENABLED": "false" },
+  "vars": { "ENVIRONMENT": "development", "DIGEST_ENABLED": "false", "POSTAL_ADDRESS": "" },
   "build": { "command": "pnpm build" },
   "env": {
     "production": {
@@ -38,7 +38,7 @@
         { "name": "SUBSCRIBE_BY_EMAIL", "namespace_id": "1002", "simple": { "limit": 1, "period": 60 } }
       ],
       "secrets": { "required": ["DEPLOY_HOOK_URL", "MAIL_SECRET", "OWNER_EMAIL"] },
-      "vars": { "ENVIRONMENT": "production", "DIGEST_ENABLED": "false" },
+      "vars": { "ENVIRONMENT": "production", "DIGEST_ENABLED": "false", "POSTAL_ADDRESS": "" },
       "build": { "command": "node workshop/bootstrap-site.ts || (pnpm snapshot:fetch && pnpm check:build && pnpm build:production && node workshop/check-dist.ts)" }
     }
   }

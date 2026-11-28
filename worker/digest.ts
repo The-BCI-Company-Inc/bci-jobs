@@ -13,6 +13,7 @@ export interface DigestContext {
   readonly sender: EmailSender;
   readonly secret: string;
   readonly enabled: boolean;
+  readonly postalAddress: string;
   readonly now: string;
 }
 
@@ -21,16 +22,23 @@ export interface DigestRun {
   readonly skipped: number;
   readonly failed: number;
   readonly disabled: boolean;
+  readonly refusal: string | null;
 }
 
 function scopeOf(value: string): MailScope {
   return value === "search" ? "search" : "all";
 }
 
+export const MISSING_ADDRESS = "The weekly email is not sent: no postal address is configured (POSTAL_ADDRESS in wrangler.jsonc), and a commercial email must carry one.";
+
 export async function sendDigests(ctx: DigestContext): Promise<DigestRun> {
   if (!ctx.enabled) {
     await recordEvent(ctx.db, { at: ctx.now, kind: "digest.disabled", roleId: null, detail: {} });
-    return { sent: 0, skipped: 0, failed: 0, disabled: true };
+    return { sent: 0, skipped: 0, failed: 0, disabled: true, refusal: null };
+  }
+  if (ctx.postalAddress.trim() === "") {
+    await recordEvent(ctx.db, { at: ctx.now, kind: "digest.refused", roleId: null, detail: { reason: MISSING_ADDRESS } });
+    return { sent: 0, skipped: 0, failed: 0, disabled: true, refusal: MISSING_ADDRESS };
   }
   const today = ctx.now.slice(0, 10);
   const roles = (await readAllRoles(ctx.db)).map((stored) => stored.role);
@@ -58,8 +66,8 @@ export async function sendDigests(ctx: DigestContext): Promise<DigestRun> {
         to: textField(row, "email", "subscribers"),
         from: SENDER,
         subject: digestSubject(digest.total, today),
-        html: digestHtml(digest, scope, query, link),
-        text: digestText(digest, scope, query, link),
+        html: digestHtml(digest, scope, query, link, ctx.postalAddress),
+        text: digestText(digest, scope, query, link, ctx.postalAddress),
         headers: { "List-Unsubscribe": `<${link}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
       });
       await ctx.db.prepare("UPDATE subscribers SET last_digest_on = ? WHERE id = ?").bind(today, id).run();
@@ -71,5 +79,5 @@ export async function sendDigests(ctx: DigestContext): Promise<DigestRun> {
     }
   }
   await recordEvent(ctx.db, { at: ctx.now, kind: "digest.finished", roleId: null, detail: { sent, skipped, failed } });
-  return { sent, skipped, failed, disabled: false };
+  return { sent, skipped, failed, disabled: false, refusal: null };
 }

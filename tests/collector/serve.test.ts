@@ -6,6 +6,7 @@ import { vendorOrigin } from "../../worker/adapters/vendor-hosts.ts";
 import { collect, LOCK_NAME, MAX_DETAILS_PER_RUN, type CollectContext } from "../../worker/collect.ts";
 import { PoliteClient, type Clock, type TransportResponse } from "../../worker/conduct.ts";
 import { type Database } from "../../worker/database.ts";
+import { DATASET_KEYS } from "../../worker/datasets.ts";
 import { requestBuild } from "../../worker/deploy-hook.ts";
 import { listEvents, recordEvent } from "../../worker/events.ts";
 import { confirmLive } from "../../worker/live.ts";
@@ -123,6 +124,7 @@ describe("one run of the collector", () => {
     expect(run.reports.map((report) => report.result).sort()).toEqual(["applied", "applied"]);
     expect(run.published).toMatchObject({ published: true, open: 3 });
     expect(builds).toEqual([T0]);
+    expect(store.keys()).toEqual(expect.arrayContaining([DATASET_KEYS.roles, DATASET_KEYS.events]));
     const roles = await readOrganisationRoles(db, "acme");
     expect(roles).toHaveLength(2);
     expect(roles[0]?.role.description[0]?.kind).toBe("paragraph");
@@ -257,6 +259,27 @@ describe("a list the source says has not changed", () => {
       await collect(fresh, "2026-11-29T06:00:00Z");
       const second = await collect(fresh, "2026-11-29T07:00:00Z");
       expect(second.reports.map((report) => report.result)).toEqual(["not-modified"]);
+    } finally {
+      await clean.dispose();
+    }
+  }, 120000);
+});
+
+describe("the open data files", () => {
+  test("are built by the first run even when it publishes nothing new, and not rebuilt while they exist and nothing is published", async () => {
+    const internet = new Internet();
+    internet.serve(listUrl(bamboo), { result: [] });
+    const clean = await openLocalDatabase("serve-data");
+    try {
+      const store = memoryStore();
+      const fresh: CollectContext = { ...context(internet, store, [bamboo]), db: clean.db };
+      await collect(fresh, "2026-11-29T06:00:00Z");
+      expect(store.keys()).toEqual(expect.arrayContaining([DATASET_KEYS.roles]));
+      const before = await store.get(DATASET_KEYS.roles);
+      await store.put(DATASET_KEYS.roles, "marker");
+      await collect(fresh, "2026-11-29T07:00:00Z");
+      expect(await store.get(DATASET_KEYS.roles)).toBe("marker");
+      expect(before).not.toBe("marker");
     } finally {
       await clean.dispose();
     }

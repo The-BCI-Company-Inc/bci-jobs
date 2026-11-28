@@ -64,7 +64,7 @@ export default {
       context.waitUntil(
         mail === null
           ? recordEvent(env.DB, { at, kind: "digest.not-configured", roleId: null, detail: {} })
-          : sendDigests({ db: mail.db, sender: mail.sender, secret: mail.secret, enabled: digestFlag === "true", now: at }),
+          : sendDigests({ db: mail.db, sender: mail.sender, secret: mail.secret, enabled: digestFlag === "true", postalAddress: env.POSTAL_ADDRESS, now: at }),
       );
       return;
     }

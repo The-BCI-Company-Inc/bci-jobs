@@ -57,7 +57,7 @@ describe("what goes in a weekly email", () => {
     const digest = digestRoles(roles, "all", "", TODAY);
     expect(digest.shown).toHaveLength(MAX_DIGEST_ROLES);
     expect(digest.total).toBe(MAX_DIGEST_ROLES + 5);
-    expect(digestText(digest, "all", "", "https://example.com/u")).toContain("And 5 more");
+    expect(digestText(digest, "all", "", "https://example.com/u", "1 Example Street")).toContain("And 5 more");
   });
 
   test("the subject counts the roles", () => {
@@ -67,12 +67,12 @@ describe("what goes in a weekly email", () => {
 
   test("titles are escaped, roles link to this site, and the unsubscribe link is in both bodies", () => {
     const digest = digestRoles([role("x", { title: "<script>alert(1)</script> Engineer" })], "all", "", TODAY);
-    const html = digestHtml(digest, "all", "", "https://example.com/u?t=1");
+    const html = digestHtml(digest, "all", "", "https://example.com/u?t=1", "1 Example Street");
     expect(html).not.toContain("<script>");
     expect(html).toContain("https://bci.jobs/role/role-x/");
     expect(html).not.toContain("https://example.com/apply");
     expect(html).toContain("https://example.com/u?t=1");
-    expect(digestText(digest, "all", "", "https://example.com/u?t=1")).toContain("https://example.com/u?t=1");
+    expect(digestText(digest, "all", "", "https://example.com/u?t=1", "1 Example Street")).toContain("https://example.com/u?t=1");
   });
 
   test("a saved search is cut to a plain search address: no page, no sort, a length cap", () => {
@@ -126,16 +126,33 @@ describe("the weekly job", () => {
     await addSubscriber("s1", "one@example.com", "all", "");
     await addRole("r1");
     const { sender, sent } = capture();
-    const run = await sendDigests({ db, sender, secret: SECRET, enabled: false, now: "2026-11-30T15:00:00Z" });
+    const run = await sendDigests({ db, sender, secret: SECRET, enabled: false, postalAddress: "", now: "2026-11-30T15:00:00Z" });
     expect(run.disabled).toBe(true);
     expect(sent).toEqual([]);
     expect((await listEvents(db, 20)).some((event) => event.kind === "digest.disabled")).toBe(true);
   });
 
+  test("switched on with no postal address, the send refuses and says which address is missing", async () => {
+    const { sender, sent } = capture();
+    for (const missing of ["", "   "]) {
+      const run = await sendDigests({ db, sender, secret: SECRET, enabled: true, postalAddress: missing, now: "2026-11-30T15:00:00Z" });
+      expect(run).toMatchObject({ sent: 0, disabled: true });
+      expect(run.refusal).toContain("POSTAL_ADDRESS");
+    }
+    expect(sent).toEqual([]);
+    expect((await listEvents(db, 20)).some((event) => event.kind === "digest.refused")).toBe(true);
+  });
+
+  test("the postal address is on the email, in the text and in the page", () => {
+    const digest = digestRoles([role("a", { listedOn: "2026-11-27" })], "all", "", "2026-11-30");
+    expect(digestText(digest, "all", "", "https://example.com/u", "1 Example Street")).toContain("1 Example Street");
+    expect(digestHtml(digest, "all", "", "https://example.com/u", "1 Example Street")).toContain("1 Example Street");
+  });
+
   test("each subscriber gets one email from the weekly address, with one-click unsubscribe headers and a link that works", async () => {
     await addSubscriber("s2", "two@example.com", "search", "?f=fn%3AResearch%20%26%20science");
     const { sender, sent } = capture();
-    const run = await sendDigests({ db, sender, secret: SECRET, enabled: true, now: "2026-11-30T15:00:00Z" });
+    const run = await sendDigests({ db, sender, secret: SECRET, enabled: true, postalAddress: "1 Example Street, Example City", now: "2026-11-30T15:00:00Z" });
     expect(run).toMatchObject({ sent: 1, skipped: 1, failed: 0 });
     expect(sent.map((message) => message.to)).toEqual(["one@example.com"]);
     const message = sent[0];
@@ -149,7 +166,7 @@ describe("the weekly job", () => {
 
   test("a second run the same day sends nothing again", async () => {
     const { sender, sent } = capture();
-    const run = await sendDigests({ db, sender, secret: SECRET, enabled: true, now: "2026-11-30T15:05:00Z" });
+    const run = await sendDigests({ db, sender, secret: SECRET, enabled: true, postalAddress: "1 Example Street, Example City", now: "2026-11-30T15:05:00Z" });
     expect(run.sent).toBe(0);
     expect(sent).toEqual([]);
   });
@@ -159,7 +176,7 @@ describe("the weekly job", () => {
     await addSubscriber("s3", "three@example.com", "all", "");
     await addSubscriber("s4", "four@example.com", "all", "");
     const { sender, sent } = capture(["three@example.com"]);
-    const run = await sendDigests({ db, sender, secret: SECRET, enabled: true, now: "2026-12-07T15:00:00Z" });
+    const run = await sendDigests({ db, sender, secret: SECRET, enabled: true, postalAddress: "1 Example Street, Example City", now: "2026-12-07T15:00:00Z" });
     expect(run).toMatchObject({ sent: 2, failed: 1 });
     expect(sent.map((message) => message.to)).toContain("four@example.com");
     const failure = (await listEvents(db, 50)).find((event) => event.kind === "digest.failed");
@@ -169,7 +186,7 @@ describe("the weekly job", () => {
 
   test("a week with no new roles sends nothing and is marked done", async () => {
     const { sender, sent } = capture();
-    const run = await sendDigests({ db, sender, secret: SECRET, enabled: true, now: "2027-01-15T15:00:00Z" });
+    const run = await sendDigests({ db, sender, secret: SECRET, enabled: true, postalAddress: "1 Example Street, Example City", now: "2027-01-15T15:00:00Z" });
     expect(run.sent).toBe(0);
     expect(sent).toEqual([]);
   });

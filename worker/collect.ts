@@ -1,6 +1,7 @@
 import { type CatalogueEntry } from "../src/core/catalogue.ts";
 import { adapterFor } from "./adapters/index.ts";
 import { type PoliteClient } from "./conduct.ts";
+import { DATASET_KEYS, buildDatasets } from "./datasets.ts";
 import { buildDue } from "./build-gate.ts";
 import { changesOf, type Database } from "./database.ts";
 import { recordEvent } from "./events.ts";
@@ -82,6 +83,9 @@ export async function collect(ctx: CollectContext, now: string): Promise<Collect
       client.events.map((entry) => ({ at: now, kind: entry.kind, roleId: null, detail: { host: entry.host, status: entry.status } })),
     );
     const published = await publishSnapshot(ctx.db, ctx.store, ctx.catalogue, now);
+    if (published.published || (await ctx.store.get(DATASET_KEYS.roles)) === null) {
+      await buildDatasets(ctx.db, ctx.store, ctx.catalogue, now);
+    }
     if (ctx.requestBuild !== null) {
       const decision = await buildDue(ctx.db, now);
       if (decision.due) {

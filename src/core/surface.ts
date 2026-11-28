@@ -2,7 +2,7 @@ import { absoluteUrl, roleAddress } from "./address.ts";
 import { formatShortDate } from "./dates.ts";
 import { placeText } from "./places.ts";
 import { type Block, listedRole, NOT_STATED, type Role } from "./role.ts";
-import { LIST_DESCRIPTION, LIST_TITLE, SITE_NAME, SITE_ORIGIN } from "./site.ts";
+import { LIST_DESCRIPTION, LIST_TITLE, MAINTAINER_ADDRESS, MAINTAINER_NAME, SITE_NAME, SITE_ORIGIN } from "./site.ts";
 
 export const DATASET_LICENSE = "CC BY 4.0";
 export const DATASET_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
@@ -108,6 +108,6 @@ export function llmsText(): string {
     "",
     "- Apply at the employer: every role's applyUrl is the employer's own page.",
     "- A closed role keeps its address and answers 410.",
-    `- Maintained by BCI.INC (https://bci.inc).`,
+    `- Maintained by ${MAINTAINER_NAME} (${MAINTAINER_ADDRESS}).`,
   ].join("\n").concat("\n");
 }

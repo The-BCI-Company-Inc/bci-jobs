@@ -39,13 +39,13 @@ function seeAllUrl(scope: MailScope, query: string): string {
   return absoluteUrl(`/${scope === "search" ? canonicalQuery(query) : ""}`);
 }
 
-export function digestText(digest: Digest, scope: MailScope, query: string, unsubscribeUrl: string): string {
+export function digestText(digest: Digest, scope: MailScope, query: string, unsubscribeUrl: string, postalAddress: string): string {
   const lines = digest.shown.map((role) => `${role.title}\n${role.employer}, ${placeText(listedRole(role))}\n${absoluteUrl(roleAddress(role.slug))}`);
   const more = digest.total > digest.shown.length ? [`And ${digest.total - digest.shown.length} more: ${seeAllUrl(scope, query)}`] : [];
-  return [`New roles this week on ${SITE_NAME}`, "", ...lines.flatMap((line) => [line, ""]), ...more, `All roles: ${seeAllUrl(scope, query)}`, "", `You get this email because you asked for it at ${SITE_NAME}. Unsubscribe: ${unsubscribeUrl}`, `Maintained by ${MAINTAINER_NAME}, ${MAINTAINER_ADDRESS}`].join("\n");
+  return [`New roles this week on ${SITE_NAME}`, "", ...lines.flatMap((line) => [line, ""]), ...more, `All roles: ${seeAllUrl(scope, query)}`, "", `You get this email because you asked for it at ${SITE_NAME}. Unsubscribe: ${unsubscribeUrl}`, `Maintained by ${MAINTAINER_NAME}, ${MAINTAINER_ADDRESS}`, postalAddress].join("\n");
 }
 
-export function digestHtml(digest: Digest, scope: MailScope, query: string, unsubscribeUrl: string): string {
+export function digestHtml(digest: Digest, scope: MailScope, query: string, unsubscribeUrl: string, postalAddress: string): string {
   const items = digest.shown
     .map(
       (role) =>
@@ -53,7 +53,7 @@ export function digestHtml(digest: Digest, scope: MailScope, query: string, unsu
     )
     .join("");
   const more = digest.total > digest.shown.length ? `<p>And ${digest.total - digest.shown.length} more on the site.</p>` : "";
-  return `<!doctype html><html lang="en"><body style="margin:0;padding:24px;font-family:-apple-system,Helvetica,Arial,sans-serif;color:#111;background:#fff"><div style="max-width:560px;margin:0 auto"><h1 style="font-size:20px;margin:0 0 16px">New roles this week on ${escapeHtml(SITE_NAME)}</h1><ul style="list-style:none;margin:0;padding:0">${items}</ul>${more}<p><a href="${escapeHtml(seeAllUrl(scope, query))}" style="color:#111">See all roles</a></p><hr style="border:0;border-top:1px solid #ddd;margin:24px 0"><p style="font-size:13px;color:#555">You get this email because you asked for it at ${escapeHtml(SITE_NAME)}. <a href="${escapeHtml(unsubscribeUrl)}" style="color:#555">Unsubscribe</a>. Maintained by <a href="${escapeHtml(MAINTAINER_ADDRESS)}" style="color:#555">${escapeHtml(MAINTAINER_NAME)}</a>.</p></div></body></html>`;
+  return `<!doctype html><html lang="en"><body style="margin:0;padding:24px;font-family:-apple-system,Helvetica,Arial,sans-serif;color:#111;background:#fff"><div style="max-width:560px;margin:0 auto"><h1 style="font-size:20px;margin:0 0 16px">New roles this week on ${escapeHtml(SITE_NAME)}</h1><ul style="list-style:none;margin:0;padding:0">${items}</ul>${more}<p><a href="${escapeHtml(seeAllUrl(scope, query))}" style="color:#111">See all roles</a></p><hr style="border:0;border-top:1px solid #ddd;margin:24px 0"><p style="font-size:13px;color:#555">You get this email because you asked for it at ${escapeHtml(SITE_NAME)}. <a href="${escapeHtml(unsubscribeUrl)}" style="color:#555">Unsubscribe</a>. Maintained by <a href="${escapeHtml(MAINTAINER_ADDRESS)}" style="color:#555">${escapeHtml(MAINTAINER_NAME)}</a>.<br>${escapeHtml(postalAddress)}</p></div></body></html>`;
 }
 
 export function confirmationText(confirmUrl: string): string {
