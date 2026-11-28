@@ -268,8 +268,24 @@ describe("a day of the collector over the lists", () => {
       internet.answers.set(`${base}03${String(index).padStart(4, "0")}.html`, "<TITLE>[Eeglablist] Postdoc position</TITLE><I>Mon Nov  2 05:00:00 PST 2026</I><PRE>We are hiring a brain-computer interface postdoc.</PRE>");
     }
     await run(internet, "2026-12-01T06:00:00Z");
-    expect(internet.calls.filter((url) => url.startsWith(`${base}03`))).toHaveLength(15);
+    const opened = internet.calls.filter((url) => url.startsWith(`${base}03`));
+    expect(opened).toHaveLength(15);
+    expect(opened[0]).toBe(`${base}030019.html`);
+    expect(opened.at(-1)).toBe(`${base}030005.html`);
     const found = Object.entries(await states()).filter(([id]) => id.startsWith("eeglablist:03"));
     expect(found).toHaveLength(15);
+  }, 60000);
+
+  test("only the newest hundred and fifty messages of a year's index are looked at, and a post older than ninety days is rejected without its page being read", async () => {
+    const internet = new Internet();
+    const entries = Array.from({ length: 200 }, (_, index) => `<LI><A HREF="04${String(index).padStart(4, "0")}.html">[Eeglablist] Conference ${index}</A><A NAME="${index}">&nbsp;</A>\n<I>A Person</I>`);
+    internet.answers.set(named(eeglablist).url.replace("{year}", "2026"), `<UL>${entries.join("\n")}</UL>`);
+    const old = `<div class="thread"><a name="O1" href="/hyperkitty/list/comp-neuro%40lists.cnsorg.org/thread/OLDPOST1/" class="thread-title">Postdoc BCI old post</a><span class="thread-date d-none" title="June 1, 2026, 9:02 p.m."></span><span class="expander collapsed" style="color: #999">We are hiring a brain-computer interface postdoc. ${origin(`www.${HOME}`)}/jobs/oldpost</span></div>`;
+    internet.answers.set(monthAddress("2026-12-10T06:00:00Z"), `<html><body>${old}</body></html>`);
+    await run(internet, "2026-12-10T06:00:00Z");
+    const found = await states();
+    expect(Object.keys(found).filter((id) => id.startsWith("eeglablist:04"))).toHaveLength(150);
+    expect(found["comp-neuro:OLDPOST1"]).toBe("rejected");
+    expect(internet.calls.some((url) => url.endsWith("/jobs/oldpost"))).toBe(false);
   }, 60000);
 });

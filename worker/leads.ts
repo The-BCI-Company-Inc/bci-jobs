@@ -3,6 +3,7 @@ import domainsFile from "../data/university-domains.json" with { type: "json" };
 import { textField, textOrNullField } from "../src/core/door.ts";
 import { admission } from "../src/core/academic.ts";
 import { positionOf } from "../src/core/academic.ts";
+import { daysBetween } from "../src/core/dates.ts";
 import { deadlineOf } from "../src/core/extract.ts";
 import { toBlocks } from "../src/core/html-door.ts";
 import { institutionOf, parseDomains, plainOf } from "../src/core/lab-post.ts";
@@ -28,13 +29,14 @@ import { type PoliteClient } from "./conduct.ts";
 import { integerField, rowList, type Database } from "./database.ts";
 import { type NewEvent } from "./events.ts";
 import { freeSlug } from "./lab-door.ts";
-import { endedOn } from "./lifecycle.ts";
+import { MAX_DAYS_LISTED, endedOn } from "./lifecycle.ts";
 import { DAILY_INTERVAL_MILLISECONDS, readSources, writeSource } from "./sources.ts";
 import { applyPlan, readOrganisationRoles, recordEvents } from "./store.ts";
 
 export const LEADS_ORGANISATION = "leads";
 export const MAX_MESSAGES_PER_RUN = 15;
 export const MAX_PAGES_PER_RUN = 10;
+export const NEWEST_MESSAGES = 150;
 export const MAX_ATTEMPTS = 3;
 export const LEAD_LISTS: readonly LeadList[] = parseLeadLists(leadListsFile);
 const DOMAINS = parseDomains(domainsFile);
@@ -134,7 +136,8 @@ async function readList(ctx: LeadsContext, list: LeadList, events: NewEvent[]): 
   }
   let created = 0;
   let messages = 0;
-  for (const item of items) {
+  const newest = list.kind === "pipermail" ? items.slice(-NEWEST_MESSAGES).reverse() : items;
+  for (const item of newest) {
     if (known.has(`${list.id}:${item.key}`) || item.key === "") {
       continue;
     }
@@ -175,7 +178,7 @@ interface PendingLead {
 }
 
 async function pendingLeads(db: Database, limit: number): Promise<readonly PendingLead[]> {
-  const rows = rowList(await db.prepare("SELECT id, title, posted_on, link, attempts FROM leads WHERE state = 'link' ORDER BY first_seen_at LIMIT ?").bind(limit).all(), "pending leads");
+  const rows = rowList(await db.prepare("SELECT id, title, posted_on, link, attempts FROM leads WHERE state = 'link' ORDER BY posted_on DESC, first_seen_at LIMIT ?").bind(limit).all(), "pending leads");
   return rows.map((row, index) => ({ id: textField(row, "id", `pending[${index}]`), title: textField(row, "title", `pending[${index}]`), postedOn: textOrNullField(row, "posted_on", `pending[${index}]`), link: textField(row, "link", `pending[${index}]`), attempts: integerField(row, "attempts", `pending[${index}]`) }));
 }
 
@@ -248,6 +251,11 @@ async function resolveLeads(ctx: LeadsContext, events: NewEvent[]): Promise<{ li
   let listed = 0;
   let rejected = 0;
   for (const lead of await pendingLeads(ctx.db, MAX_PAGES_PER_RUN)) {
+    if (lead.postedOn !== null && daysBetween(lead.postedOn, ctx.now.slice(0, 10)) > MAX_DAYS_LISTED) {
+      await setState(ctx.db, lead.id, "rejected", "older than ninety days", lead.attempts, null, ctx.now);
+      rejected += 1;
+      continue;
+    }
     const answer = await ctx.client.get(lead.link);
     if (answer.kind === "missing") {
       await setState(ctx.db, lead.id, "rejected", "the page is gone", lead.attempts, null, ctx.now);
