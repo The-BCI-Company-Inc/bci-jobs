@@ -1,0 +1,9 @@
+{
+  "origin": "https://bci.jobs",
+  "walked": "2026-11-28",
+  "how": "a headless Chrome of our own (desktop 1280 by 900, and a 390 by 844 touch profile at 2x), reaching the live Cloudflare address; the lab door was filled and sent once with the owner's own address on the owner domain, the confirm link and then the remove link were pressed from the owner's inbox, and the closed address was looked at after",
+  "notYetWalked": [
+    "the lab door with a university address other than the owner's: no lab has used it yet",
+    "the removed role's address after the next snapshot: the published snapshot held the text for up to 30 minutes after removal"
+  ]
+}

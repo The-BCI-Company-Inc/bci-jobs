@@ -182,13 +182,13 @@ The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academi
   - Problem: a launch with no academic roles is the empty board the study is meant to avoid.
   - Done when: `node workshop/check-launch-academic.ts`
   - Scope: `workshop/check-launch-academic.ts`
-- [ ] 47. AC16. Walked as a visitor and as a lab, desktop and phone
+- [x] 47. AC16. Walked as a visitor and as a lab, desktop and phone
   - Problem: green checks say the parts work, not that the whole is something a person would use.
   - Done when: `node workshop/check-walked-live.ts academic`
   - Scope: `docs/pictures/academic/`, `workshop/check-walked-live.ts`
-- [ ] 48. AC17. Scheduled web search finds what no feed carries
+- [x] 48. AC17. Scheduled web search finds what no feed carries
   - Problem: web search found 67 of the 83 gold openings with 89% of its hits real, all announced only on a lab page, an HR page or a social post. A hit is a lead: the page is read through the same conduct rules and admitted by the same rule, never listed on its snippet. Needs `EXA_API_KEY`.
-  - Waiting on: the key as a Worker secret (`pnpm exec wrangler secret put EXA_API_KEY --env production`); the code is live and records `search.not-configured` until then.
+  - Done: `EXA_API_KEY` is a production Worker secret; the first live run (2026-11-28 22:55 UTC) asked 3 queries a run, found about 126 pages, listed 5 as academic roles and rejected 47 on the admission rule; a hard limit of 2,000 searches a month is counted from the events.
   - Done when: `pnpm exec vitest run tests/academic/search.test.ts`
   - Scope: `worker/search.ts`, `src/core/search.ts`, `worker/leads.ts`, `data/search-queries.json`, `fixtures/academic/`
 - [ ] 49. AC19. The funding signal is recorded for a year, so the question can be answered
