@@ -88,6 +88,16 @@ describe("every page says what it is", () => {
     expect(htmlViolations("index.html", followed)[0]?.message).toContain("must go to /out/<slug>");
   });
 
+  test("a slice page with too few roles, or without the link into the list, is refused", () => {
+    const rows = (count: number): string => '<a class="row" href="/role/x/">r</a>'.repeat(count);
+    const link = '<a class="u" href="/?f=mod%3AEEG">Search and filter every open role</a>';
+    const slice = (body: string): string => goodPage("", `<h1>EEG jobs</h1>${body}`).replace("https://bci.jobs/", "https://bci.jobs/jobs/modality/eeg/");
+    const file = "jobs/modality/eeg/index.html";
+    expect(htmlViolations(file, slice(rows(5) + link))).toEqual([]);
+    expect(htmlViolations(file, slice(rows(4) + link))[0]?.message).toContain("lists 4 roles");
+    expect(htmlViolations(file, slice(rows(5)))[0]?.message).toContain("link into the filtered list");
+  });
+
   test("a closed role that offers Apply is refused", () => {
     const page = goodPage("", '<h1>Role</h1><p>This role closed on Nov 24 and is no longer open.</p><a data-apply href="/out/a" rel="nofollow noopener">Apply</a>');
     expect(htmlViolations("index.html", page)[0]?.message).toContain("closed role");

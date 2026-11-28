@@ -4,6 +4,8 @@ import { EMPTY_STATE, filterRoles, indexRoles, pageSlice, selectionOf, type Face
 import { LIST_TITLE } from "../core/site.ts";
 import { todayUtc } from "../core/dates.ts";
 import { isOpen, listedRole, type Role } from "../core/role.ts";
+import { slicesOf } from "../core/slices.ts";
+import BrowseLinks from "./BrowseLinks.astro";
 
 interface Props {
   readonly roles: readonly Role[];
@@ -13,6 +15,7 @@ interface Props {
 const { roles, asOf } = Astro.props;
 const index = indexRoles(roles.filter(isOpen).map(listedRole), todayUtc(Date.parse(asOf)));
 const rows = filterRoles(index, EMPTY_STATE);
+const slices = slicesOf(roles);
 const open = new Set<FacetId>(FACET_DEFINITIONS.filter((facet) => facet.openAtStart).map((facet) => facet.id));
 const rail = railHtml({ index, selection: selectionOf([]), terms: [], typeAhead: { place: "", emp: "" }, showAll: { place: false, emp: false } }, open);
 ---
@@ -61,4 +64,5 @@ const rail = railHtml({ index, selection: selectionOf([]), terms: [], typeAhead:
       <nav class="pager" id="pager" aria-label="Pages" set:html={pagerHtml(rows.length, 1)}></nav>
     </div>
   </div>
+  <BrowseLinks slices={slices} />
 </section>

@@ -1,7 +1,7 @@
 import { absoluteUrl, roleAddress } from "../src/core/address.ts";
-import { asFields, textField, textOrNullField } from "../src/core/door.ts";
+import { asFields, asList, textField, textOrNullField } from "../src/core/door.ts";
 import { INDEXNOW_KEY, SITE_ORIGIN } from "../src/core/site.ts";
-import { rowList, type Database } from "./database.ts";
+import { integerField, rowList, type Database } from "./database.ts";
 import { type Poster } from "./deploy-hook.ts";
 import { listEvents, recordEvent } from "./events.ts";
 import { INDEXNOW_ENDPOINT } from "./outside-hosts.ts";
@@ -17,16 +17,36 @@ export type LiveResult = "no-snapshot" | "already-live" | "not-yet" | "live";
 
 const CHANGE_KINDS = ["role.first-seen", "role.changed", "role.closed", "role.reopened"];
 
-async function liveKey(ctx: LiveContext): Promise<string | null> {
+interface Build {
+  readonly snapshotKey: string | null;
+  readonly slices: readonly string[];
+}
+
+export const SLICE_SEPARATOR = ";";
+
+async function liveBuild(ctx: LiveContext): Promise<Build | null> {
   const response = await ctx.assets.fetch(new Request(`${SITE_ORIGIN}/build.json`));
   if (response.status !== 200) {
     return null;
   }
   try {
-    return textOrNullField(asFields(JSON.parse(await response.text()), "build.json"), "snapshotKey", "build.json");
+    const fields = asFields(JSON.parse(await response.text()), "build.json");
+    const slices = fields["slices"] === undefined ? [] : asList(fields["slices"], "build.json.slices").map((entry, index) => {
+      const slice = asFields(entry, `build.json.slices[${index}]`);
+      return [textField(slice, "path", "slice"), integerField(slice, "count", "slice"), textField(slice, "lastmod", "slice")].join("|");
+    });
+    return { snapshotKey: textOrNullField(fields, "snapshotKey", "build.json"), slices };
   } catch {
     return null;
   }
+}
+
+export function changedSlicePaths(announced: readonly string[], current: readonly string[]): string[] {
+  const before = new Set(announced);
+  const pathOf = (stamp: string): string => stamp.split("|")[0] ?? "";
+  const added = current.filter((stamp) => !before.has(stamp)).map(pathOf);
+  const dropped = announced.filter((stamp) => !current.some((other) => pathOf(other) === pathOf(stamp))).map(pathOf);
+  return [...new Set([...added, ...dropped])];
 }
 
 async function changedUrls(db: Database, since: string | null): Promise<string[]> {
@@ -48,17 +68,20 @@ export async function confirmLive(ctx: LiveContext, now: string): Promise<LiveRe
   if (last?.detail["key"] === pointer.snapshotKey) {
     return "already-live";
   }
-  if ((await liveKey(ctx)) !== pointer.snapshotKey) {
+  const build = await liveBuild(ctx);
+  if (build?.snapshotKey !== pointer.snapshotKey) {
     return "not-yet";
   }
   const seconds = Math.round((Date.parse(now) - Date.parse(pointer.movedAt)) / 1000);
   await recordEvent(ctx.db, { at: now, kind: "snapshot.live", roleId: null, detail: { key: pointer.snapshotKey, seconds } });
   if (ctx.indexNow !== null) {
-    const urls = await changedUrls(ctx.db, last?.at ?? null);
+    const announced = (await listEvents(ctx.db, 500)).find((entry) => entry.kind === "indexnow.pinged" && typeof entry.detail["slices"] === "string")?.detail["slices"];
+    const previous = typeof announced === "string" && announced !== "" ? announced.split(SLICE_SEPARATOR) : [];
+    const urls = [...(await changedUrls(ctx.db, last?.at ?? null)), ...changedSlicePaths(previous, build.slices).map((path) => absoluteUrl(path))];
     const body = JSON.stringify({ host: new URL(SITE_ORIGIN).host, key: INDEXNOW_KEY, keyLocation: `${SITE_ORIGIN}/${INDEXNOW_KEY}.txt`, urlList: urls.slice(0, 10000) });
     try {
       const answer = await ctx.indexNow(INDEXNOW_ENDPOINT, body);
-      await recordEvent(ctx.db, { at: now, kind: "indexnow.pinged", roleId: null, detail: { urls: urls.length, status: answer.status } });
+      await recordEvent(ctx.db, { at: now, kind: "indexnow.pinged", roleId: null, detail: { urls: urls.length, status: answer.status, slices: build.slices.join(SLICE_SEPARATOR) } });
     } catch (error) {
       await recordEvent(ctx.db, { at: now, kind: "indexnow.failed", roleId: null, detail: { reason: error instanceof Error ? error.message.slice(0, 200) : "unknown" } });
     }

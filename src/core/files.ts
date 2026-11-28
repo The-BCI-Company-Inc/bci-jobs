@@ -1,6 +1,7 @@
 import { OUT_PREFIX, absoluteUrl, roleAddress } from "./address.ts";
 import { isOpen, listedRole, type Role } from "./role.ts";
 import { SITE_ORIGIN } from "./site.ts";
+import { slicesOf } from "./slices.ts";
 
 export function encodeRoleList(roles: readonly Role[]): string {
   return JSON.stringify(roles.filter(isOpen).map(listedRole));
@@ -11,10 +12,12 @@ function escapeXml(text: string): string {
 }
 
 export function sitemapXml(allRoles: readonly Role[]): string {
+  const slices = slicesOf(allRoles);
   const roles = allRoles.filter(isOpen);
   const latest = roles.map((role) => role.updatedAt).sort().at(-1);
   const entries = [
     { path: "/", lastmod: latest },
+    ...slices.map((slice) => ({ path: slice.path, lastmod: slice.lastmod })),
     ...roles.map((role) => ({ path: roleAddress(role.slug), lastmod: role.updatedAt })),
   ];
   const lines = entries.map(

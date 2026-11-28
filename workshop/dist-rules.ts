@@ -1,6 +1,7 @@
 import { asFields } from "../src/core/door.ts";
 import { gzipSync } from "node:zlib";
 import { isRoleAddress } from "../src/core/address.ts";
+import { MIN_SLICE_ROLES, isSliceAddress } from "../src/core/slices.ts";
 import { SITE_ORIGIN } from "../src/core/site.ts";
 import { type Violation } from "./rules.ts";
 
@@ -128,6 +129,15 @@ export function htmlViolations(page: string, html: string): Violation[] {
   }
   for (const message of structuredDataViolations(address, html)) {
     fail(message);
+  }
+  if (isSliceAddress(address)) {
+    const listed = (html.match(/<a class="row"/g) ?? []).length;
+    if (listed < MIN_SLICE_ROLES) {
+      fail(`A slice page lists ${listed} roles; below ${MIN_SLICE_ROLES} it must not be built, and its address returns the list.`);
+    }
+    if (!/<a class="u" href="\/(\?[^"]*)?">Search and filter every open role<\/a>/.test(html)) {
+      fail("A slice page must link into the filtered list.");
+    }
   }
   const applies = (html.match(/data-apply/g) ?? []).length;
   if (applies > 1) {

@@ -135,6 +135,12 @@ a{color:inherit}
 .joined h1{margin:0;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
 .joined p{margin:10px 0 0;font-size:15px;color:var(--mut)}
 .joined .btn{margin-top:26px;height:44px;padding:0 22px;font-size:14px}
+.intro{width:min(680px,100%);margin:0 auto 18px;font-size:15px;line-height:1.5;color:var(--mut)}
+.view>.list{width:min(680px,100%);margin-left:auto;margin-right:auto}
+.browse{margin:36px 0 0;font-size:13px;line-height:1.9;color:var(--mut);text-align:center}
+.browse p{margin:0}
+.browse b{font-weight:500;color:var(--fg);margin-right:8px}
+.browse a{text-underline-offset:3px}
 .foot{display:flex;justify-content:center;padding:40px 0 28px;font-size:12px;color:var(--mut)}
 .panel{position:fixed;z-index:41;left:0;top:0;width:340px;padding:18px;background:var(--bg);border:1px solid var(--fieldline);border-radius:12px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:scale(.95);transform-origin:top right;transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),visibility 0s linear var(--dur-fast)}
 .panel[data-open]{opacity:1;visibility:visible;transform:none;transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out),visibility 0s}

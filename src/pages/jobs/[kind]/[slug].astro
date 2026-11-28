@@ -1,0 +1,26 @@
+---
+import Layout from "../../../site/Layout.astro";
+import SliceView from "../../../site/SliceView.astro";
+import { loadRoles } from "../../../data/source.ts";
+import { todayUtc } from "../../../core/dates.ts";
+import { sliceDescription, sliceTitle, slicesOf, type Slice } from "../../../core/slices.ts";
+
+export function getStaticPaths(): { params: { kind: string; slug: string }; props: Props }[] {
+  const roles = loadRoles();
+  const slices = slicesOf(roles);
+  const asOf = roles.map((role) => role.confirmedOpenAt).sort().at(-1) ?? "1970-01-01T00:00:00Z";
+  return slices.map((slice) => ({ params: { kind: slice.kind, slug: slice.slug }, props: { slice, slices, asOf } }));
+}
+
+interface Props {
+  readonly slice: Slice;
+  readonly slices: readonly Slice[];
+  readonly asOf: string;
+}
+
+const { slice, slices, asOf } = Astro.props;
+const description = sliceDescription(slice, todayUtc(Date.parse(asOf)));
+---
+<Layout meta={{ title: sliceTitle(slice), description, imageAlt: slice.heading }} path={slice.path} imagePath="/og/index.png">
+  <SliceView slice={slice} slices={slices} asOf={asOf} />
+</Layout>

@@ -4,6 +4,7 @@ import { documentJson, removeOrganisationText, UnknownOrganisationError } from "
 import { parseListedRoles, parseRoleDocument, parseRoleFile } from "../../src/core/parse.ts";
 import { isOpen, listedRole } from "../../src/core/role.ts";
 import { encodeRoleList, robotsText, sitemapXml } from "../../src/core/files.ts";
+import { slicesOf } from "../../src/core/slices.ts";
 import { organisationFromArguments, removeText } from "../../workshop/text-removal.ts";
 
 const first = fixtures.roles[0];
@@ -132,7 +133,7 @@ describe("the files crawlers read", () => {
 
   test("the sitemap lists open roles with their true change time and never a closed one", () => {
     const xml = sitemapXml(roles);
-    expect(xml.match(/<url>/g)).toHaveLength(64);
+    expect(xml.match(/<url>/g)).toHaveLength(64 + slicesOf(roles).length);
     expect(xml).toContain("<lastmod>2026-11-26T00:00:00Z</lastmod>");
     expect(xml).not.toContain("research-engineer-neural-decoding");
   });

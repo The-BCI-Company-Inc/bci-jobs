@@ -1,0 +1,29 @@
+---
+import { todayUtc } from "../core/dates.ts";
+import { EMPTY_STATE, filterRoles, indexRoles } from "../core/filter.ts";
+import { listHtml } from "../core/markup.ts";
+import { listedRole } from "../core/role.ts";
+import { sliceIntro, type Slice } from "../core/slices.ts";
+import BrowseLinks from "./BrowseLinks.astro";
+
+interface Props {
+  readonly slice: Slice;
+  readonly slices: readonly Slice[];
+  readonly asOf: string;
+}
+
+const SHOWN = 100;
+const { slice, slices, asOf } = Astro.props;
+const today = todayUtc(Date.parse(asOf));
+const rows = filterRoles(indexRoles(slice.roles.map(listedRole), today), EMPTY_STATE);
+---
+<section class="view" aria-label={slice.heading}>
+  <div class="role-top">
+    <a class="back" href="/">← Jobs</a>
+  </div>
+  <div class="titleblock"><h1>{slice.heading}</h1></div>
+  <p class="intro">{sliceIntro(slice, today)}</p>
+  <div class="list" set:html={listHtml(rows.slice(0, SHOWN), null, "")}></div>
+  <p class="intro">{rows.length > SHOWN ? `${rows.length - SHOWN} more are in the full list. ` : ""}<a class="u" href={`/${slice.listQuery}`}>Search and filter every open role</a></p>
+  <BrowseLinks slices={slices.filter((other) => other.path !== slice.path)} />
+</section>

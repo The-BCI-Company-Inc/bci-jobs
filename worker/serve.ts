@@ -1,4 +1,5 @@
 import { OUT_PREFIX, isRoleAddress } from "../src/core/address.ts";
+import { isSliceAddress } from "../src/core/slices.ts";
 import { textOrNullField } from "../src/core/door.ts";
 import { visitOf, type Visit } from "../src/core/visit.ts";
 import { type Database, rowFields } from "./database.ts";
@@ -19,7 +20,7 @@ export interface ServeEnvironment {
 }
 
 export const SNAPSHOT_PATH = "/snapshot.json";
-export const WORKER_FIRST_PATHS = ["/snapshot.json", "/status", "/api/subscribe", "/confirm/", "/unsubscribe/", "/", "/roles.json", "/llms.txt", "/sitemap.xml", "/robots.txt", "/data/*", "/role/*", "/out/*"] as const;
+export const WORKER_FIRST_PATHS = ["/snapshot.json", "/status", "/api/subscribe", "/confirm/", "/unsubscribe/", "/", "/roles.json", "/llms.txt", "/sitemap.xml", "/robots.txt", "/data/*", "/role/*", "/out/*", "/jobs/*"] as const;
 export const SNAPSHOT_KEY_HEADER = "x-snapshot-key";
 const GONE_PAGE = "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"><title>This role has closed</title><body><p>This role has closed.</p><p><a href=\"/\">See open roles</a></p></body></html>";
 
@@ -80,6 +81,10 @@ async function route(request: Request, env: ServeEnvironment): Promise<Response>
   }
   if (url.pathname.startsWith(OUT_PREFIX)) {
     return (await handleOut(request, env.db, new Date().toISOString().slice(0, 10))) ?? new Response("There is no such address.", { status: 404, headers: { "cache-control": "no-store", "x-robots-tag": "noindex" } });
+  }
+  if (isSliceAddress(url.pathname) && (request.method === "GET" || request.method === "HEAD")) {
+    const page = await env.assets.fetch(request);
+    return page.status === 404 ? new Response(null, { status: 301, headers: { location: "/", "cache-control": "public, max-age=300" } }) : page;
   }
   const mailRoute = url.pathname === SUBSCRIBE_PATH ? handleSubscribe : url.pathname === CONFIRM_PATH ? handleConfirm : url.pathname === UNSUBSCRIBE_PATH ? handleUnsubscribe : null;
   if (mailRoute !== null) {

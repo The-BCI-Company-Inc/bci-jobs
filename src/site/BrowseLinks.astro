@@ -1,0 +1,28 @@
+---
+import { SLICE_KINDS, type Slice, type SliceKind } from "../core/slices.ts";
+
+interface Props {
+  readonly slices: readonly Slice[];
+}
+
+const names: Readonly<Record<SliceKind, string>> = { modality: "Modality", place: "Place", employer: "Employer" };
+const { slices } = Astro.props;
+---
+{slices.length === 0 ? null : (
+  <nav class="browse" aria-label="Browse by modality, place and employer">
+    {SLICE_KINDS.map((kind) => {
+      const group = slices.filter((slice) => slice.kind === kind);
+      return group.length === 0 ? null : (
+        <p>
+          <b>{names[kind]}</b>
+          {group.map((slice, position) => (
+            <>
+              {position === 0 ? null : " · "}
+              <a href={slice.path}>{slice.label}</a>
+            </>
+          ))}
+        </p>
+      );
+    })}
+  </nav>
+)}

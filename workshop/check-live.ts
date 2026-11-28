@@ -30,7 +30,8 @@ const closedPage = closed === undefined ? null : await get(`/role/${closed.slug}
 const events = await get("/data/events.jsonl");
 const seconds = events.status === 200 ? liveSeconds(events.text) : [];
 const EXPECTED_FOR_A_BROWSER: readonly (readonly [string, number])[] = [["/", 200], ["/robots.txt", 200], ["/sitemap.xml", 200], ["/llms.txt", 200], ["/status", 200], ["/confirm/?t=check", 400], ["/unsubscribe/?t=check", 400], ["/data/LICENSE.txt", 200], ["/data/roles.json", 200], ["/data/events.jsonl", 200]];
-const answers = await Promise.all(EXPECTED_FOR_A_BROWSER.map(async ([path, expected]) => ({ path, expected, status: (await fetchLive(`${origin}${path}`, true)).status })));
+const builtSlices = built.status === 200 ? asList(asFields(JSON.parse(built.text), "build.json")["slices"] ?? [], "build.json.slices").map((entry, index) => textField(asFields(entry, `slices[${index}]`), "path", "slice")) : [];
+const answers = await Promise.all([...EXPECTED_FOR_A_BROWSER, ...builtSlices.map((path): readonly [string, number] => [path, 200])].map(async ([path, expected]) => ({ path, expected, status: (await fetchLive(`${origin}${path}`, true)).status })));
 const sitemap = await get("/sitemap.xml");
 async function pageHeaders(path: string): Promise<PageHeaders> {
   const page = await fetchLive(`${origin}${path}`, true);

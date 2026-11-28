@@ -358,6 +358,18 @@ describe("what visitors are served", () => {
     expect(text).not.toContain("JobPosting");
   });
 
+  test("a slice page that was built is served, and one that no longer is built returns the list", async () => {
+    const built = { fetch: (request: Request): Promise<Response> => Promise.resolve(new Response(`slice ${new URL(request.url).pathname}`, { status: new URL(request.url).pathname === "/jobs/modality/eeg/" ? 200 : 404 })) };
+    const live = await handleRequest(new Request(`${ORIGIN}/jobs/modality/eeg/`), { assets: built, db, store, mail: null });
+    expect(live.status).toBe(200);
+    expect(await live.text()).toBe("slice /jobs/modality/eeg/");
+    const gone = await handleRequest(new Request(`${ORIGIN}/jobs/employer/shrunk/`), { assets: built, db, store, mail: null });
+    expect(gone.status).toBe(301);
+    expect(gone.headers.get("location")).toBe("/");
+    const nonsense = await handleRequest(new Request(`${ORIGIN}/jobs/anything/at/all/`), { assets: built, db, store, mail: null });
+    expect(nonsense.status).toBe(404);
+  });
+
   test("an address that is not a role goes to the assets, and a role that is unknown is the assets' 404", async () => {
     expect(await (await handleRequest(new Request(`${ORIGIN}/about/`), { assets, db, store, mail: null })).text()).toBe("asset /about/");
     expect((await handleRequest(new Request(`${ORIGIN}/role/no-such-role/`), { assets, db, store, mail: null })).status).toBe(200);
