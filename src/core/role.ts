@@ -15,6 +15,7 @@ export interface Role {
   readonly level: string;
   readonly pay: string | null;
   readonly modality: string;
+  readonly modalityBasis: ModalityBasis;
   readonly listedOn: string;
   readonly confirmedOpenAt: string;
   readonly updatedAt: string;
@@ -40,6 +41,8 @@ export interface ListedRole {
 }
 
 export const NOT_STATED = "Not stated";
+
+export type ModalityBasis = "title" | "organisation" | "none";
 
 export function listedRole(role: Role): ListedRole {
   return {

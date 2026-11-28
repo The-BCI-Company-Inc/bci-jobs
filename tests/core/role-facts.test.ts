@@ -16,6 +16,7 @@ function role(changes: Partial<Role>): Role {
     level: "Senior",
     pay: "$90,000 a year",
     modality: "EEG",
+    modalityBasis: "title",
     listedOn: "2026-11-20",
     confirmedOpenAt: "2026-11-28T06:02:00Z",
     updatedAt: "2026-11-20T00:00:00Z",

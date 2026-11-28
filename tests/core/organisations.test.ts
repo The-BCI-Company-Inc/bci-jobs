@@ -52,6 +52,12 @@ describe("the organisation table says who is read", () => {
     expect(() => parseCatalogue(file({ ...entry, kind: "club" }))).toThrow("kind");
   });
 
+  test("an organisation may name its modality, and only one the facet knows", () => {
+    expect(parseCatalogue(file(entry))[0]?.modality).toBeNull();
+    expect(parseCatalogue(file({ ...entry, modality: "EEG" }))[0]?.modality).toBe("EEG");
+    expect(() => parseCatalogue(file({ ...entry, modality: "Telepathy" }))).toThrow("modality");
+  });
+
   test("vendors read through a documented public API are named in the table, and only vendors we know", () => {
     expect(parseDocumentedApis(catalogueFile)).toEqual(["ashby"]);
     expect(parseDocumentedApis({ organisations: [] })).toEqual([]);

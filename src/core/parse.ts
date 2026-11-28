@@ -13,7 +13,7 @@ import {
   type Fields,
 } from "./door.ts";
 import { type Organisation, type RoleDocument, type TextBasis } from "./organisation.ts";
-import { type Block, type ListedRole, type Role } from "./role.ts";
+import { NOT_STATED, type Block, type ListedRole, type ModalityBasis, type Role } from "./role.ts";
 
 export const MAX_BLOCKS = 400;
 
@@ -61,6 +61,17 @@ function parseSlug(fields: Fields, where: string): string {
   return slug;
 }
 
+function parseModalityBasis(fields: Fields, where: string): ModalityBasis {
+  const value = textOrNullField(fields, "modalityBasis", where);
+  if (value === null) {
+    return textField(fields, "modality", where) === NOT_STATED ? "none" : "title";
+  }
+  if (value === "title" || value === "organisation" || value === "none") {
+    return value;
+  }
+  throw new DoorError(`${where}.modalityBasis`, 'expected "title", "organisation" or "none"');
+}
+
 export function parseRole(raw: unknown, where: string): Role {
   const fields = asFields(raw, where);
   return {
@@ -75,6 +86,7 @@ export function parseRole(raw: unknown, where: string): Role {
     level: textField(fields, "level", where),
     pay: textOrNullField(fields, "pay", where),
     modality: textField(fields, "modality", where),
+    modalityBasis: parseModalityBasis(fields, where),
     listedOn: dateField(fields, "listedOn", where),
     confirmedOpenAt: instantField(fields, "confirmedOpenAt", where),
     updatedAt: instantField(fields, "updatedAt", where),

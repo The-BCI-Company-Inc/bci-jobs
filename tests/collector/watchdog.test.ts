@@ -53,8 +53,18 @@ describe("what the watchdog notices", () => {
     expect(nextDay.problems[0]?.id).not.toBe(late.problems[0]?.id);
   });
 
-  test("a collector that has never finished is a problem", async () => {
-    expect((await assess(db, at(0))).problems.map((problem) => problem.kind)).toEqual(["stale-collector"]);
+  test("a collector that has never finished is a problem, but not in the first half hour after the first sign of life", async () => {
+    expect((await assess(db, at(0))).problems).toEqual([]);
+    await recordEvent(db, { at: at(0), kind: "watchdog.started", roleId: null, detail: {} });
+    expect((await assess(db, at(30))).problems).toEqual([]);
+    expect((await assess(db, at(31))).problems.map((problem) => problem.kind)).toEqual(["stale-collector"]);
+  });
+
+  test("the first watchdog run with an empty record marks the start, and sends nothing", async () => {
+    const box = mailbox();
+    expect(await runWatchdog({ db, sender: box.sender, owner: "owner@example.com", now: at(0) })).toEqual({ problems: 0, sent: 0 });
+    expect((await listEvents(db, 5)).map((event) => event.kind)).toEqual(["watchdog.started"]);
+    expect(await runWatchdog({ db, sender: box.sender, owner: "owner@example.com", now: at(45) })).toEqual({ problems: 1, sent: 1 });
   });
 
   test("a held closing and a refused fall are both reported, an old one is not", async () => {
@@ -90,7 +100,8 @@ describe("what the owner is told", () => {
   test("a problem is emailed once, and said again only when it is a new one", async () => {
     const box = mailbox();
     const run = (minutes: number) => runWatchdog({ db, sender: box.sender, owner: "owner@example.com", now: at(minutes) });
-    expect(await run(30)).toEqual({ problems: 1, sent: 1 });
+    await recordEvent(db, { at: at(0), kind: "watchdog.started", roleId: null, detail: {} });
+    expect(await run(40)).toEqual({ problems: 1, sent: 1 });
     expect(await run(45)).toEqual({ problems: 1, sent: 0 });
     expect(box.sent).toHaveLength(1);
     expect(box.sent[0]).toMatchObject({ to: "owner@example.com" });
@@ -102,18 +113,20 @@ describe("what the owner is told", () => {
     let broken = true;
     const sender = { send: (): Promise<unknown> => (broken ? Promise.reject(new Error("down")) : Promise.resolve(1)) };
     const run = (minutes: number) => runWatchdog({ db, sender, owner: "owner@example.com", now: at(minutes) });
-    expect(await run(30)).toEqual({ problems: 1, sent: 0 });
+    await recordEvent(db, { at: at(0), kind: "watchdog.started", roleId: null, detail: {} });
+    expect(await run(40)).toEqual({ problems: 1, sent: 0 });
     broken = false;
     expect(await run(45)).toEqual({ problems: 1, sent: 1 });
     expect((await listEvents(db, 50)).map((event) => event.kind)).toEqual(expect.arrayContaining(["watchdog.failed", "watchdog.alerted"]));
   });
 
   test("with no owner address or no sender the problem is recorded, not lost", async () => {
-    await runWatchdog({ db, sender: null, owner: null, now: at(30) });
-    await runWatchdog({ db, sender: null, owner: null, now: at(45) });
+    await recordEvent(db, { at: at(0), kind: "watchdog.started", roleId: null, detail: {} });
+    await runWatchdog({ db, sender: null, owner: null, now: at(40) });
+    await runWatchdog({ db, sender: null, owner: null, now: at(55) });
     expect((await listEvents(db, 10)).filter((event) => event.kind === "watchdog.not-configured")).toHaveLength(1);
     const box = mailbox();
-    expect(await runWatchdog({ db, sender: box.sender, owner: "owner@example.com", now: at(31) })).toEqual({ problems: 1, sent: 1 });
+    expect(await runWatchdog({ db, sender: box.sender, owner: "owner@example.com", now: at(56) })).toEqual({ problems: 1, sent: 1 });
   });
 });
 
@@ -121,6 +134,7 @@ describe("the public status page", () => {
   const assets = { fetch: (): Promise<Response> => Promise.resolve(new Response("<h1>__HEADING__</h1><div>__BODY__</div>")) };
 
   test("it shows the pulse in plain words, and says so when something is wrong", async () => {
+    await recordEvent(db, { at: new Date(Date.now() - 3 * 3600000).toISOString(), kind: "watchdog.started", roleId: null, detail: {} });
     const response = await handleRequest(new Request("https://bci.jobs/status"), { assets, db, store: { put: () => Promise.resolve(), get: () => Promise.resolve(null) }, mail: null });
     const html = await response.text();
     expect(response.status).toBe(200);

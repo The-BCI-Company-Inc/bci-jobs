@@ -26,6 +26,7 @@ export const greenhouse: Adapter = {
   },
   detailUrl: (token, posting) => `${vendorOrigin("greenhouse", token)}/v1/boards/${token}/jobs/${posting.sourceId}`,
   parseDetail(body) {
-    return optionalText(asFields(parseJson(body, "greenhouse detail"), "greenhouse detail"), "content", "greenhouse detail");
+    const content = optionalText(asFields(parseJson(body, "greenhouse detail"), "greenhouse detail"), "content", "greenhouse detail");
+    return content === null ? null : { descriptionHtml: content, postedOn: null, pay: null };
   },
 };

@@ -7,7 +7,8 @@
       "segment": "invasive BCI",
       "site": null,
       "vendor": "greenhouse",
-      "token": "echo"
+      "token": "echo",
+      "modality": "ECoG"
     },
     {
       "id": "inbrain-neuroelectronics",
@@ -25,7 +26,8 @@
       "segment": "invasive BCI",
       "site": "neuralink.com",
       "vendor": "greenhouse",
-      "token": "neuralink"
+      "token": "neuralink",
+      "modality": "Intracortical"
     },
     {
       "id": "starfish-neuroscience",
@@ -52,7 +54,8 @@
       "segment": "neural-AI",
       "site": "piramidal.ai",
       "vendor": "greenhouse",
-      "token": "piramidalinc"
+      "token": "piramidalinc",
+      "modality": "EEG"
     },
     {
       "id": "nirx",
@@ -106,7 +109,8 @@
       "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
       "site": "brainproducts.com",
       "vendor": "personio",
-      "token": "brainproducts"
+      "token": "brainproducts",
+      "modality": "EEG"
     },
     {
       "id": "ceribell",
@@ -115,7 +119,8 @@
       "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
       "site": "ceribell.com",
       "vendor": "greenhouse",
-      "token": "ceribell"
+      "token": "ceribell",
+      "modality": "EEG"
     },
     {
       "id": "kandu-neurolutions",
@@ -124,7 +129,8 @@
       "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
       "site": "kandu.com",
       "vendor": "greenhouse",
-      "token": "kandu"
+      "token": "kandu",
+      "modality": "EEG"
     },
     {
       "id": "neuroelectrics",
@@ -133,7 +139,8 @@
       "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
       "site": "neuroelectrics.com",
       "vendor": "personio",
-      "token": "neuroelectrics"
+      "token": "neuroelectrics",
+      "modality": "EEG"
     },
     {
       "id": "pison-technology",
@@ -178,7 +185,8 @@
       "segment": "invasive BCI",
       "site": "merge.io",
       "vendor": "ashby",
-      "token": "Merge%20Labs"
+      "token": "Merge%20Labs",
+      "modality": "Ultrasound & molecular"
     },
     {
       "id": "alljoined",
@@ -187,7 +195,8 @@
       "segment": "neural-AI",
       "site": null,
       "vendor": "ashby",
-      "token": "alljoined"
+      "token": "alljoined",
+      "modality": "EEG"
     },
     {
       "id": "comind",
@@ -223,7 +232,8 @@
       "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
       "site": "nudge.com",
       "vendor": "ashby",
-      "token": "nudge"
+      "token": "nudge",
+      "modality": "Ultrasound & molecular"
     },
     {
       "id": "orbit",

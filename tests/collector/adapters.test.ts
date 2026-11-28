@@ -38,7 +38,7 @@ describe("Greenhouse", () => {
   test("the detail address names the board and the job, and the content is the description", () => {
     const [first] = adapter("greenhouse").parseList(body, "acme");
     expect(first === undefined ? null : adapter("greenhouse").detailUrl("acme", first)).toContain("/v1/boards/acme/jobs/4001");
-    expect(adapter("greenhouse").parseDetail(JSON.stringify({ content: "&lt;p&gt;Hello&lt;/p&gt;" }))).toBe("&lt;p&gt;Hello&lt;/p&gt;");
+    expect(adapter("greenhouse").parseDetail(JSON.stringify({ content: "&lt;p&gt;Hello&lt;/p&gt;" }))?.descriptionHtml).toBe("&lt;p&gt;Hello&lt;/p&gt;");
   });
 
   test("a body that is not the vendor's shape is refused at the door, saying where", () => {
@@ -128,6 +128,22 @@ describe("BambooHR, Workable and Breezy", () => {
     const [posting] = adapter("bamboohr").parseList(JSON.stringify({ result: [{ id: "12", jobOpeningName: "Technician", location: { city: "Boston", state: "MA" }, isRemote: false }] }), "acme");
     expect(posting).toMatchObject({ sourceId: "12", title: "Technician", place: "Boston, MA", remote: false, descriptionHtml: null });
     expect(posting?.applyUrl).toBe(`${vendorOrigin("bamboohr", "acme")}/careers/12`);
+  });
+
+  test("BambooHR's text, posting date and pay come from the opening's own page", () => {
+    const [posting] = adapter("bamboohr").parseList(JSON.stringify({ result: [{ id: "12", jobOpeningName: "Technician", departmentLabel: "Lab", location: { city: "Boston", state: "MA" } }] }), "acme");
+    expect(posting === undefined ? null : adapter("bamboohr").detailUrl("acme", posting)).toBe(`${vendorOrigin("bamboohr", "acme")}/careers/12/detail`);
+    const detail = adapter("bamboohr").parseDetail(JSON.stringify({ result: { jobOpening: { description: "<p>Work.</p>", datePosted: "2026-09-16", compensation: "Range: $170,000 - $220,000" } } }));
+    expect(detail).toEqual({ descriptionHtml: "<p>Work.</p>", postedOn: "2026-09-16", pay: "Range: $170,000 - $220,000" });
+    expect(adapter("bamboohr").parseDetail(JSON.stringify({ result: { jobOpening: { jobOpeningName: "x" } } }))).toBeNull();
+  });
+
+  test("BambooHR's change stamp moves when what its list shows moves", () => {
+    const stamp = (title: string): string | null | undefined =>
+      adapter("bamboohr").parseList(JSON.stringify({ result: [{ id: "12", jobOpeningName: title, departmentLabel: "Lab", location: { city: "Boston", state: "MA" } }] }), "acme")[0]?.changeStamp;
+    expect(stamp("Technician")).toBe(stamp("Technician"));
+    expect(stamp("Technician")).not.toBe(stamp("Senior Technician"));
+    expect(stamp("Technician")).not.toBeNull();
   });
 
   test("Workable reads its shortcode, place parts and telecommuting flag", () => {

@@ -40,6 +40,7 @@ export function syntheticRoles(count: number): Role[] {
       level: pick(LEVELS),
       pay: null,
       modality: pick(MODALITIES),
+      modalityBasis: "title",
       listedOn,
       confirmedOpenAt: "2026-11-28T06:02:00Z",
       updatedAt: `${listedOn}T00:00:00Z`,

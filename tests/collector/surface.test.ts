@@ -25,6 +25,7 @@ function role(over: Partial<Role> = {}): Role {
     level: "Senior",
     pay: "$100K",
     modality: NOT_STATED,
+    modalityBasis: "none",
     listedOn: "2026-11-20",
     confirmedOpenAt: "2026-11-28T06:00:00Z",
     updatedAt: "2026-11-25T06:00:00Z",
@@ -88,7 +89,7 @@ describe("what an agent is told", () => {
 
 let local: LocalDatabase;
 let db: Database;
-const catalogue: CatalogueEntry[] = [{ id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", vendor: "greenhouse", token: "acme" }];
+const catalogue: CatalogueEntry[] = [{ id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, vendor: "greenhouse", token: "acme" }];
 
 function memoryStore(): ObjectStore & { readonly keys: () => string[] } {
   const objects = new Map<string, string>();

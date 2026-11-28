@@ -29,6 +29,7 @@ export function roleRecord(role: Role): Record<string, unknown> {
     function: role.fn,
     level: role.level,
     modality: role.modality,
+    modalityBasis: role.modalityBasis,
     pay: role.pay,
     listedOn: role.listedOn,
     updatedAt: role.updatedAt,

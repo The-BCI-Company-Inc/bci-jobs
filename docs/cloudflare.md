@@ -55,6 +55,21 @@ Dashboard click-path (the owner does these once; an agent never does):
 4. Store the URL as the Worker secret: `pnpm exec wrangler secret put DEPLOY_HOOK_URL --env production` (paste the URL).
 5. Set the second secret the same way: `MAIL_SECRET` (a long random value, for example `openssl rand -hex 32`).
 
+## Where a role's text comes from
+
+| Vendor | Text route | Notes |
+|---|---|---|
+| Greenhouse | one detail request per role (`/v1/boards/<token>/jobs/<id>`) | at most 120 a run; a source that answers "unchanged" is still read in full while any role waits for its text |
+| BambooHR | one detail request per opening (`/careers/<id>/detail`) | also gives the true posting date and the pay |
+| Ashby, Lever, Personio, Breezy | in the list itself | no extra requests |
+| Workable | in the list itself | not read from a Worker today (it answers 429) |
+
+A role has text unless its detail request failed or is waiting for the per-run limit; both are retried on the next run. A vendor with no text route at all is listed here with its reason; there is none today.
+
+## Modality
+
+A role's modality is the one its title states (intracortical, ECoG, EEG, ultrasound, endovascular); when the title states none, it is the organisation's own (`modality` in `data/organisations.json`, set only where the organisation's technology is single and public), and the role record says which (`modalityBasis`: `title`, `organisation` or `none`). An organisation whose technology is several, or that nobody here has confirmed, has no modality, so its roles stay "Not stated" rather than guessed.
+
 ## Release, rollback and the live check
 
 - `pnpm release` refuses a dirty tree, a HEAD that is not on origin/main and a failing `pnpm check`; creates the D1 database and R2 bucket if they are missing, applies migrations to the remote database, and runs `wrangler deploy --env production` (whose build fetches the published snapshot, runs the static checks, builds and checks the site). The account is pinned in `wrangler.jsonc`, so it can only reach the BCI account.

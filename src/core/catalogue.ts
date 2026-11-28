@@ -1,5 +1,6 @@
 import { isSlug } from "./address.ts";
 import { DoorError, asFields, asList, textField, textOrNullField } from "./door.ts";
+import { MODALITY_LABELS } from "./tags.ts";
 
 export const VENDORS = ["greenhouse", "lever", "personio", "bamboohr", "workable", "breezy", "smartrecruiters", "ashby"] as const;
 export const ADMISSIONS = ["company", "keyword"] as const;
@@ -17,6 +18,7 @@ export interface CatalogueEntry {
   readonly segment: string;
   readonly site: string | null;
   readonly admission: Admission;
+  readonly modality: string | null;
   readonly kind: Kind;
   readonly vendor: Vendor;
   readonly token: string;
@@ -46,6 +48,13 @@ function parseVendor(value: string, where: string): Vendor {
   return vendor;
 }
 
+function parseModality(value: string | null, where: string): string | null {
+  if (value !== null && !MODALITY_LABELS.includes(value)) {
+    throw new DoorError(where, `expected one of ${MODALITY_LABELS.join(", ")}`);
+  }
+  return value;
+}
+
 export function parseCatalogue(raw: unknown): readonly CatalogueEntry[] {
   const file = asFields(raw, "organisations file");
   const entries = asList(file["organisations"], "organisations file.organisations").map((item, index): CatalogueEntry => {
@@ -67,6 +76,7 @@ export function parseCatalogue(raw: unknown): readonly CatalogueEntry[] {
       id,
       name: textField(fields, "name", where),
       site,
+      modality: parseModality(textOrNullField(fields, "modality", where), `${where}.modality`),
       admission: parseChoice(ADMISSIONS, textOrNullField(fields, "admission", where), "company", `${where}.admission`),
       kind: parseChoice(KINDS, textOrNullField(fields, "kind", where), "company", `${where}.kind`),
       country: textField(fields, "country", where),

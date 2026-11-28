@@ -7,6 +7,7 @@ import { readPointer } from "./pointer.ts";
 
 export const STALE_COLLECTOR_MILLISECONDS = 20 * 60 * 1000;
 export const NOT_LIVE_MILLISECONDS = 60 * 60 * 1000;
+export const FIRST_RUN_GRACE_MILLISECONDS = 30 * 60 * 1000;
 export const HELD_WINDOW_MILLISECONDS = 24 * 60 * 60 * 1000;
 
 export type ProblemKind = "stale-collector" | "held" | "not-live";
@@ -19,6 +20,7 @@ export interface Problem {
 
 export interface Pulse {
   readonly at: string;
+  readonly firstEventAt: string | null;
   readonly lastFinishedAt: string | null;
   readonly openRoles: number;
   readonly snapshotKey: string | null;
@@ -45,6 +47,11 @@ async function newestEventAt(db: Database, kind: string, key: string | null): Pr
   return row === null ? null : instantField(rowFields(row, kind), "at", kind);
 }
 
+async function firstEventAt(db: Database): Promise<string | null> {
+  const row = await db.prepare("SELECT at FROM events ORDER BY id ASC LIMIT 1").first();
+  return row === null ? null : instantField(rowFields(row, "events"), "at", "events");
+}
+
 async function countOf(db: Database, sql: string, ...values: readonly (string | number)[]): Promise<number> {
   return integerField(rowFields(await db.prepare(sql).bind(...values).first(), "count"), "count", "count");
 }
@@ -58,6 +65,7 @@ export async function takePulse(db: Database, now: string): Promise<Pulse> {
   );
   return {
     at: now,
+    firstEventAt: await firstEventAt(db),
     lastFinishedAt: await newestEventAt(db, "collector.finished", null),
     openRoles: await countOf(db, "SELECT COUNT(*) AS count FROM roles WHERE closed_on IS NULL"),
     snapshotKey: pointer.snapshotKey,
@@ -71,7 +79,8 @@ export async function takePulse(db: Database, now: string): Promise<Pulse> {
 export function problemsIn(pulse: Pulse): readonly Problem[] {
   const problems: Problem[] = [];
   const day = pulse.at.slice(0, 10);
-  if (pulse.lastFinishedAt === null || Date.parse(pulse.at) - Date.parse(pulse.lastFinishedAt) > STALE_COLLECTOR_MILLISECONDS) {
+  const settling = pulse.lastFinishedAt === null && (pulse.firstEventAt === null || Date.parse(pulse.at) - Date.parse(pulse.firstEventAt) <= FIRST_RUN_GRACE_MILLISECONDS);
+  if (!settling && (pulse.lastFinishedAt === null || Date.parse(pulse.at) - Date.parse(pulse.lastFinishedAt) > STALE_COLLECTOR_MILLISECONDS)) {
     problems.push({
       id: `stale-collector:${day}`,
       kind: "stale-collector",
@@ -118,6 +127,9 @@ export interface WatchdogRun {
 }
 
 export async function runWatchdog(ctx: WatchdogContext): Promise<WatchdogRun> {
+  if ((await firstEventAt(ctx.db)) === null) {
+    await recordEvent(ctx.db, { at: ctx.now, kind: "watchdog.started", roleId: null, detail: {} });
+  }
   const { problems } = await assess(ctx.db, ctx.now);
   let sent = 0;
   for (const problem of problems) {

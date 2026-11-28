@@ -1,5 +1,5 @@
 import { asFields, textField } from "../../src/core/door.ts";
-import { joinPlace, listAt, optionalText, parseJson, sourceIdOf } from "./shared.ts";
+import { dayOf, joinPlace, listAt, optionalText, parseJson, sourceIdOf } from "./shared.ts";
 import { type Adapter } from "./types.ts";
 import { vendorOrigin } from "./vendor-hosts.ts";
 
@@ -17,13 +17,18 @@ export const bamboohr: Adapter = {
         place: joinPlace([optionalText(location, "city", `${where}.location`), optionalText(location, "state", `${where}.location`)]),
         remote: job["isRemote"] === true || job["locationType"] === "1",
         postedOn: null,
-        changeStamp: null,
+        changeStamp: [job["jobOpeningName"], job["departmentLabel"], job["employmentStatusLabel"], job["locationType"], location["city"], location["state"]].map((part) => (typeof part === "string" ? part : "")).join("|"),
         applyUrl: `${vendorOrigin("bamboohr", token)}/careers/${id}`,
         descriptionHtml: null,
         pay: null,
       };
     });
   },
-  detailUrl: () => null,
-  parseDetail: () => null,
+  detailUrl: (token, posting) => `${vendorOrigin("bamboohr", token)}/careers/${posting.sourceId}/detail`,
+  parseDetail(body) {
+    const result = asFields(asFields(parseJson(body, "bamboohr detail"), "bamboohr detail")["result"], "bamboohr detail.result");
+    const opening = asFields(result["jobOpening"], "bamboohr detail.result.jobOpening");
+    const description = optionalText(opening, "description", "bamboohr detail.result.jobOpening");
+    return description === null ? null : { descriptionHtml: description, postedOn: dayOf(opening["datePosted"]), pay: optionalText(opening, "compensation", "bamboohr detail.result.jobOpening") };
+  },
 };

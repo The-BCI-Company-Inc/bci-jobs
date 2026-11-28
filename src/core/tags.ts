@@ -44,7 +44,7 @@ const MODALITIES: readonly Rule[] = [
   { label: "EMG", pattern: /\bemg\b/i },
   { label: "fNIRS", pattern: /\bfnirs\b/i },
   { label: "MEG", pattern: /\bmeg\b/i },
-  { label: "Ultrasound", pattern: /\bultrasound\b/i },
+  { label: "Ultrasound & molecular", pattern: /\bultrasound\b/i },
   { label: "Endovascular", pattern: /\bendovascular\b/i },
 ];
 
@@ -74,6 +74,8 @@ function modalityOf(title: string): string {
   const matched = MODALITIES.filter((rule) => rule.pattern.test(title));
   return matched.length === 1 ? (matched[0]?.label ?? NOT_STATED) : NOT_STATED;
 }
+
+export const MODALITY_LABELS: readonly string[] = ["Intracortical", "Endovascular", "ECoG", "EEG", "Ultrasound & molecular"];
 
 export function tagTitle(title: string): Tags {
   return { fn: functionOf(title), level: firstMatch(LEVELS, title), modality: modalityOf(title) };

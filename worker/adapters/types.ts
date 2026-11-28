@@ -12,10 +12,16 @@ export interface Posting {
   readonly pay: string | null;
 }
 
+export interface Detail {
+  readonly descriptionHtml: string | null;
+  readonly postedOn: string | null;
+  readonly pay: string | null;
+}
+
 export interface Adapter {
   readonly vendor: Vendor;
   listUrl(token: string): string;
   parseList(body: string, token: string): readonly Posting[];
   detailUrl(token: string, posting: Posting): string | null;
-  parseDetail(body: string): string | null;
+  parseDetail(body: string): Detail | null;
 }

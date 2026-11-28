@@ -2,7 +2,7 @@ import { isSlug, slugify } from "../src/core/address.ts";
 import { type CatalogueEntry } from "../src/core/catalogue.ts";
 import { DoorError } from "../src/core/door.ts";
 import { plainText, toBlocks } from "../src/core/html-door.ts";
-import { type Role } from "../src/core/role.ts";
+import { NOT_STATED, type Role } from "../src/core/role.ts";
 import { tagTitle } from "../src/core/tags.ts";
 import { vendorApplyDomains } from "./adapters/vendor-hosts.ts";
 import { type Posting } from "./adapters/types.ts";
@@ -98,6 +98,7 @@ export function roleFromPosting(posting: Posting, sight: Sight): Role {
   const applyUrl = checkedApplyUrl(posting.applyUrl, organisation, `${where}.applyUrl`);
   const description = posting.descriptionHtml === null ? (existing?.description ?? []) : toBlocks(posting.descriptionHtml);
   const tags = tagTitle(title);
+  const modality = tags.modality !== NOT_STATED ? { label: tags.modality, basis: "title" as const } : organisation.modality !== null ? { label: organisation.modality, basis: "organisation" as const } : { label: NOT_STATED, basis: "none" as const };
   const today = now.slice(0, 10);
   const posted = posting.postedOn === null || posting.postedOn > today ? null : posting.postedOn;
   const candidate = {
@@ -111,8 +112,9 @@ export function roleFromPosting(posting: Posting, sight: Sight): Role {
     fn: tags.fn,
     level: tags.level,
     pay: posting.pay === null ? null : (plainText(withoutTags(posting.pay)).trim().slice(0, 120) || null),
-    modality: tags.modality,
-    listedOn: existing?.listedOn ?? posted ?? today,
+    modality: modality.label,
+    modalityBasis: modality.basis,
+    listedOn: posted ?? existing?.listedOn ?? today,
     confirmedOpenAt: now,
     closedOn: null,
     foundAt: existing?.foundAt ?? now,

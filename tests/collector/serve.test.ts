@@ -18,8 +18,8 @@ import { openLocalDatabase, type LocalDatabase } from "../../workshop/local-data
 const SCHEME = "https";
 const HOOK = `${SCHEME}://example.com/hook`;
 
-const acme: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", vendor: "greenhouse", token: "acme" };
-const bamboo: CatalogueEntry = { id: "birch", name: "Birch Medical", country: "United States", segment: "Devices", site: null, admission: "company", kind: "company", vendor: "bamboohr", token: "birch" };
+const acme: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, vendor: "greenhouse", token: "acme" };
+const bamboo: CatalogueEntry = { id: "birch", name: "Birch Medical", country: "United States", segment: "Devices", site: null, admission: "company", kind: "company", modality: null, vendor: "bamboohr", token: "birch" };
 
 interface Answer {
   readonly status: number;
@@ -181,6 +181,27 @@ describe("hosts that say stop", () => {
     expect(run.reports[0]?.result).toBe("failed");
     expect(await kinds()).toContain("host.stopped");
   });
+});
+
+describe("a BambooHR opening is completed from its own page", () => {
+  test("the text, the true posting date and the pay come from the detail, and the list is not re-read in detail", async () => {
+    const internet = new Internet();
+    internet.serve(listUrl(bamboo), { result: [{ id: "31", jobOpeningName: "Technician", location: { city: "Boston", state: "MA" } }] });
+    const detail = `${vendorOrigin("bamboohr", "birch")}/careers/31/detail`;
+    internet.serve(detail, { result: { jobOpening: { description: "<p>Calibrate.</p>", datePosted: "2026-09-16", compensation: "Range: $60,000 - $80,000" } } });
+    const clean = await openLocalDatabase("serve-bamboo");
+    try {
+      const fresh: CollectContext = { ...context(internet, memoryStore(), [bamboo]), db: clean.db };
+      await collect(fresh, "2026-11-29T06:00:00Z");
+      const [stored] = await readOrganisationRoles(clean.db, "birch");
+      expect(stored?.role).toMatchObject({ listedOn: "2026-09-16", pay: "Range: $60,000 - $80,000" });
+      expect(JSON.stringify(stored?.role.description)).toContain("Calibrate");
+      await collect(fresh, "2026-11-29T07:00:00Z");
+      expect(internet.calls.filter((url) => url === detail)).toHaveLength(1);
+    } finally {
+      await clean.dispose();
+    }
+  }, 120000);
 });
 
 describe("the text is limited per run", () => {

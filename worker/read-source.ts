@@ -68,7 +68,8 @@ async function withDetail(ctx: ReadContext, organisation: CatalogueEntry, postin
     const answer = await ctx.client.get(url, {});
     if (answer.kind === "ok") {
       try {
-        completed.push({ ...posting, descriptionHtml: adapter.parseDetail(answer.body) });
+        const detail = adapter.parseDetail(answer.body);
+        completed.push(detail === null ? posting : { ...posting, descriptionHtml: detail.descriptionHtml, postedOn: detail.postedOn ?? posting.postedOn, pay: detail.pay ?? posting.pay });
         continue;
       } catch (error) {
         if (!(error instanceof DoorError)) {

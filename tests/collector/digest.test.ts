@@ -24,6 +24,7 @@ function role(id: string, over: Partial<Role> = {}): Role {
     level: NOT_STATED,
     pay: null,
     modality: "EEG",
+    modalityBasis: "title",
     listedOn: "2026-11-28",
     confirmedOpenAt: "2026-11-30T06:00:00Z",
     updatedAt: "2026-11-28T00:00:00Z",

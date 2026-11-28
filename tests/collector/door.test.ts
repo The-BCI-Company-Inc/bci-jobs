@@ -5,7 +5,7 @@ import { vendorOrigin } from "../../worker/adapters/vendor-hosts.ts";
 import { type Posting } from "../../worker/adapters/types.ts";
 import { MAX_TITLE_CHARACTERS, roleFromPosting, type Sight } from "../../worker/door.ts";
 
-const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: "example.com", admission: "company", kind: "company", vendor: "greenhouse", token: "acme" };
+const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: "example.com", admission: "company", kind: "company", modality: null, vendor: "greenhouse", token: "acme" };
 const NOW = "2026-11-28T06:00:00Z";
 const SCHEME = "https";
 const ELSEWHERE = `${SCHEME}://elsewhere.invalid`;
@@ -86,6 +86,21 @@ describe("a posting becomes a role only through the door", () => {
     const role = roleFromPosting(posting({ descriptionHtml: "<p>Real</p><script>steal()</script><p style=\"display:none\">hidden</p>" }), sight());
     expect(JSON.stringify(role.description)).not.toContain("steal");
     expect(JSON.stringify(role.description)).not.toContain("hidden");
+  });
+
+  test("a posted date that becomes known later replaces the first-seen day, and is never replaced by it", () => {
+    const first = roleFromPosting(posting({ postedOn: null }), sight());
+    expect(first.listedOn).toBe("2026-11-28");
+    const later = roleFromPosting(posting({ postedOn: "2026-09-16" }), sight({ existing: first }));
+    expect(later.listedOn).toBe("2026-09-16");
+    expect(roleFromPosting(posting({ postedOn: null }), sight({ existing: later })).listedOn).toBe("2026-09-16");
+  });
+
+  test("modality comes from the title when it says one, else from the organisation, else it is not stated, and the role says which", () => {
+    const withModality = { ...organisation, modality: "EEG" };
+    expect(roleFromPosting(posting({ title: "Intracortical Array Engineer" }), sight({ organisation: withModality }))).toMatchObject({ modality: "Intracortical", modalityBasis: "title" });
+    expect(roleFromPosting(posting({ title: "Office Manager" }), sight({ organisation: withModality }))).toMatchObject({ modality: "EEG", modalityBasis: "organisation" });
+    expect(roleFromPosting(posting({ title: "Office Manager" }), sight())).toMatchObject({ modality: "Not stated", modalityBasis: "none" });
   });
 
   test("a future posted date is not trusted: the first-seen day is used", () => {
