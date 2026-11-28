@@ -74,6 +74,12 @@ describe("the kind of position", () => {
     expect(kindOf("Teaching assistant applications open", "Former students went on to become postdoctoral researchers.")).toBeNull();
     expect(kindOf("Open positions", "")).toBeNull();
   });
+
+  test("a lab page that says 'seeks', puts the sentence far down the page, or writes Ph.D. with its dots still names the kind", () => {
+    expect(kindOf("Open positions", "The Quinn Lab seeks a postdoctoral fellow to develop speech decoding.")).toBe("Postdoc");
+    expect(kindOf("Open positions", `${"About the lab and its people. ".repeat(80)}The lab is currently seeking a full-time postdoc for a trial.`)).toBe("Postdoc");
+    expect(kindOf("Join the lab", "We're looking for a Ph.D. student to work on somatosensory neuroprosthetics.")).toBe("PhD place");
+  });
 });
 
 describe("a page read for a lead gives the role its place, its kind and its closing date, and says which of them it could not find", () => {

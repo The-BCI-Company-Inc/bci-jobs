@@ -170,14 +170,14 @@ export function placeOf(title: string, text: string): string | null {
   return parenthesised ?? (bracketed === null ? null : validPlace(bracketed[1] ?? "")) ?? tailPlace(title) ?? labelledPlace(text.replace(/\s+/g, " "));
 }
 
-const KIND_CUE = /(?:seek(?:ing)?|hir(?:e|ing)|recruit(?:ing)?|looking for|invites? applications? for|offer(?:ing)?|opening for|(?:is|are) available)\s[^.!?]{0,90}/gi;
+const KIND_CUE = /(?:seek(?:s|ing)?|hir(?:e|ing)|recruit(?:ing)?|looking for|invites? applications? for|offer(?:ing)?|opening for|(?:is|are) available)\s(?:ph\.\s?d\.?|[^.!?]){0,90}/gi;
 
 export function kindOf(title: string, text: string): Position | null {
   const fromTitle = positionOf(title);
   if (fromTitle !== null) {
     return fromTitle;
   }
-  for (const cue of text.slice(0, 1500).matchAll(KIND_CUE)) {
+  for (const cue of text.slice(0, 5000).matchAll(KIND_CUE)) {
     const fromCue = positionOf(cue[0]);
     if (fromCue !== null) {
       return fromCue;
