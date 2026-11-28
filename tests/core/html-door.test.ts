@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { DoorError } from "../../src/core/door.ts";
-import { MAX_HTML_CHARACTERS, MAX_TEXT_BYTES, toBlocks } from "../../src/core/html-door.ts";
+import { MAX_HTML_CHARACTERS, MAX_TEXT_BYTES, toBlocks, withinTextCap } from "../../src/core/html-door.ts";
 import { MAX_BLOCKS } from "../../src/core/parse.ts";
 import { type Block } from "../../src/core/role.ts";
 
@@ -91,13 +91,21 @@ describe("an employer's html becomes plain blocks", () => {
     expect(toBlocks('<p>Apply <a href="https://example.com/apply">here</a> today.</p>')).toHaveLength(1);
   });
 
-  test("text over 28 KB is cut and the last block ends with an ellipsis", () => {
+  test("text over the cap is cut and the last block ends with an ellipsis", () => {
     const body = `<p>${"word ".repeat(24000)}</p>`;
     expect(body.length).toBeGreaterThan(120 * 1000);
     const blocks = toBlocks(body);
     expect(bytesOf(allText(blocks))).toBeLessThanOrEqual(MAX_TEXT_BYTES);
     expect(blocks).toHaveLength(1);
     expect(allText(blocks).endsWith("…")).toBe(true);
+  });
+
+  test("a role stored under an older, larger cap is shown only up to the present one, whole blocks at a time", () => {
+    const paragraph = (index: number): Block => ({ kind: "paragraph", text: `${index} ${"w".repeat(5000)}` });
+    const stored = [0, 1, 2, 3, 4, 5].map(paragraph);
+    const shown = withinTextCap(stored);
+    expect(shown).toEqual(stored.slice(0, 4));
+    expect(withinTextCap(stored.slice(0, 2))).toEqual(stored.slice(0, 2));
   });
 
   test("a long list stops at the text cap and no block count passes 400", () => {

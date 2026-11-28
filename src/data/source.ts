@@ -1,3 +1,4 @@
+import { withinTextCap } from "../core/html-door.ts";
 import { parseRoleFile } from "../core/parse.ts";
 import { refuseDrawn } from "../core/production.ts";
 import { type Role } from "../core/role.ts";
@@ -11,7 +12,7 @@ export function loadRoles(environment: (name: string) => string | undefined = re
   const production = environment("ENVIRONMENT") === "production";
   const file = production && hasSnapshot() ? SNAPSHOT_FILE : "fixtures/roles.json";
   const raw: unknown = JSON.parse(readRepositoryText(file));
-  const roles = parseRoleFile(raw);
+  const roles = parseRoleFile(raw).map((role): Role => ({ ...role, description: withinTextCap(role.description) }));
   if (production) {
     refuseDrawn(roles);
   }

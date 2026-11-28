@@ -2,7 +2,7 @@ import { DoorError } from "./door.ts";
 import { MAX_BLOCKS } from "./parse.ts";
 import { type Block } from "./role.ts";
 
-export const MAX_TEXT_BYTES = 28 * 1024;
+export const MAX_TEXT_BYTES = 22 * 1024;
 export const MAX_HTML_CHARACTERS = 6 * 1024 * 1024;
 const MAX_HEADING_CHARACTERS = 120;
 const ELLIPSIS = "…";
@@ -205,6 +205,24 @@ interface OpenElement {
 interface Segment {
   readonly text: string;
   readonly bold: boolean;
+}
+
+function blockBytes(block: Block): number {
+  return block.kind === "list" ? block.items.reduce((sum, item) => sum + utf8Bytes(item), 0) : utf8Bytes(block.text);
+}
+
+export function withinTextCap(blocks: readonly Block[]): Block[] {
+  const kept: Block[] = [];
+  let remaining = MAX_TEXT_BYTES;
+  for (const block of blocks) {
+    const bytes = blockBytes(block);
+    if (bytes > remaining) {
+      break;
+    }
+    remaining -= bytes;
+    kept.push(block);
+  }
+  return kept;
 }
 
 export function toBlocks(html: string): Block[] {
