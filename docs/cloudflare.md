@@ -23,6 +23,13 @@ What this costs, named plainly:
 
 Done by an owner in the dashboard, once, at deploy time (acts on the account, not by an agent): connect this repository to the Worker for Workers Builds; leave the build command empty and set the deploy command to `pnpm exec wrangler deploy --env production` (the production `build.command` in `wrangler.jsonc` fetches the snapshot, runs the static checks, builds, and checks the built site, so a failing check stops the deploy); create one Deploy Hook for `main`; store its URL as the Worker secret `DEPLOY_HOOK_URL`. Deploy Hooks exist since 2026-04-01 (developers.cloudflare.com/workers/ci-cd/builds/deploy-hooks, read 2026-11-28).
 
+## Feeds read from a Cloudflare Worker (2026-11-28)
+
+`node workshop/check-feeds-from-worker.ts` deploys a probe Worker to the BCI account, makes it read every organisation's list once through the polite client, prints the table, and deletes the Worker. Result: **26 of 26 sources answered** (Greenhouse 8, Lever 2, Personio 4, BambooHR 2, Breezy 1, Ashby 9), 436 listed roles in all. Two things the first try taught:
+
+- Workable's host (`apply.workable.com`) answered 429 to the Worker twice in a row, though it answers a laptop. The client stops on 429, so Workable is not read from a Worker; its only organisation (Myndlift) listed no jobs, so it was removed from the table rather than left failing. The Workable adapter stays for a later try.
+- A new `workers.dev` name is cached as not found by the local resolver for a long while after the first lookup; the check resolves through 1.1.1.1 and calls the Worker with `curl --resolve`.
+
 ## Build minutes, and what a failed build does
 
 Workers Builds includes 6,000 build minutes a month on Workers Paid, then $0.005 a minute (figures given 2026-11-28). Three guards keep the use low (`worker/build-gate.ts`, each proved by a planted mistake):

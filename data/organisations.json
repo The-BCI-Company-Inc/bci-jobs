@@ -127,15 +127,6 @@
       "token": "kandu"
     },
     {
-      "id": "myndlift",
-      "name": "Myndlift",
-      "country": "Israel",
-      "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
-      "site": null,
-      "vendor": "workable",
-      "token": "myndlift"
-    },
-    {
       "id": "neuroelectrics",
       "name": "Neuroelectrics",
       "country": "Spain",

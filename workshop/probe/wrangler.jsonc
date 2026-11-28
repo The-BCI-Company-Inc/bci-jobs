@@ -1,0 +1,8 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "bci-jobs-probe",
+  "account_id": "1f64a0c021df0c538676849a08b7462b",
+  "main": "../../worker/probe.ts",
+  "compatibility_date": "2026-11-28",
+  "workers_dev": true
+}
