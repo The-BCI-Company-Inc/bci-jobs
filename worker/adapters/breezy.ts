@@ -19,6 +19,7 @@ export const breezy: Adapter = {
         changeStamp: null,
         applyUrl: textField(job, "url", where),
         descriptionHtml: null,
+        pay: null,
       };
     });
   },

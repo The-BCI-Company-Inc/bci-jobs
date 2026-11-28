@@ -9,6 +9,7 @@ export interface Posting {
   readonly changeStamp: string | null;
   readonly applyUrl: string;
   readonly descriptionHtml: string | null;
+  readonly pay: string | null;
 }
 
 export interface Adapter {

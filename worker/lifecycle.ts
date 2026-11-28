@@ -1,8 +1,9 @@
 import { type CatalogueEntry } from "../src/core/catalogue.ts";
+import { mentionsNeuro } from "../src/core/relevance.ts";
 import { DoorError } from "../src/core/door.ts";
 import { type Role } from "../src/core/role.ts";
+import { isEvergreen, roleFromPosting, roleId } from "./door.ts";
 import { type Posting } from "./adapters/types.ts";
-import { isEvergreen, roleFromPosting } from "./door.ts";
 import { type NewEvent } from "./events.ts";
 import { MISSES_TO_CLOSE, closingHeld, feedRefused, pastRelease } from "./gate.ts";
 
@@ -29,6 +30,13 @@ export interface SourcePlan {
   readonly events: readonly NewEvent[];
 }
 
+function admitted(organisation: CatalogueEntry, posting: Posting, alreadyHeld: boolean): boolean {
+  if (organisation.admission === "company") {
+    return true;
+  }
+  return mentionsNeuro(posting.title, posting.descriptionHtml) || (posting.descriptionHtml === null && alreadyHeld);
+}
+
 function isOpenRole(stored: StoredRole): boolean {
   return stored.role.closedOn === null;
 }
@@ -45,7 +53,8 @@ export function planSource(input: SourceInput): SourcePlan {
   const seen = new Map<string, Role>();
   const stamps = new Map<string, string | null>();
   let refused = 0;
-  const postings = input.postings.filter((posting) => !isEvergreen(posting));
+  const known = new Set(stored.map((entry) => entry.role.id));
+  const postings = input.postings.filter((posting) => !isEvergreen(posting) && admitted(organisation, posting, known.has(roleId(organisation, posting.sourceId))));
   for (const posting of postings) {
     try {
       const existing = byId.get(`${organisation.id}:${organisation.vendor}:${posting.sourceId}`)?.role;

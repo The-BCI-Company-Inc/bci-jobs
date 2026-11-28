@@ -47,6 +47,7 @@ export const personio: Adapter = {
         changeStamp: null,
         applyUrl: `${vendorOrigin("personio", token)}/job/${plainText(id)}`,
         descriptionHtml: descriptionOf(block),
+        pay: null,
       });
     }
     return postings;

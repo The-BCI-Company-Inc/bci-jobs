@@ -7,7 +7,7 @@ interface Call {
   readonly headers: Readonly<Record<string, string>>;
 }
 
-function world(answers: Readonly<Record<string, { status: number; body?: string; etag?: string }>>): {
+function world(answers: Readonly<Record<string, { status: number; body?: string; etag?: string }>>, documented: ReadonlySet<string> = new Set()): {
   client: PoliteClient;
   calls: Call[];
   run: <T>(pending: Promise<T>) => Promise<T>;
@@ -23,11 +23,16 @@ function world(answers: Readonly<Record<string, { status: number; body?: string;
       }),
   };
   const calls: Call[] = [];
-  const client = new PoliteClient(clock, (url, headers): Promise<TransportResponse> => {
-    calls.push({ url, at: now, headers });
-    const answer = answers[url] ?? { status: 404 };
-    return Promise.resolve({ status: answer.status, header: (name) => (name.toLowerCase() === "etag" ? (answer.etag ?? null) : null), text: () => Promise.resolve(answer.body ?? "") });
-  });
+  const client = new PoliteClient(
+    clock,
+    (url, headers): Promise<TransportResponse> => {
+      calls.push({ url, at: now, headers });
+      const answer = answers[url] ?? { status: 404 };
+      return Promise.resolve({ status: answer.status, header: (name) => (name.toLowerCase() === "etag" ? (answer.etag ?? null) : null), text: () => Promise.resolve(answer.body ?? "") });
+    },
+    undefined,
+    documented,
+  );
   const run = async <T>(pending: Promise<T>): Promise<T> => {
     const state = { finished: false };
     const watched = pending.finally(() => {
@@ -133,6 +138,19 @@ describe("the polite client", () => {
     expect((await get(`${HOST}/down`)).kind).toBe("error");
     const huge = await get(`${HOST}/huge`);
     expect(huge.kind === "error" && huge.message).toContain("cap");
+  });
+
+  test("a host with a documented public API is read without robots.txt, and still stops on a 429", async () => {
+    const answers = { [`${HOST}/robots.txt`]: { status: 401 }, [`${HOST}/api`]: { status: 200, body: "ok" }, [`${HOST}/limited`]: { status: 429 } };
+    const { calls, get } = world(answers, new Set(["example.com"]));
+    expect((await get(`${HOST}/api`)).kind).toBe("ok");
+    expect(calls.map((call) => call.url)).toEqual([`${HOST}/api`]);
+    expect(await get(`${HOST}/limited`)).toEqual({ kind: "stopped", status: 429 });
+  });
+
+  test("the same host without that basis is not read when robots.txt says 401", async () => {
+    const { get } = world({ [`${HOST}/robots.txt`]: { status: 401 }, [`${HOST}/api`]: { status: 200, body: "ok" } });
+    expect(await get(`${HOST}/api`)).toEqual({ kind: "disallowed" });
   });
 
   test("a robots file that cannot be read means nothing is read from the host this run", async () => {

@@ -18,6 +18,7 @@ export const workable: Adapter = {
         changeStamp: null,
         applyUrl: optionalText(job, "url", where) ?? textField(job, "shortlink", where),
         descriptionHtml: null,
+        pay: null,
       };
     });
   },

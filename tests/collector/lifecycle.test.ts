@@ -5,7 +5,7 @@ import { type Posting } from "../../worker/adapters/types.ts";
 import { RELEASE_AFTER_MILLISECONDS } from "../../worker/gate.ts";
 import { planSource, type SourcePlan, type StoredRole } from "../../worker/lifecycle.ts";
 
-const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, vendor: "greenhouse", token: "acme" };
+const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", vendor: "greenhouse", token: "acme" };
 const SCHEME = "https";
 const ELSEWHERE = `${SCHEME}://elsewhere.invalid`;
 
@@ -19,6 +19,7 @@ function posting(index: number, change: Partial<Posting> = {}): Posting {
     changeStamp: null,
     applyUrl: `${vendorOrigin("greenhouse", "acme")}/acme/jobs/${1000 + index}`,
     descriptionHtml: `<p>Text ${index}</p>`,
+    pay: null,
     ...change,
   };
 }
@@ -195,6 +196,31 @@ describe("what is not a role", () => {
     renamed[0] = posting(0, { title: "General Application" });
     const one = run(next, renamed, T1);
     expect(one.next.find((entry) => entry.misses === 1)?.role.title).toBe("Engineer 0");
+  });
+});
+
+describe("who is admitted", () => {
+  const keywordOrganisation: CatalogueEntry = { ...organisation, admission: "keyword" };
+
+  function runKeyword(stored: readonly StoredRole[], postings: readonly Posting[], now: string): StoredRole[] {
+    const plan = planSource({ organisation: keywordOrganisation, now, stored, takenSlugs: new Set(), postings });
+    return after(plan, stored);
+  }
+
+  test("a company organisation takes every role, whatever the title says", () => {
+    const { next } = run([], [posting(1, { title: "Warehouse Operative", descriptionHtml: null })], T0);
+    expect(next).toHaveLength(1);
+  });
+
+  test("a keyword organisation takes a role whose title or text names the field, and leaves the rest", () => {
+    const next = runKeyword([], [posting(1, { title: "Neuroscience Research Fellow", descriptionHtml: null }), posting(2, { title: "Lecturer in Law", descriptionHtml: "<p>Contracts.</p>" }), posting(3, { title: "Research Engineer", descriptionHtml: "<p>Build brain-computer interfaces.</p>" })], T0);
+    expect(next.map((entry) => entry.role.title).sort()).toEqual(["Neuroscience Research Fellow", "Research Engineer"]);
+  });
+
+  test("a keyword organisation's held role whose text was not fetched this run is not dropped", () => {
+    const held = runKeyword([], [posting(1, { title: "Engineer", descriptionHtml: "<p>Neural implants.</p>" })], T0);
+    const again = runKeyword(held, [posting(1, { title: "Engineer", descriptionHtml: null })], T1);
+    expect(again.find((entry) => entry.role.id.endsWith(":1001"))?.misses).toBe(0);
   });
 });
 

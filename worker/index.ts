@@ -1,5 +1,6 @@
 import catalogueFile from "../data/organisations.json";
-import { parseCatalogue } from "../src/core/catalogue.ts";
+import { parseCatalogue, parseDocumentedApis } from "../src/core/catalogue.ts";
+import { vendorOrigin } from "./adapters/vendor-hosts.ts";
 import { collect, type CollectContext } from "./collect.ts";
 import { isDatabase } from "./database.ts";
 import { requestBuild } from "./deploy-hook.ts";
@@ -25,11 +26,14 @@ function serveEnvironment(env: Env): ServeEnvironment {
 function collectContext(env: Env): CollectContext {
   const { db, store } = serveEnvironment(env);
   const hook = typeof env.DEPLOY_HOOK_URL === "string" && env.DEPLOY_HOOK_URL !== "" ? env.DEPLOY_HOOK_URL : null;
+  const catalogue = parseCatalogue(catalogueFile);
+  const documented = new Set(parseDocumentedApis(catalogueFile));
+  const documentedApiHosts = new Set(catalogue.filter((entry) => documented.has(entry.vendor)).map((entry) => new URL(vendorOrigin(entry.vendor, entry.token)).host));
   return {
     db,
     store,
-    catalogue: parseCatalogue(catalogueFile),
-    makeClient,
+    catalogue,
+    makeClient: () => makeClient(documentedApiHosts),
     confirmLive: (now) => confirmLive({ db, assets: env.ASSETS, indexNow: env.ENVIRONMENT === "production" ? postRequest : null }, now),
     requestBuild: hook === null ? null : async (now) => recordEvent(db, await requestBuild(hook, postRequest, now)),
   };

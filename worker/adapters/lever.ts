@@ -45,6 +45,7 @@ export const lever: Adapter = {
         changeStamp: null,
         applyUrl: textField(job, "hostedUrl", where),
         descriptionHtml: assembled(job, where),
+        pay: null,
       };
     });
   },

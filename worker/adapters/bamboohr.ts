@@ -20,6 +20,7 @@ export const bamboohr: Adapter = {
         changeStamp: null,
         applyUrl: `${vendorOrigin("bamboohr", token)}/careers/${id}`,
         descriptionHtml: null,
+        pay: null,
       };
     });
   },

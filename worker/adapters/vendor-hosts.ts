@@ -8,6 +8,7 @@ const ORIGINS: Readonly<Record<Vendor, (token: string) => string>> = {
   workable: () => "https://apply.workable.com",
   breezy: (token) => `https://${token}.breezy.hr`,
   smartrecruiters: () => "https://api.smartrecruiters.com",
+  ashby: () => "https://api.ashbyhq.com",
 };
 
 const APPLY_DOMAINS: Readonly<Record<Vendor, readonly string[]>> = {
@@ -18,6 +19,7 @@ const APPLY_DOMAINS: Readonly<Record<Vendor, readonly string[]>> = {
   workable: ["workable.com"],
   breezy: ["breezy.hr"],
   smartrecruiters: ["smartrecruiters.com"],
+  ashby: ["ashbyhq.com"],
 };
 
 export function vendorOrigin(vendor: Vendor, token: string): string {

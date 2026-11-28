@@ -153,8 +153,10 @@ export class PoliteClient {
   private readonly robots = new Map<string, Promise<RobotsAnswer>>();
   private readonly stoppedHosts = new Map<string, number>();
   private readonly transport: Transport;
+  private readonly documentedApiHosts: ReadonlySet<string>;
 
-  constructor(clock: Clock, transport: Transport, gapMilliseconds: number = MIN_GAP_MILLISECONDS) {
+  constructor(clock: Clock, transport: Transport, gapMilliseconds: number = MIN_GAP_MILLISECONDS, documentedApiHosts: ReadonlySet<string> = new Set()) {
+    this.documentedApiHosts = documentedApiHosts;
     this.pacer = new HostPacer(clock, gapMilliseconds);
     this.transport = transport;
   }
@@ -187,7 +189,7 @@ export class PoliteClient {
     if (stoppedStatus !== undefined) {
       return { kind: "stopped", status: stoppedStatus };
     }
-    const answer = await this.robotsFor(target.origin);
+    const answer: RobotsAnswer = this.documentedApiHosts.has(target.host) ? { kind: "rules", rules: ALLOW_ALL } : await this.robotsFor(target.origin);
     if (answer.kind === "retry-later") {
       this.events.push({ host: target.host, kind: "host.robots-unreadable", status: 0 });
       return { kind: "error", message: `robots.txt of ${target.host} could not be read, so nothing is read from it this run` };

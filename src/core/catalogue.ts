@@ -1,9 +1,14 @@
 import { isSlug } from "./address.ts";
 import { DoorError, asFields, asList, textField, textOrNullField } from "./door.ts";
 
-export const VENDORS = ["greenhouse", "lever", "personio", "bamboohr", "workable", "breezy", "smartrecruiters"] as const;
+export const VENDORS = ["greenhouse", "lever", "personio", "bamboohr", "workable", "breezy", "smartrecruiters", "ashby"] as const;
+export const ADMISSIONS = ["company", "keyword"] as const;
+export const KINDS = ["company", "academic"] as const;
 
 export type Vendor = (typeof VENDORS)[number];
+
+export type Admission = (typeof ADMISSIONS)[number];
+export type Kind = (typeof KINDS)[number];
 
 export interface CatalogueEntry {
   readonly id: string;
@@ -11,8 +16,26 @@ export interface CatalogueEntry {
   readonly country: string;
   readonly segment: string;
   readonly site: string | null;
+  readonly admission: Admission;
+  readonly kind: Kind;
   readonly vendor: Vendor;
   readonly token: string;
+}
+
+function parseChoice<T extends string>(choices: readonly T[], value: string | null, fallback: T, where: string): T {
+  if (value === null) {
+    return fallback;
+  }
+  const found = choices.find((choice) => choice === value);
+  if (found === undefined) {
+    throw new DoorError(where, `expected one of ${choices.join(", ")}`);
+  }
+  return found;
+}
+
+export function parseDocumentedApis(raw: unknown): readonly Vendor[] {
+  const apis = asFields(asFields(raw, "organisations file")["documentedApis"] ?? {}, "organisations file.documentedApis");
+  return Object.keys(apis).map((name) => parseVendor(name, "organisations file.documentedApis"));
 }
 
 function parseVendor(value: string, where: string): Vendor {
@@ -44,6 +67,8 @@ export function parseCatalogue(raw: unknown): readonly CatalogueEntry[] {
       id,
       name: textField(fields, "name", where),
       site,
+      admission: parseChoice(ADMISSIONS, textOrNullField(fields, "admission", where), "company", `${where}.admission`),
+      kind: parseChoice(KINDS, textOrNullField(fields, "kind", where), "company", `${where}.kind`),
       country: textField(fields, "country", where),
       segment: textField(fields, "segment", where),
       vendor: parseVendor(textField(fields, "vendor", where), where),

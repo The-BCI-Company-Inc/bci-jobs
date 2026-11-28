@@ -20,6 +20,7 @@ export const greenhouse: Adapter = {
         changeStamp: optionalText(job, "updated_at", where),
         applyUrl: textField(job, "absolute_url", where),
         descriptionHtml: null,
+        pay: null,
       };
     });
   },

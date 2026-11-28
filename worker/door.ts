@@ -83,8 +83,8 @@ function newSlug(organisation: CatalogueEntry, title: string, sourceId: string, 
   return chosen;
 }
 
-function shown(role: Pick<Role, "title" | "places" | "remote" | "applyUrl" | "description">): string {
-  return JSON.stringify([role.title, role.places, role.remote, role.applyUrl, role.description]);
+function shown(role: Pick<Role, "title" | "places" | "remote" | "applyUrl" | "description" | "pay">): string {
+  return JSON.stringify([role.title, role.places, role.remote, role.applyUrl, role.description, role.pay]);
 }
 
 export function roleFromPosting(posting: Posting, sight: Sight): Role {
@@ -110,7 +110,7 @@ export function roleFromPosting(posting: Posting, sight: Sight): Role {
     remote: posting.remote,
     fn: tags.fn,
     level: tags.level,
-    pay: existing?.pay ?? null,
+    pay: posting.pay === null ? null : (plainText(withoutTags(posting.pay)).trim().slice(0, 120) || null),
     modality: tags.modality,
     listedOn: existing?.listedOn ?? posted ?? today,
     confirmedOpenAt: now,

@@ -5,7 +5,7 @@ import { vendorOrigin } from "../../worker/adapters/vendor-hosts.ts";
 import { type Posting } from "../../worker/adapters/types.ts";
 import { MAX_TITLE_CHARACTERS, roleFromPosting, type Sight } from "../../worker/door.ts";
 
-const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: "example.com", vendor: "greenhouse", token: "acme" };
+const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: "example.com", admission: "company", kind: "company", vendor: "greenhouse", token: "acme" };
 const NOW = "2026-11-28T06:00:00Z";
 const SCHEME = "https";
 const ELSEWHERE = `${SCHEME}://elsewhere.invalid`;
@@ -21,6 +21,7 @@ function posting(change: Partial<Posting> = {}): Posting {
     changeStamp: null,
     applyUrl: `${vendorOrigin("greenhouse", "acme")}/acme/jobs/4001`,
     descriptionHtml: "<p>Build the thing.</p>",
+    pay: null,
     ...change,
   };
 }
@@ -58,6 +59,12 @@ describe("a posting becomes a role only through the door", () => {
 
   test("a host that merely ends in the vendor's name is not the vendor", () => {
     expect(() => roleFromPosting(posting({ applyUrl: `${SCHEME}://notexample.com/a` }), sight())).toThrow("notexample.com");
+  });
+
+  test("pay is plain text and is part of what is shown", () => {
+    expect(roleFromPosting(posting({ pay: "<b>$100K</b> &amp; equity" }), sight()).pay).toBe("$100K & equity");
+    const first = roleFromPosting(posting({ pay: "$100K" }), sight());
+    expect(roleFromPosting(posting({ pay: "$120K" }), sight({ existing: first, now: "2026-11-29T06:00:00Z" })).updatedAt).toBe("2026-11-29T06:00:00Z");
   });
 
   test("a title is plain text, cut at the cap, and never empty", () => {

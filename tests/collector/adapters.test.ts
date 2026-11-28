@@ -101,6 +101,28 @@ describe("Personio", () => {
   });
 });
 
+describe("Ashby", () => {
+  const board = vendorOrigin("ashby", "acme").replace("api.", "jobs.");
+  const body = JSON.stringify({
+    jobs: [
+      { id: "u-1", title: "Research Associate", location: "Brisbane, CA", isListed: true, isRemote: false, publishedAt: "2026-08-11T22:11:06.269+00:00", applyUrl: `${board}/acme/u-1/application`, jobUrl: `${board}/acme/u-1`, descriptionHtml: "<p>Do research.</p>", compensation: { compensationTierSummary: "$100K - $135K" } },
+      { id: "u-2", title: "Hidden Role", location: "Remote", isListed: false, applyUrl: `${board}/acme/u-2`, descriptionHtml: "<p>x</p>" },
+      { id: "u-3", title: "No Pay", location: "Austin, TX", isListed: true, isRemote: true, jobUrl: `${board}/acme/u-3`, descriptionHtml: null },
+    ],
+  });
+
+  test("listed jobs become postings with their text and pay, and an unlisted job is skipped", () => {
+    const postings = adapter("ashby").parseList(body, "acme");
+    expect(postings.map((posting) => posting.sourceId)).toEqual(["u-1", "u-3"]);
+    expect(postings[0]).toMatchObject({ place: "Brisbane, CA", postedOn: "2026-08-11", pay: "$100K - $135K", descriptionHtml: "<p>Do research.</p>" });
+    expect(postings[1]).toMatchObject({ remote: true, pay: null, applyUrl: `${board}/acme/u-3` });
+  });
+
+  test("the address asks for compensation and names the board", () => {
+    expect(adapter("ashby").listUrl("acme")).toBe(`${vendorOrigin("ashby", "acme")}/posting-api/job-board/acme?includeCompensation=true`);
+  });
+});
+
 describe("BambooHR, Workable and Breezy", () => {
   test("BambooHR builds the apply address from the board and the id", () => {
     const [posting] = adapter("bamboohr").parseList(JSON.stringify({ result: [{ id: "12", jobOpeningName: "Technician", location: { city: "Boston", state: "MA" }, isRemote: false }] }), "acme");

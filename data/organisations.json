@@ -161,6 +161,90 @@
       "site": "synaptrix-labs.com",
       "vendor": "greenhouse",
       "token": "synaptrixlabs"
+    },
+    {
+      "id": "epia-neuro",
+      "name": "Epia Neuro",
+      "country": "USA",
+      "segment": "invasive BCI",
+      "site": "epianeuro.com",
+      "vendor": "ashby",
+      "token": "epianeuro"
+    },
+    {
+      "id": "futrue-neurosciences",
+      "name": "FUTRUE Neurosciences",
+      "country": "Germany",
+      "segment": "invasive BCI",
+      "site": "futrue.com",
+      "vendor": "ashby",
+      "token": "futrue"
+    },
+    {
+      "id": "merge-labs",
+      "name": "Merge Labs",
+      "country": "USA",
+      "segment": "invasive BCI",
+      "site": "merge.io",
+      "vendor": "ashby",
+      "token": "Merge%20Labs"
+    },
+    {
+      "id": "alljoined",
+      "name": "Alljoined",
+      "country": "USA",
+      "segment": "neural-AI",
+      "site": null,
+      "vendor": "ashby",
+      "token": "alljoined"
+    },
+    {
+      "id": "comind",
+      "name": "CoMind",
+      "country": "UK",
+      "segment": "neuroimaging-MEG",
+      "site": "comind.io",
+      "vendor": "ashby",
+      "token": "comind"
+    },
+    {
+      "id": "afference",
+      "name": "Afference",
+      "country": "USA",
+      "segment": "neurostim-neuromodulation",
+      "site": "afference.io",
+      "vendor": "ashby",
+      "token": "afference"
+    },
+    {
+      "id": "cognito-therapeutics",
+      "name": "Cognito Therapeutics",
+      "country": "USA",
+      "segment": "neurostim-neuromodulation",
+      "site": "cognitotx.com",
+      "vendor": "ashby",
+      "token": "cognito-therapeutics"
+    },
+    {
+      "id": "nudge",
+      "name": "Nudge",
+      "country": "USA",
+      "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
+      "site": "nudge.com",
+      "vendor": "ashby",
+      "token": "nudge"
+    },
+    {
+      "id": "orbit",
+      "name": "Orbit",
+      "country": "USA",
+      "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
+      "site": null,
+      "vendor": "ashby",
+      "token": "orbit"
     }
-  ]
+  ],
+  "documentedApis": {
+    "ashby": "Ashby documents a public job board API (api.ashbyhq.com/posting-api/job-board/{name}, no key); its host has no robots.txt, so robots.txt is not consulted for this host."
+  }
 }

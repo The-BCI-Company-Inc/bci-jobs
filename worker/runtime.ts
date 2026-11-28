@@ -9,11 +9,11 @@ export const workerClock: Clock = {
     }),
 };
 
-export function makeClient(): PoliteClient {
+export function makeClient(documentedApiHosts: ReadonlySet<string>): PoliteClient {
   return new PoliteClient(workerClock, async (url, headers): Promise<TransportResponse> => {
     const response = await fetch(url, { headers, redirect: "follow" });
     return { status: response.status, header: (name) => response.headers.get(name), text: () => response.text() };
-  });
+  }, undefined, documentedApiHosts);
 }
 
 export const postRequest: Poster = async (url, body) => {
