@@ -60,7 +60,7 @@ function event(at: string, kind: string, roleId: string | null, detail: NewEvent
   return { at, kind, roleId, detail };
 }
 
-function endedOn(role: Role, today: string): boolean {
+export function endedOn(role: Role, today: string): boolean {
   return (role.deadline !== null && role.deadline < today) || daysBetween(role.listedOn, today) > MAX_DAYS_LISTED;
 }
 

@@ -208,9 +208,9 @@ export function labRole(id: string, post: LabPost, slug: string, now: string): R
   };
 }
 
-async function freeSlug(env: LabDoorEnvironment, post: LabPost, id: string): Promise<string> {
-  const taken = await readTakenSlugs(env.db);
-  const base = slugify(`${post.institution} ${post.title}`).slice(0, 80).replace(/-+$/, "");
+export async function freeSlug(db: LabDoorEnvironment["db"], institution: string, title: string, id: string): Promise<string> {
+  const taken = await readTakenSlugs(db);
+  const base = slugify(`${institution} ${title}`).slice(0, 80).replace(/-+$/, "");
   return taken.has(base) || base === "" ? `${base === "" ? "role" : base}-${id.slice(0, 6)}` : base;
 }
 
@@ -234,7 +234,7 @@ export async function handlePostConfirm(request: Request, env: LabDoorEnvironmen
     await recordEvent(env.db, { at: now, kind: "labdoor.held", roleId: null, detail: { domain: post.domain } });
     return page(env, 200, "Received, not listed", `<p>${SITE_NAME} lists brain computer interface roles only, and this one does not say it is one. It is not on the site. The email holds a link that deletes it.</p>${HOME_LINK}`);
   }
-  const slug = await freeSlug(env, post, id);
+  const slug = await freeSlug(env.db, post.institution, post.title, id);
   const role = labRole(id, post, slug, now);
   const ends = endsOn(now.slice(0, 10), post.deadline);
   const claimed = await env.db.prepare("UPDATE lab_posts SET status = 'listed', confirmed_at = ?, ends_on = ?, slug = ? WHERE id = ? AND status = 'pending'").bind(now, ends, slug, id).run();

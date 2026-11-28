@@ -46,6 +46,7 @@ function collectContext(env: Env): CollectContext {
     catalogue,
     makeClient: () => makeClient(documentedApiHosts),
     labs: () => loadLabs(store, parseLabs(labsFile)),
+    leads: true,
     confirmLive: (now) => confirmLive({ db, assets: env.ASSETS, indexNow: env.ENVIRONMENT === "production" ? postRequest : null }, now),
     requestBuild: hook === null ? null : async (now, key) => recordEvent(db, await requestBuild(hook, postRequest, now, key)),
   };

@@ -7,6 +7,7 @@ import { buildDue } from "./build-gate.ts";
 import { changesOf, type Database } from "./database.ts";
 import { recordEvent } from "./events.ts";
 import { endLabPosts } from "./lab-door.ts";
+import { endLeadRoles, runLeads } from "./leads.ts";
 import { type ObjectStore } from "./object-store.ts";
 import { readOrganisation, type SourceReport } from "./read-source.ts";
 import { publishSnapshot, type PublishResult } from "./snapshot.ts";
@@ -25,6 +26,7 @@ export interface CollectContext {
   readonly requestBuild: ((now: string, key: string) => Promise<void>) | null;
   readonly confirmLive: ((now: string) => Promise<unknown>) | null;
   readonly labs: (() => Promise<readonly Lab[]>) | null;
+  readonly leads?: boolean;
 }
 
 export interface CollectionRun {
@@ -86,7 +88,11 @@ export async function collect(ctx: CollectContext, now: string): Promise<Collect
       ctx.db,
       client.events.map((entry) => ({ at: now, kind: entry.kind, roleId: null, detail: { host: entry.host, status: entry.status } })),
     );
+    if (ctx.leads === true) {
+      await runLeads({ db: ctx.db, client, labs, now });
+    }
     await endLabPosts(ctx.db, now);
+    await endLeadRoles(ctx.db, now);
     const published = await publishSnapshot(ctx.db, ctx.store, ctx.catalogue, now);
     if (published.published || (await ctx.store.get(DATASET_KEYS.roles)) === null) {
       await buildDatasets(ctx.db, ctx.store, ctx.catalogue, now);

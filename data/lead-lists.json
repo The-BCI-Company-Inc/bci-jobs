@@ -1,0 +1,18 @@
+{
+ "lists": [
+  {
+   "id": "comp-neuro",
+   "kind": "hyperkitty",
+   "url": "https://lists.cnsorg.org/hyperkitty/list/comp-neuro%40lists.cnsorg.org/{year}/{month}/?count=100",
+   "origin": "https://lists.cnsorg.org",
+   "indexBase": "https://lists.cnsorg.org"
+  },
+  {
+   "id": "eeglablist",
+   "kind": "pipermail",
+   "url": "https://sccn.ucsd.edu/pipermail/eeglablist/{year}/date.html",
+   "origin": "https://sccn.ucsd.edu",
+   "indexBase": "https://sccn.ucsd.edu/pipermail/eeglablist/{year}/"
+  }
+ ]
+}

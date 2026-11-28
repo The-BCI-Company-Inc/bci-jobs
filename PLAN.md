@@ -154,10 +154,10 @@ The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academi
   - Problem: Workday carries 3 of the 16 gold openings found on HR systems. One search request per tenant per day for a small term list, detail only for hits; the tenant list is data.
   - Done when: `pnpm exec vitest run tests/academic/workday.test.ts`
   - Scope: `worker/adapters/workday.ts`, `src/core/workday.ts`, `worker/read-source.ts` (several list searches per source), `data/workday-tenants.json`, `data/organisations.json`, `fixtures/academic/`
-- [ ] 40. AC9. Mailing lists give leads, not roles
+- [x] 40. AC9. Mailing lists give leads, not roles
   - Problem: a keyword rule on a general neuroscience list is right on 25% of strict flags. A post found there becomes a lead that names a lab; it is listed only once the post's own link is read and passes the admission rule on its full text.
   - Done when: `pnpm exec vitest run tests/academic/leads.test.ts`
-  - Scope: `worker/adapters/hyperkitty.ts`, `worker/adapters/pipermail.ts`, `worker/leads.ts`, `worker/migrations/`
+  - Scope: `src/core/leads.ts`, `worker/leads.ts`, `worker/collect.ts`, `worker/migrations/`, `data/lead-lists.json`, `fixtures/academic/`
 - [x] 41. AC10. The same opening seen twice is one role with two sightings
   - Problem: the same opening appears on a lab page, a list and a board; listed twice it looks like noise, merged wrongly two postdocs in one lab become one. Key: institution, lab or PI surname, kind and title words; the earliest sighting sets first-public and every sighting is kept.
   - Done when: `pnpm exec vitest run tests/academic/merge.test.ts`
