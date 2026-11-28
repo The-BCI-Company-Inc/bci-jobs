@@ -15,7 +15,7 @@ describe("outside data is parsed at the door", () => {
     const roles = parseRoleFile(fixtures);
     expect(roles).toHaveLength(64);
     expect(fixtures.about).toContain("drawn");
-    expect(roles.filter((role) => role.description !== null)).toHaveLength(2);
+    expect(roles.filter((role) => role.description !== null)).toHaveLength(3);
     expect(roles.filter((role) => role.description?.drawn === false)).toHaveLength(0);
     expect(roles.filter((role) => !isOpen(role))).toHaveLength(1);
     expect(roles.filter((role) => role.drawn).length).toBeGreaterThanOrEqual(4);

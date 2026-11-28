@@ -1,7 +1,8 @@
 ---
 import { roleAddress } from "../core/address.ts";
 import { formatShortDate } from "../core/dates.ts";
-import { parseDescription } from "../core/describe.ts";
+import { describedRows, parseDescription } from "../core/describe.ts";
+import { roleFacts } from "../core/pages.ts";
 import { placeText } from "../core/places.ts";
 import { isOpen, listedRole, type Role } from "../core/role.ts";
 
@@ -15,6 +16,8 @@ const { role, alike, openCount } = Astro.props;
 const open = isOpen(role);
 const eyebrow = (other: Role): string => (other.lab === null ? other.employer : `${other.employer} · ${other.lab}`);
 const blocks = role.description === null ? [] : parseDescription(role.description.text);
+const rows = describedRows(blocks);
+const facts = roleFacts(role);
 ---
 <section class="view role" id="viewRole" aria-label="Role">
   <div class="role-top">
@@ -27,16 +30,35 @@ const blocks = role.description === null ? [] : parseDescription(role.descriptio
   </div>
   {role.drawn ? <p class="drawn">Drawn example, not a real posting.</p> : null}
   {open ? null : <p class="notice">This role closed on {formatShortDate(role.closedOn ?? role.listedOn)}.</p>}
+  {facts.length > 0 ? (
+    <dl class="strip">
+      {facts.map((fact) => (
+        <div class="cell">
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  ) : null}
   {open ? (
     <div class="apply">
       <a class="btn btn-primary" data-apply href={role.applyUrl} target="_blank" rel="noopener noreferrer">Apply at {role.employer} ↗</a>
     </div>
   ) : null}
-  {blocks.length > 0 ? (
-    <div class="desc">
-      {blocks.map((block) =>
-        block.kind === "heading" ? <h2>{block.text}</h2> : block.kind === "paragraph" ? <p>{block.text}</p> : <ul>{block.items.map((item) => <li>{item}</li>)}</ul>,
-      )}
+  {rows !== null ? (
+    <div class="desc desc-rows">
+      {rows.map((row) => (
+        <section class="drow">
+          {row.heading === null ? <span class="dside"></span> : <h2 class="dside">{row.heading}</h2>}
+          <div class="dtext">
+            {row.body.map((block) => (block.kind === "paragraph" ? <p>{block.text}</p> : <ul>{block.items.map((item) => <li>{item}</li>)}</ul>))}
+          </div>
+        </section>
+      ))}
+    </div>
+  ) : blocks.length > 0 ? (
+    <div class="desc desc-plain">
+      {blocks.map((block) => (block.kind === "paragraph" ? <p>{block.text}</p> : block.kind === "list" ? <ul>{block.items.map((item) => <li>{item}</li>)}</ul> : null))}
     </div>
   ) : null}
   {alike.length > 0 ? (

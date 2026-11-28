@@ -38,6 +38,7 @@ export function syntheticRoles(count: number): Role[] {
       remote: next() < 0.1,
       fn: pick(FUNCTIONS),
       level: pick(LEVELS),
+      pay: null,
       modality: pick(MODALITIES),
       listedOn,
       confirmedOpenAt: "2026-11-28T06:02:00Z",

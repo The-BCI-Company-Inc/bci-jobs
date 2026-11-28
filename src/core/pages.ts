@@ -50,3 +50,22 @@ export function similarRoles(role: Role, roles: readonly Role[], limit: number):
   const sameFunction = newestFirst(candidates.filter((other) => other.fn === role.fn && !sameModality.includes(other)));
   return [...sameModality, ...sameFunction].slice(0, limit);
 }
+
+export interface RoleFact {
+  readonly label: string;
+  readonly value: string;
+}
+
+export function roleFacts(role: Role): readonly RoleFact[] {
+  const facts: RoleFact[] = [];
+  if (role.level !== NOT_STATED) {
+    facts.push({ label: "Level", value: role.level });
+  }
+  if (role.pay !== null) {
+    facts.push({ label: "Pay", value: role.pay });
+  }
+  if (role.fn !== NOT_STATED) {
+    facts.push({ label: "Function", value: role.fn });
+  }
+  return facts;
+}

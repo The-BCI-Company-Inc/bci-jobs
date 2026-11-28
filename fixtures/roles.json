@@ -1,5 +1,5 @@
 {
-  "about": "Fixtures for the first build. The 60 roles with an employer other than a university are the 60 newest on NeuroTechX's BCI list as read on 2026-11-28 (title, employer, place, function, listed date). Modality and level are readings made for the prototype, not data from the source. Roles marked drawn (the university rows, the closed role) and the two descriptions marked drawn are invented for the design and are not real postings. Apply addresses are placeholders on example.com. The last-confirmed time is drawn. The data system replaces this file.",
+  "about": "Fixtures for the first build. The 60 roles with an employer other than a university are the 60 newest on NeuroTechX's BCI list as read on 2026-11-28 (title, employer, place, function, listed date). Modality and level are readings made for the prototype, not data from the source. Roles marked drawn (the university rows, the closed role) and the three descriptions marked drawn are invented for the design and are not real postings. Apply addresses are placeholders on example.com. The last-confirmed time is drawn. One drawn role states a pay. The data system replaces this file.",
   "roles": [
     {
       "id": "fx-001",
@@ -148,6 +148,7 @@
       "remote": false,
       "fn": "Research & science",
       "level": "Postdoc",
+      "pay": "$62,000 a year",
       "modality": "Intracortical",
       "listedOn": "2026-11-23",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -330,7 +331,10 @@
       "closedOn": null,
       "foundAt": null,
       "applyUrl": "https://example.com/jobs/university-of-washington-research-assistant-neural-interfaces",
-      "description": null,
+      "description": {
+        "text": "The lab studies how motor signals can be read from a small implanted array. The assistant helps run sessions with study participants, keeps the equipment and data organised, and takes part in weekly lab meetings.\n\nThe role suits someone finishing a degree in engineering, neuroscience or a close field, who is careful with detail and glad to learn on the job.",
+        "drawn": true
+      },
       "drawn": true
     },
     {

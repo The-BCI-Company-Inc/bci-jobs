@@ -23,7 +23,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Problem: search, filters and live counts must give the same answers as the prototype and answer in under 100 ms at 2,000 roles.
   - Done when: `pnpm exec vitest run tests/core/filter.test.ts`
   - Scope: `src/core/filter.ts`, `src/core/query.ts`, `tests/core/filter.test.ts`
-- [x] 5. Static site from fixtures: list, role pages, link images, sitemap, robots
+- [ ] 5. Static site from fixtures: list, role pages, link images, sitemap, robots
   - Problem: a site that looks and behaves like the prototype, built from the fixtures file.
   - Done when: `pnpm exec astro build` `node workshop/check-dist.ts`
   - Scope: `src/pages/`, `src/site/`, `src/browser/`, `fixtures/roles.json`, `workshop/check-dist.ts`
@@ -69,10 +69,9 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Waiting on: the data system's health record, a dead-man's switch account, and the owner's choice of channel.
   - Done when: `node workshop/check-observability.ts`
   - Scope: `src/pages/status.astro`, `workshop/`
-- [ ] 14. Role page: header facts and section layout
-  - Problem: the role page's header facts (what the role is, where it was found) and its section layout are not decided; board 11 is being redrawn on a real posting.
-  - Decided: the top bar carries only the back link (no position, no previous or next, no stepping keys); no footnote and no listed or confirmed line; one Apply; "More roles like this" at the foot (three newest roles sharing the role's modality, else its function, three cards side by side, sideways scroll with the next peeking on a phone, "All N roles" at the right of the heading); a drawn description carries `drawn: true` in the fixture and the production build refuses any role with it.
-  - Built today: the route, the data wiring, the closed state, the back-only sticky bar, a centred title block (employer in small capitals, role 28 px semibold, place 15 px grey), one Apply, the description as sanitized text in a plain 680 px column, the More roles cards. No facts table.
-  - Waiting on: the decided layout from the lead, after board 11.
-  - Done when: `pnpm exec vitest run tests/role-page.test.ts`
-  - Scope: `src/site/RoleView.astro`, `src/site/styles/site.css`, `src/browser/role-page.ts`
+- [x] 14. Role page: layout B (strip and side labels) built; real header facts and live check pending
+  - Problem: the role page's layout was chosen on board 11 (B, strip and side labels); what its cells hold for a real posting waits on the data system.
+  - Decided and built: top bar with only the back link; centred title block (employer in small capitals, role 28 px semibold, place 15 px grey); a strip of Level, Pay and Function with hairlines (a cell whose fact is unknown is left out and the rest share the width; pay only when the posting states one); one Apply centred 24 px under the strip (44 px high, 48 px full width on a phone); 40 px below it the description as rows with the heading in a 150 px side column when the text has headings (760 px column; on a phone headings sit above their text), one plain 680 px block when it has none, nothing when there is no description; "More roles like this" cards; no footnote and no listed or confirmed line; a drawn description carries `drawn: true` and the production build refuses any role with it.
+  - Waiting on: the data system's field for pay and level (`pay` is an optional text field here so the strip can be built); the description posture (PLAN step 9).
+  - Done when: `pnpm exec vitest run tests/core/role-facts.test.ts tests/core/more-roles.test.ts`
+  - Scope: `src/site/RoleView.astro`, `src/site/styles/site.css`, `src/core/pages.ts`, `src/core/describe.ts`

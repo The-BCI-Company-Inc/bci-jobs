@@ -105,7 +105,8 @@ a{color:inherit}
 .pgb:disabled{color:var(--mut);opacity:.5;cursor:default}
 @media (hover:hover) and (pointer:fine){.pgb:not(:disabled):not([aria-current]):hover{background:var(--sel)}}
 .pager-m{display:none}
-.role{width:min(680px,100%);margin:0 auto}
+.role{width:min(760px,100%);margin:0 auto}
+.role-title,.strip,.apply,.notice,.drawn,.desc-plain,.related{width:min(680px,100%);margin-left:auto;margin-right:auto}
 .role-top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;height:52px;margin-bottom:8px;background:var(--bg);font-size:13px}
 .back{text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
 .role-title{text-align:center}
@@ -113,14 +114,23 @@ a{color:inherit}
 .role-title h1{margin:0;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 .role-title .pl{margin-top:8px;font-size:15px;color:var(--mut)}
 .drawn{margin:14px auto 0;font-size:12px;color:var(--mut);text-align:center}
-.apply{margin-top:26px}
-.apply .btn{width:100%;height:48px;font-size:15px}
-.desc{font-size:15px;line-height:1.65;margin-top:8px}
-.desc h2{margin:30px 0 8px;font-size:15px;font-weight:600;letter-spacing:-.005em}
-.desc p{margin:10px 0 0}
-.desc ul{margin:6px 0 0;padding:0;list-style:none}
+.role:has(.desc-rows) .related{width:100%}
+.strip{display:flex;margin-top:28px;margin-bottom:0;padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip .cell{flex:1 1 0;min-width:0;padding:14px 12px;text-align:center}
+.strip .cell+.cell{border-left:1px solid var(--line)}
+.strip dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 4px}
+.strip dd{margin:0;font-size:15px;font-weight:500}
+.apply{margin-top:24px;text-align:center}
+.apply .btn{width:auto;min-width:220px;height:44px;padding:0 28px;font-size:15px}
+.desc{font-size:15px;line-height:1.65;margin-top:40px}
+.desc p{margin:0 0 10px}
+.desc ul{margin:0 0 10px;padding:0;list-style:none}
 .desc li{margin-top:6px;padding-left:18px;text-indent:-18px}
 .desc li::before{content:"\2022";display:inline-block;width:18px;text-indent:0;text-align:left}
+.desc>:last-child,.dtext>:last-child{margin-bottom:0}
+.drow{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:32px;padding:22px 0;border-top:1px solid var(--line)}
+.dside{margin:0;font-size:13px;line-height:1.65;font-weight:600}
+.dtext>ul:first-child li:first-child{margin-top:0}
 .joined{text-align:center;padding:96px 0 0}
 .joined h1{margin:0;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
 .joined p{margin:10px 0 0;font-size:15px;color:var(--mut)}
@@ -177,6 +187,12 @@ a{color:inherit}
   .row .pl.ns{color:var(--mut)}
   .titleblock{padding-top:22px}
   .role-title h1{font-size:26px}
+  .strip .cell{padding:12px 6px}
+  .strip dd{font-size:14px}
+  .apply .btn{width:100%;height:48px}
+  .drow{display:block;padding:20px 0}
+  .dside{margin-bottom:8px}
+  .dside:empty{display:none}
   .pager-d{display:none}
   .pager-m{display:block}
   .pager-m .cap{text-align:center;font-size:13px;color:var(--mut);margin-bottom:12px;font-variant-numeric:tabular-nums}

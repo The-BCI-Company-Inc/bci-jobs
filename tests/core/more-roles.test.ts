@@ -15,6 +15,7 @@ function role(id: string, over: Partial<Role>): Role {
     remote: false,
     fn: "Hardware & engineering",
     level: NOT_STATED,
+    pay: null,
     modality: "EEG",
     listedOn: "2026-11-20",
     confirmedOpenAt: "2026-11-28T06:02:00Z",

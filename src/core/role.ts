@@ -13,6 +13,7 @@ export interface Role {
   readonly remote: boolean;
   readonly fn: string;
   readonly level: string;
+  readonly pay: string | null;
   readonly modality: string;
   readonly listedOn: string;
   readonly confirmedOpenAt: string;

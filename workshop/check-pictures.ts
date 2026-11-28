@@ -16,10 +16,14 @@ const mineOnly = [
   "mine-role-long-full",
   "mine-role-short",
   "mine-role-none",
+  "mine-role-nodesc-full",
+  "mine-role-plain-full",
   "mine-role-closed",
   "mine-role-sticky-bar",
   "mine-phone-role-long",
   "mine-phone-role-more",
+  "mine-phone-role-nodesc",
+  "mine-phone-role-plain",
   "mine-phone-role-closed",
 ];
 

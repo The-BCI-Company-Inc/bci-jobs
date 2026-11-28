@@ -51,6 +51,7 @@ export function parseRole(raw: unknown, where: string): Role {
     remote: flagField(fields, "remote", where),
     fn: textField(fields, "fn", where),
     level: textField(fields, "level", where),
+    pay: textOrNullField(fields, "pay", where),
     modality: textField(fields, "modality", where),
     listedOn: dateField(fields, "listedOn", where),
     confirmedOpenAt: instantField(fields, "confirmedOpenAt", where),
