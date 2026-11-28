@@ -115,15 +115,15 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Problem: the Apply button links to `/out/<role-slug>`, a 302 to the role's stored apply address with `utm_source=bci.jobs`, counted once per role per day. The redirect refuses any target that is not the role's stored apply address (an open redirect is the classic hole). robots.txt disallows `/out/`; the link is `rel=nofollow`.
   - Done when: `pnpm exec vitest run tests/collector/outbound.test.ts`
   - Scope: `worker/outbound.ts`, `src/site/RoleView.astro`, `src/pages/robots.txt.ts`
-- [ ] 31. L1. JobPosting markup on every role page
+- [x] 31. L1. JobPosting markup on every role page
   - Problem: Google lists a role as a job only with JobPosting structured data (guidelines read 2026-11-28). Title exactly the employer's; description the complete page text; datePosted the real source date; hiringOrganization; jobLocation with addressCountry (a role whose country is unknown gets no markup); a remote role uses applicantLocationRequirements and jobLocationType; no validThrough and no baseSalary; directApply false; only on single-role pages; a closed role stays 410.
   - Done when: `pnpm exec vitest run tests/core/job-posting.test.ts`
   - Scope: `src/core/job-posting.ts`, `src/core/places.ts`, `src/site/RoleView.astro`
-- [ ] 32. L2. Slice pages for modalities, places and employers
+- [x] 32. L2. Slice pages for modalities, places and employers
   - Problem: people search "BCI jobs in Boston" or "EEG engineer jobs". About fifteen indexable pages (top modalities, places and employers by count, only where at least 5 roles are open), each with a canonical address, in the sitemap with a true lastmod, a short intro written from the data by a program (counts, top employers, newest, median time open when known; no model-written text) and a link into the filtered list. A slice that falls below 5 stops being linked and returns the list.
   - Done when: `pnpm exec vitest run tests/core/slices.test.ts`
   - Scope: `src/core/slices.ts`, `src/pages/`, `worker/serve.ts`
-- [ ] 33. L3. IndexNow for what changes, slice pages included
+- [x] 33. L3. IndexNow for what changes, slice pages included
   - Problem: new, changed and closed addresses, and slice pages whose count changed, are announced to IndexNow at the publish that changes them.
   - Done when: `pnpm exec vitest run tests/collector/indexnow.test.ts`
   - Scope: `worker/live.ts`, `worker/indexnow.ts`
