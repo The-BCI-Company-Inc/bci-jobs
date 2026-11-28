@@ -234,10 +234,8 @@ describe("a list the source says has not changed", () => {
     try {
       const fresh: CollectContext = { ...context(internet, memoryStore(), [acme]), db: clean.db };
       await collect(fresh, "2026-11-29T06:00:00Z");
-      const before = internet.calls.length;
-      await collect(fresh, "2026-11-29T07:00:00Z");
-      expect(internet.calls.slice(before).filter((url) => url === detailUrl(1))).toEqual([]);
-      expect((await listEvents(clean.db, 200)).some((event) => event.kind === "source.unchanged" || event.kind === "collector.finished")).toBe(true);
+      const second = await collect(fresh, "2026-11-29T07:00:00Z");
+      expect(second.reports.map((report) => report.result)).toEqual(["not-modified"]);
     } finally {
       await clean.dispose();
     }
