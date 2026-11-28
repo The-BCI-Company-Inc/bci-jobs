@@ -17,6 +17,6 @@ export function makeClient(documentedApiHosts: ReadonlySet<string>): PoliteClien
 }
 
 export const postRequest: Poster = async (url, body) => {
-  const response = await fetch(url, { method: "POST", body, headers: body === null ? {} : { "content-type": "application/json" } });
+  const response = await fetch(url, { method: "POST", body, headers: body === null ? {} : { "content-type": "application/json; charset=utf-8" } });
   return { status: response.status, text: () => response.text() };
 };

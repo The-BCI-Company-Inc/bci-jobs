@@ -81,7 +81,11 @@ export async function confirmLive(ctx: LiveContext, now: string): Promise<LiveRe
     const body = JSON.stringify({ host: new URL(SITE_ORIGIN).host, key: INDEXNOW_KEY, keyLocation: `${SITE_ORIGIN}/${INDEXNOW_KEY}.txt`, urlList: urls.slice(0, 10000) });
     try {
       const answer = await ctx.indexNow(INDEXNOW_ENDPOINT, body);
-      await recordEvent(ctx.db, { at: now, kind: "indexnow.pinged", roleId: null, detail: { urls: urls.length, status: answer.status, slices: build.slices.join(SLICE_SEPARATOR) } });
+      if (answer.status === 200 || answer.status === 202) {
+        await recordEvent(ctx.db, { at: now, kind: "indexnow.pinged", roleId: null, detail: { urls: urls.length, status: answer.status, slices: build.slices.join(SLICE_SEPARATOR) } });
+      } else {
+        await recordEvent(ctx.db, { at: now, kind: "indexnow.failed", roleId: null, detail: { status: answer.status, reason: (await answer.text()).slice(0, 200), urls: urls.length } });
+      }
     } catch (error) {
       await recordEvent(ctx.db, { at: now, kind: "indexnow.failed", roleId: null, detail: { reason: error instanceof Error ? error.message.slice(0, 200) : "unknown" } });
     }

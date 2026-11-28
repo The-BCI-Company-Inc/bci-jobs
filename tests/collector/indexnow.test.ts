@@ -25,6 +25,27 @@ describe("which slice pages are announced", () => {
   });
 });
 
+describe("a ping the service refuses is said so, and is tried again at the next publish", () => {
+  test("a 429 is a failure with its answer, not a ping, and the slices stay unannounced", async () => {
+    const clean = await openLocalDatabase("indexnow-refused");
+    try {
+      const store = memoryStore();
+      const url = adapterFor("bamboohr")?.listUrl("birch") ?? "";
+      const client = (): PoliteClient => new PoliteClient({ now: () => 0, sleep: () => Promise.resolve() }, (address): Promise<TransportResponse> => Promise.resolve({ status: address === url ? 200 : 404, header: () => null, text: () => Promise.resolve(address === url ? JSON.stringify({ result: [{ id: "1", jobOpeningName: "Technician", location: { city: "Boston", state: "MA" } }] }) : "") }));
+      await collect({ db: clean.db, store, catalogue: [bamboo], makeClient: client, requestBuild: null, confirmLive: null }, "2026-11-28T11:00:00Z");
+      const key = (await readPointer(clean.db)).snapshotKey;
+      const assets = { fetch: (): Promise<Response> => Promise.resolve(new Response(JSON.stringify({ snapshotKey: key, slices: [{ path: "/jobs/modality/eeg/", count: 5, lastmod: "2026-11-20T00:00:00Z" }] }), { status: 200 })) };
+      const refuse = (): Promise<{ status: number; text(): Promise<string> }> => Promise.resolve({ status: 429, text: () => Promise.resolve("Too Many Requests") });
+      expect(await confirmLive({ db: clean.db, assets, indexNow: refuse }, "2026-11-28T11:04:00Z")).toBe("live");
+      const events = await listEvents(clean.db, 50);
+      expect(events.some((entry) => entry.kind === "indexnow.pinged")).toBe(false);
+      expect(events.find((entry) => entry.kind === "indexnow.failed")?.detail).toMatchObject({ status: 429, reason: "Too Many Requests" });
+    } finally {
+      await clean.dispose();
+    }
+  }, 60000);
+});
+
 describe("the ping that follows a publish", () => {
   const clock: Clock = { now: () => 0, sleep: () => Promise.resolve() };
 
