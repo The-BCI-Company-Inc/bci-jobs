@@ -13,7 +13,7 @@ function adapter(vendor: Vendor): Adapter {
 }
 
 function tokenFor(vendor: Vendor): string {
-  return vendor === "jsonld" ? "jobs-ac-uk" : vendor === "ucrecruit" ? "ucsf" : "acme";
+  return vendor === "jsonld" ? "jobs-ac-uk" : vendor === "ucrecruit" ? "ucsf" : vendor === "workday" ? "cmu" : "acme";
 }
 
 describe("every vendor in the table that we read has an adapter that builds its own list address", () => {
@@ -26,6 +26,7 @@ describe("every vendor in the table that we read has an adapter that builds its 
   test("a campus or a board that is not in the list of those read has no address", () => {
     expect(() => adapter("ucrecruit").listUrl("elsewhere")).toThrow("campus");
     expect(() => adapter("jsonld").listUrl("elsewhere")).toThrow("board");
+    expect(() => adapter("workday").listUrl("elsewhere")).toThrow("tenant");
   });
 });
 

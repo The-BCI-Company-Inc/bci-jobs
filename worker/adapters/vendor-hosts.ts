@@ -1,6 +1,7 @@
 import { DoorError } from "../../src/core/door.ts";
 import { type Vendor } from "../../src/core/catalogue.ts";
 import { boardOrigin } from "./jsonld.ts";
+import { tenantOrigin } from "./workday.ts";
 
 export const CAMPUS_HOSTS: Readonly<Record<string, string>> = {
   ucsf: "aprecruit.ucsf.edu",
@@ -35,6 +36,7 @@ const ORIGINS: Readonly<Record<Vendor, (token: string) => string>> = {
   jobbank: () => "https://bcisociety.org",
   ucrecruit: (token) => `https://${campusHost(token)}`,
   jsonld: (token) => boardOrigin(token),
+  workday: (token) => tenantOrigin(token),
 };
 
 const APPLY_DOMAINS: Readonly<Record<Vendor, readonly string[]>> = {
@@ -49,6 +51,7 @@ const APPLY_DOMAINS: Readonly<Record<Vendor, readonly string[]>> = {
   jobbank: ["bcisociety.org"],
   ucrecruit: Object.values(CAMPUS_HOSTS),
   jsonld: [],
+  workday: [],
 };
 
 export function vendorOrigin(vendor: Vendor, token: string): string {

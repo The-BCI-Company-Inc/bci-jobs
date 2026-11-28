@@ -2,7 +2,7 @@ import { isSlug } from "./address.ts";
 import { DoorError, asFields, asList, dateField, textField, textOrNullField, type Fields } from "./door.ts";
 import { MODALITY_LABELS } from "./tags.ts";
 
-export const VENDORS = ["greenhouse", "lever", "personio", "bamboohr", "workable", "breezy", "smartrecruiters", "ashby", "jobbank", "ucrecruit", "jsonld"] as const;
+export const VENDORS = ["greenhouse", "lever", "personio", "bamboohr", "workable", "breezy", "smartrecruiters", "ashby", "jobbank", "ucrecruit", "jsonld", "workday"] as const;
 export const ADMISSIONS = ["company", "keyword", "registry"] as const;
 export const WINDOWS = ["full", "recent"] as const;
 export const CADENCES = ["frequent", "daily"] as const;

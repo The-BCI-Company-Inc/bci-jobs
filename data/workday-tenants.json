@@ -1,0 +1,61 @@
+{
+ "terms": [
+  "brain-computer interface",
+  "brain-machine interface",
+  "neural interface",
+  "neuroprosthe",
+  "intracortical"
+ ],
+ "tenants": [
+  {
+   "token": "mgb",
+   "site": "MGBExternal",
+   "origin": "https://massgeneralbrigham.wd1.myworkdayjobs.com"
+  },
+  {
+   "token": "cmu",
+   "site": "CMU",
+   "origin": "https://cmu.wd115.myworkdayjobs.com"
+  },
+  {
+   "token": "uchicago",
+   "site": "External",
+   "origin": "https://uchicago.wd5.myworkdayjobs.com"
+  },
+  {
+   "token": "osu",
+   "site": "OSUCareers",
+   "origin": "https://osu.wd1.myworkdayjobs.com"
+  },
+  {
+   "token": "sralab",
+   "site": "SRAlabCareers",
+   "origin": "https://sralab.wd1.myworkdayjobs.com"
+  },
+  {
+   "token": "clevelandclinic",
+   "site": "ClevelandClinicCareers",
+   "origin": "https://ccf.wd1.myworkdayjobs.com"
+  },
+  {
+   "token": "janelia-hhmi",
+   "site": "External",
+   "origin": "https://hhmi.wd1.myworkdayjobs.com"
+  },
+  {
+   "token": "aalto",
+   "site": "aalto",
+   "origin": "https://aalto.wd3.myworkdayjobs.com"
+  },
+  {
+   "token": "ntu",
+   "site": "Careers",
+   "origin": "https://ntu.wd3.myworkdayjobs.com"
+  },
+  {
+   "token": "mcgill",
+   "site": "mcgill_careers",
+   "origin": "https://mcgill.wd3.myworkdayjobs.com"
+  }
+ ]
+}

@@ -6,7 +6,7 @@ Product spec and the owner's words: `bci-web/SPEC.md` in the BCI studio. Design:
 
 Each step: the problem, what makes it done (commands in backticks), and the paths it touches.
 
-- [ ] 1. Language, strictest settings, one command, three wires
+- [x] 1. Language, strictest settings, one command, three wires
   - Problem: agents copy the nearest example, so the first files must be right and every later file checked.
   - Done when: `pnpm check:static`
   - Scope: `tsconfig.json`, `src/core/tsconfig.json`, `eslint.config.mjs`, `workshop/`, `.githooks/`, `wrangler.jsonc`, `.claude/`
@@ -150,10 +150,10 @@ The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academi
   - Problem: the 20 board and UC Recruit detail pages the study opened carry JobPosting markup, so one reader serves jobs.ac.uk, AcademicTransfer and others; the boards hold almost no BCI by title, so the reader is a filtered safety net. Hosts whose terms forbid copying or whose robots refuse us are not read; that list is data.
   - Done when: `pnpm exec vitest run tests/academic/jsonld.test.ts`
   - Scope: `worker/adapters/jsonld.ts`, `worker/adapters/sitemap.ts`, `worker/read-source.ts`, `worker/migrations/`, `src/core/boards.ts`, `data/board-hosts.json`, `fixtures/academic/`
-- [ ] 39. AC8. Workday tenants of institutions that run known BCI groups
+- [x] 39. AC8. Workday tenants of institutions that run known BCI groups
   - Problem: Workday carries 3 of the 16 gold openings found on HR systems. One search request per tenant per day for a small term list, detail only for hits; the tenant list is data.
   - Done when: `pnpm exec vitest run tests/academic/workday.test.ts`
-  - Scope: `worker/adapters/workday.ts`, `data/workday-tenants.json`, `fixtures/academic/`
+  - Scope: `worker/adapters/workday.ts`, `src/core/workday.ts`, `worker/read-source.ts` (several list searches per source), `data/workday-tenants.json`, `data/organisations.json`, `fixtures/academic/`
 - [ ] 40. AC9. Mailing lists give leads, not roles
   - Problem: a keyword rule on a general neuroscience list is right on 25% of strict flags. A post found there becomes a lead that names a lab; it is listed only once the post's own link is read and passes the admission rule on its full text.
   - Done when: `pnpm exec vitest run tests/academic/leads.test.ts`

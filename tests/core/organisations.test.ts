@@ -12,10 +12,10 @@ describe("the organisation table says who is read", () => {
   const entries = parseCatalogue(catalogueFile);
 
   test("the seeded table parses, with only vendors a program reads and no board twice", () => {
-    expect(entries).toHaveLength(39);
+    expect(entries).toHaveLength(49);
     expect(entries.filter((organisation) => organisation.kind === "company")).toHaveLength(26);
-    expect(new Set(entries.map((organisation) => organisation.vendor))).toEqual(new Set(["greenhouse", "lever", "personio", "bamboohr", "breezy", "ashby", "jobbank", "ucrecruit", "jsonld"]));
-    expect(new Set(entries.map((organisation) => `${organisation.vendor}/${organisation.token}`)).size).toBe(39);
+    expect(new Set(entries.map((organisation) => organisation.vendor))).toEqual(new Set(["greenhouse", "lever", "personio", "bamboohr", "breezy", "ashby", "jobbank", "ucrecruit", "jsonld", "workday"]));
+    expect(new Set(entries.map((organisation) => `${organisation.vendor}/${organisation.token}`)).size).toBe(49);
   });
 
   test("a parent organisation's board and a repeated token are left out", () => {

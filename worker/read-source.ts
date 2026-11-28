@@ -3,7 +3,7 @@ import { type Lab } from "../src/core/registry.ts";
 import { DoorError } from "../src/core/door.ts";
 import { adapterFor } from "./adapters/index.ts";
 import { type Posting } from "./adapters/types.ts";
-import { type PoliteClient } from "./conduct.ts";
+import { type Outcome, type PoliteClient } from "./conduct.ts";
 import { type Database } from "./database.ts";
 import { roleId } from "./door.ts";
 import { type NewEvent } from "./events.ts";
@@ -126,17 +126,35 @@ async function withDetail(ctx: ReadContext, organisation: CatalogueEntry, postin
   return { postings: completed, examined };
 }
 
+async function postEach(client: PoliteClient, url: string, bodies: readonly string[]): Promise<Outcome[]> {
+  const answers: Outcome[] = [];
+  for (const body of bodies) {
+    const answer = await client.post(url, body);
+    answers.push(answer);
+    if (answer.kind !== "ok") {
+      break;
+    }
+  }
+  return answers;
+}
+
+function distinctPostings(postings: readonly Posting[]): Posting[] {
+  const seen = new Set<string>();
+  return postings.filter((posting) => (seen.has(posting.sourceId) ? false : (seen.add(posting.sourceId), true)));
+}
+
 export async function readOrganisation(ctx: ReadContext, organisation: CatalogueEntry, before: SourceState | undefined): Promise<SourceReport> {
   const adapter = adapterFor(organisation.vendor);
   if (adapter === undefined) {
     return finish(ctx, organisation, before, "failed", { ok: false }, [event(ctx, "source.failed", organisation, { reason: "no adapter for this vendor" })], 0);
   }
   const waiting = (await readOrganisationRoles(ctx.db, organisation.id)).some((entry) => entry.changeStamp === null && entry.role.closedOn === null);
-  const listBody = adapter.listBody?.(organisation.token) ?? null;
-  const answer =
-    listBody === null
-      ? await ctx.client.get(adapter.listUrl(organisation.token), before?.etag === null || before === undefined || waiting ? {} : { "If-None-Match": before.etag })
-      : await ctx.client.post(adapter.listUrl(organisation.token), listBody);
+  const bodies = adapter.listBodies?.(organisation.token) ?? null;
+  const answers =
+    bodies === null
+      ? [await ctx.client.get(adapter.listUrl(organisation.token), before?.etag === null || before === undefined || waiting ? {} : { "If-None-Match": before.etag })]
+      : await postEach(ctx.client, adapter.listUrl(organisation.token), bodies);
+  const answer = answers.find((candidate) => candidate.kind !== "ok") ?? answers[0] ?? { kind: "error" as const, message: "no request was made" };
   if (answer.kind === "not-modified") {
     return finish(ctx, organisation, before, "not-modified", { ok: true }, [], 0);
   }
@@ -146,7 +164,7 @@ export async function readOrganisation(ctx: ReadContext, organisation: Catalogue
   }
   let postings: readonly Posting[];
   try {
-    postings = adapter.parseList(answer.body, organisation.token);
+    postings = distinctPostings(answers.flatMap((each) => (each.kind === "ok" ? adapter.parseList(each.body, organisation.token) : [])));
   } catch (error) {
     if (!(error instanceof DoorError)) {
       throw error;

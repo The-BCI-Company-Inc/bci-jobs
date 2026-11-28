@@ -30,7 +30,7 @@ export interface Adapter {
   parseList(body: string, token: string): readonly Posting[];
   detailUrl(token: string, posting: Posting): string | null;
   parseDetail(body: string): Detail | null;
-  listBody?(token: string): string | null;
+  listBodies?(token: string): readonly string[];
   readonly detailRequired?: boolean;
   readonly maxDetails?: number;
 }
