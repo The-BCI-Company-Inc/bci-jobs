@@ -127,3 +127,70 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Problem: new, changed and closed addresses, and slice pages whose count changed, are announced to IndexNow at the publish that changes them.
   - Done when: `pnpm exec vitest run tests/collector/indexnow.test.ts`
   - Scope: `worker/live.ts`, `worker/indexnow.ts`
+
+The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academic/` (its `PLAN.md` steps 3 to 19, `judged.md`, `tables/NUMBERS.md`, canvas https://claude.ai/artifact/7nHfKHr6C4cuxURecHrUQw). AC<n> is the study's step n; its steps 1 and 2 (the numbers and the collection rules) are done there. Decisions by the owner: scheduled web search on a free Exa account (the key is a Worker secret, `EXA_API_KEY`, set by the lead), the lab door may send from weekly@bci.jobs, a free OpenAlex key under a bci.inc address (`OPENALEX_KEY`, set by the lead), and no model reads list posts (the study's step 18 is not built). Defaults stand: lab pages weekly, the door has an address and no link from the site, 3 posts an hour per address and 10 a day per domain, a role that does not look like BCI work is held and not listed, outreach drafted and never sent. An academic role is `kind: academic` in the table, filterable on the site, through the same door and the same conduct rules. Recorded fixtures stand in for live reads in every test.
+
+- [ ] 34. AC3. Shadow capture: every candidate channel is read once a day, and nothing is published
+  - Problem: lead time was measured on 3 openings seen in two channels; a target needs a measure that grows by itself, and the earlier the daily read starts the sooner the audit has pairs. Reads: Job Bank feed (1 request), UC Recruit Atom (10), comp-neuro month page (1), eeglablist index (1), jobs.ac.uk sitemap (1), AcademicTransfer sitemap (1, crawl-delay 10), Workday tenants (10): about 25 requests a day, through the same conduct rules.
+  - Done when: `pnpm exec vitest run tests/academic/shadow.test.ts`
+  - Scope: `worker/shadow.ts`, `worker/migrations/`, `worker/schedule.ts`, `worker/index.ts`
+- [ ] 35. AC4. The lab registry is open data and refreshes weekly
+  - Problem: a lab admitted by papers or grants is the academic counterpart of an admitted company (595 labs at 321 institutions in the study: 380 by papers alone, 218 by NIH awards alone, 22 both). Without a weekly refresh it is a one-off. Sources: Europe PMC and NIH RePORTER and NSF Awards need no key; OpenAlex only with the key.
+  - Done when: `pnpm exec vitest run tests/academic/registry.test.ts`
+  - Scope: `worker/registry.ts`, `worker/migrations/`, `data/labs.csv`, `src/core/registry.ts`
+- [ ] 36. AC5. An academic role has its own fields, and the admission rule is written and tested
+  - Problem: academic openings need kind (postdoc, PhD place, faculty, staff, research engineer, facility), deadline, lab, and how to apply. Admission: every research role at an admitted lab; at any other institution a role needs strict BCI words in its title or at least three in its text (the keyword rule alone is right on 25% of the comp-neuro threads it flags). The company side does not change.
+  - Done when: `pnpm exec vitest run tests/academic/admission.test.ts`
+  - Scope: `src/core/role.ts`, `src/core/relevance.ts`, `src/core/academic.ts`, `src/core/parse.ts`, `fixtures/academic/`
+- [ ] 37. AC6. Feeds: the BCI Society Job Bank and UC Recruit, read daily
+  - Problem: the Job Bank is the one vetted BCI list (5 academic posts in about five months) and UC Recruit carries ten campuses' staff and faculty posts (2,115 live; 2 name BCI words in their text). A 429 from UC Recruit stops that campus for the day.
+  - Done when: `pnpm exec vitest run tests/academic/feeds.test.ts`
+  - Scope: `worker/adapters/jobbank.ts`, `worker/adapters/ucrecruit.ts`, `worker/adapters/index.ts`, `fixtures/academic/`
+- [ ] 38. AC7. Boards through schema.org JobPosting markup
+  - Problem: the 20 board and UC Recruit detail pages the study opened carry JobPosting markup, so one reader serves jobs.ac.uk, AcademicTransfer and others; the boards hold almost no BCI by title, so the reader is a filtered safety net. Hosts whose terms forbid copying or whose robots refuse us are not read; that list is data.
+  - Done when: `pnpm exec vitest run tests/academic/jsonld.test.ts`
+  - Scope: `worker/adapters/jsonld.ts`, `worker/adapters/sitemap.ts`, `data/board-hosts.json`, `fixtures/academic/`
+- [ ] 39. AC8. Workday tenants of institutions that run known BCI groups
+  - Problem: Workday carries 3 of the 16 gold openings found on HR systems. One search request per tenant per day for a small term list, detail only for hits; the tenant list is data.
+  - Done when: `pnpm exec vitest run tests/academic/workday.test.ts`
+  - Scope: `worker/adapters/workday.ts`, `data/workday-tenants.json`, `fixtures/academic/`
+- [ ] 40. AC9. Mailing lists give leads, not roles
+  - Problem: a keyword rule on a general neuroscience list is right on 25% of strict flags. A post found there becomes a lead that names a lab; it is listed only once the post's own link is read and passes the admission rule on its full text.
+  - Done when: `pnpm exec vitest run tests/academic/leads.test.ts`
+  - Scope: `worker/adapters/hyperkitty.ts`, `worker/adapters/pipermail.ts`, `worker/leads.ts`, `worker/migrations/`
+- [ ] 41. AC10. The same opening seen twice is one role with two sightings
+  - Problem: the same opening appears on a lab page, a list and a board; listed twice it looks like noise, merged wrongly two postdocs in one lab become one. Key: institution, lab or PI surname, kind and title words; the earliest sighting sets first-public and every sighting is kept.
+  - Done when: `pnpm exec vitest run tests/academic/merge.test.ts`
+  - Scope: `src/core/merge.ts`, `worker/events.ts`, `worker/migrations/`
+- [ ] 42. AC11. Lab pages of registry labs are watched for change
+  - Problem: 34% of gold openings were first on a lab or group page, and a page has no feed. A hash of the page's text blocks, read weekly per registry lab with a known page, turns a change into a lead the admission rule reads in full.
+  - Done when: `pnpm exec vitest run tests/academic/labpages.test.ts`
+  - Scope: `worker/labpages.ts`, `worker/migrations/`, `data/lab-pages.json`
+- [ ] 43. AC12. A lab posts in 60 seconds: the door, on the desktop and on the phone
+  - Problem: a free door for labs, academic roles only, a short form verified by a university email address. 94% of openings are announced in one place only, and labs that announce on their own page alone are the ones nothing else reaches. Fields: title, kind, lab, institution, deadline (optional), apply link or email, description pasted. Confirm and remove by one emailed link each; a post ends at its deadline or after 90 days; no account anywhere; sent from weekly@bci.jobs; no link from the site.
+  - Done when: `pnpm exec vitest run tests/academic/lab-door.test.ts`
+  - Scope: `worker/lab-door.ts`, `worker/migrations/`, `src/pages/post.astro`, `src/site/`, `data/university-domains.json`
+- [ ] 44. AC13. Deterministic extraction: kind, deadline, place and how to apply, from prose
+  - Problem: rules alone found the kind in 97% of 145 job posts, the institution in 69%, a deadline in 62% and an email in 25%. What they miss is shown as missing, never guessed.
+  - Done when: `pnpm exec vitest run tests/academic/extract.test.ts`
+  - Scope: `src/core/extract.ts`, `fixtures/academic/`
+- [ ] 45. AC14. The audit: an independent capture every month, and recall and lead time computed from it
+  - Problem: a list built from our own channels flatters them. A monthly capture by someone who has not read bci.jobs, compared with what bci.jobs lists, gives recall and the days between first public appearance and our listing; capture-recapture says how much neither side holds. Targets from the first measurement: about 5% of the estimated population by feeds, lists and boards alone and about 25% with scheduled search; median lead of 3 days or less for what feeds carry.
+  - Done when: `node workshop/audit-academic.ts --fixture`
+  - Scope: `workshop/audit-academic.ts`, `docs/audit.md`
+- [ ] 46. AC15. The first ten academic roles a visitor sees are real and open today
+  - Problem: a launch with no academic roles is the empty board the study is meant to avoid.
+  - Done when: `node workshop/check-launch-academic.ts`
+  - Scope: `workshop/check-launch-academic.ts`
+- [ ] 47. AC16. Walked as a visitor and as a lab, desktop and phone
+  - Problem: green checks say the parts work, not that the whole is something a person would use.
+  - Done when: `node workshop/check-walked-live.ts`
+  - Scope: `docs/pictures/academic/`
+- [ ] 48. AC17. Scheduled web search finds what no feed carries
+  - Problem: web search found 67 of the 83 gold openings with 89% of its hits real, all announced only on a lab page, an HR page or a social post. A hit is a lead: the page is read through the same conduct rules and admitted by the same rule, never listed on its snippet. Needs `EXA_API_KEY`.
+  - Done when: `pnpm exec vitest run tests/academic/search.test.ts`
+  - Scope: `worker/search.ts`, `data/search-queries.json`, `worker/migrations/`
+- [ ] 49. AC19. The funding signal is recorded for a year, so the question can be answered
+  - Problem: hiring is expected to follow funding and papers; the study could pair 4 US openings with a funded PI and found no defensible lead. New award starts and posting dates per lab are kept as events; after a year the program prints the share of labs with a new award that post within 180 days against labs without one.
+  - Done when: `pnpm exec vitest run tests/academic/funding-signal.test.ts`
+  - Scope: `worker/registry.ts`, `workshop/funding-signal.ts`
