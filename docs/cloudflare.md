@@ -78,6 +78,10 @@ Workers Builds runs only `wrangler deploy`, so a Worker that needs a new table w
 
 Two counts, neither with a cookie. Cloudflare Web Analytics injects its beacon into HTML at the edge (so no answer may say `no-transform` or set a content policy that blocks `static.cloudflareinsights.com`; a test and the live check hold that). The Worker keeps its own daily counters in D1 (`visits`: day, kind of address, country, kind of visitor, count) for what a beacon cannot see: data files, role JSON and markdown, llms.txt, the sitemap, crawlers and agents. The visitor's address and browser string are never stored, only the kind (browser, a named crawler, any other crawler, a script, other). The Worker sees only the addresses in `run_worker_first` (home, role pages and their twins, the list, llms.txt, sitemap, robots, data files); scripts, styles and images are served by the asset layer and are not counted, which keeps the Worker out of the path of every static file. /status shows the totals.
 
+## Academic shadow capture
+
+A daily Cron (04:30 UTC) reads each channel in `data/shadow-channels.json` once through the conduct rules (2 s per host, robots, a 403 or 429 stops that host for the run). It publishes nothing. Per channel it keeps one `shadow_reads` row a day and one `shadow_items` row per item that looks like BCI work, with the day it was first seen; the raw body goes to R2 under `shadow/academic/<day>/` only when its hash changed. An R2 lifecycle rule (`shadow-raw-bodies`, prefix `shadow/`, 90 days) trims the bodies, so the bucket never fills. /status shows how many channels were read and how many stopped.
+
 ## www.bci.jobs
 
 A second Worker, `bci-jobs-www` (`wrangler.www.jsonc`, `worker/www.ts`), owns the host `www.bci.jobs` as a custom domain, which makes Cloudflare create the proxied DNS record itself. It answers a 301 to the same path on bci.jobs and refuses any other host. It never changes, so Workers Builds does not deploy it; `pnpm release` does. The Wrangler login has no DNS or redirect-rule scope, which is why this is a Worker and not a rule.
