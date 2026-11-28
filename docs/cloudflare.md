@@ -40,7 +40,7 @@ Workers Builds includes 6,000 build minutes a month on Workers Paid, then $0.005
 
 | Case | Build time | Builds a month | Minutes a month |
 | --- | --- | --- | --- |
-| Measured on Cloudflare (2026-11-28, 365 roles, 369 pages): push to deployed, with the build running only fetch, the fast static checks, the build and the built-site check | about 1 min 40 s (deployment created 98 s after the push) | at most 1,080 (36 a day) | about 1,800 at most |
+| Measured on Cloudflare (2026-11-28, 365 roles, 369 pages): push to deployed, with the build running only fetch, the fast static checks, the build and the built-site check | about 1 to 1.5 min: deployments created 1 min 2 s and 1 min 38 s after two pushes, and a Deploy Hook request at 18:45:42 was live by 18:47:00 (78 s at most) | at most 1,080 (36 a day) | about 1,800 at most (at 2 min a build) |
 | Worst case, 2,000 roles (3 min 1 s measured on an M5 Pro) plus 1 min for install and fetch on Cloudflare | 4 min | 1,080 | 4,320 |
 
 The first hook builds failed, and cost 2 min 34 s and 3 min 13 s each: the production build ran the whole test suite, and two lint-running tests passed their 5 s limit on the slower container. The production build now runs `pnpm check:build` (types, generated files and wiring: no lint, no tests, which run before every commit), and tests have a 60 s limit. The worst case stays under the 4,500-minute line set for this guard; if the measured time grows past it, the lowest-cost lever is raising the gap between builds.
