@@ -6,7 +6,6 @@ import { type Database } from "./database.ts";
 import { DATASET_KEYS } from "./datasets.ts";
 
 export const REGISTRY_STATE_KEY = "registry/state.json";
-export const FIRST_WINDOW_DAYS = 56;
 
 export interface RegistryContext {
   readonly db: Database;
@@ -24,10 +23,6 @@ export interface RegistryRun {
   readonly failed: readonly string[];
 }
 
-function dayBefore(day: string, days: number): string {
-  return new Date(Date.parse(`${day}T00:00:00Z`) - days * 86400000).toISOString().slice(0, 10);
-}
-
 function dayAfter(day: string): string {
   return new Date(Date.parse(`${day}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
 }
@@ -37,12 +32,12 @@ function usDate(day: string): string {
   return `${month}/${date}/${year}`;
 }
 
-async function loadState(ctx: RegistryContext, today: string): Promise<RegistryState> {
+async function loadState(ctx: RegistryContext): Promise<RegistryState> {
   const stored = await ctx.store.get(REGISTRY_STATE_KEY);
   if (stored !== null) {
     return parseRegistryState(JSON.parse(stored));
   }
-  const first = dayBefore(today, FIRST_WINDOW_DAYS);
+  const first = dayAfter(ctx.sources.seedThrough);
   return { labs: ctx.seed, candidates: [], papersSince: first, awardsSince: first };
 }
 
@@ -107,7 +102,7 @@ async function readNsf(client: PoliteClient, source: RegistrySources["nsf"], sin
 
 export async function runRegistry(ctx: RegistryContext, now: string): Promise<RegistryRun> {
   const today = now.slice(0, 10);
-  const state = await loadState(ctx, today);
+  const state = await loadState(ctx);
   const client = ctx.makeClient();
   const failed: string[] = [];
   const papers = await readPapers(client, ctx.sources.europePmc, state.papersSince, today);

@@ -158,8 +158,8 @@ describe("the three sources, as they really answered", () => {
 });
 
 describe("the weekly refresh", () => {
-  const FIRST = "2026-11-25T05:00:00Z";
-  const SECOND = "2026-12-02T05:00:00Z";
+  const FIRST = "2026-12-02T05:00:00Z";
+  const SECOND = "2026-12-09T05:00:00Z";
   const few = seed.slice(0, 3);
 
   class Internet {
@@ -200,9 +200,9 @@ describe("the weekly refresh", () => {
       const posts = internet.calls.filter((call) => call.method === "POST");
       expect(posts).toHaveLength(1);
       expect(posts[0]?.url).toBe(sources.nih.url);
-      expect(JSON.parse(posts[0]?.body ?? "{}")).toMatchObject({ criteria: { project_start_date: { from_date: "2026-09-30", to_date: "2026-11-25" } }, limit: 500 });
+      expect(JSON.parse(posts[0]?.body ?? "{}")).toMatchObject({ criteria: { project_start_date: { from_date: "2026-11-27", to_date: "2026-12-02" } }, limit: 500 });
       const europe = internet.calls.find((call) => call.url.startsWith(sources.europePmc.url));
-      expect(queryOf(europe?.url)).toContain("FIRST_PDATE:[2026-09-30 TO 2026-11-25]");
+      expect(queryOf(europe?.url)).toContain("FIRST_PDATE:[2026-11-27 TO 2026-12-02]");
       expect(internet.calls.filter((call) => call.url.endsWith("/robots.txt"))).toEqual([]);
       expect(store.keys().sort()).toEqual(["datasets/labs.csv", REGISTRY_STATE_KEY]);
       const events = await listEvents(clean.db, 5);
@@ -222,7 +222,7 @@ describe("the weekly refresh", () => {
       internet.calls.length = 0;
       const second = await runRegistry(context, SECOND);
       const body: unknown = JSON.parse(internet.calls.find((call) => call.method === "POST")?.body ?? "{}");
-      expect(body).toMatchObject({ criteria: { project_start_date: { from_date: "2026-11-26", to_date: "2026-12-02" } } });
+      expect(body).toMatchObject({ criteria: { project_start_date: { from_date: "2026-12-03", to_date: "2026-12-09" } } });
       expect(second.labs).toBeGreaterThanOrEqual(first.labs);
     } finally {
       await clean.dispose();
@@ -243,9 +243,9 @@ describe("the weekly refresh", () => {
       internet.calls.length = 0;
       await runRegistry(context, SECOND);
       const body: unknown = JSON.parse(internet.calls.find((call) => call.method === "POST")?.body ?? "{}");
-      expect(body).toMatchObject({ criteria: { project_start_date: { from_date: "2026-09-30" } } });
+      expect(body).toMatchObject({ criteria: { project_start_date: { from_date: "2026-11-27" } } });
       const europe = internet.calls.find((call) => call.url.startsWith(sources.europePmc.url));
-      expect(queryOf(europe?.url)).toContain("FIRST_PDATE:[2026-11-26");
+      expect(queryOf(europe?.url)).toContain("FIRST_PDATE:[2026-12-03");
     } finally {
       await clean.dispose();
     }

@@ -1,4 +1,5 @@
 {
+ "seedThrough": "2026-11-26",
  "europePmc": {
   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
   "query": "(\"brain-computer interface\" OR \"brain-machine interface\" OR \"brain computer interface\" OR \"brain machine interface\" OR intracortical OR neuroprosthesis OR neuroprosthetic) AND FIRST_PDATE:[{since} TO {until}]",

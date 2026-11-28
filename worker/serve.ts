@@ -44,10 +44,10 @@ async function snapshotResponse(env: ServeEnvironment): Promise<Response> {
   return new Response(body, { headers: { "content-type": "application/json", "cache-control": "no-store", [SNAPSHOT_KEY_HEADER]: pointer.snapshotKey } });
 }
 
-const DATASET_ROUTES: Readonly<Record<string, { key: string; type: string }>> = {
-  [DATASET_PATHS.roles]: { key: DATASET_KEYS.roles, type: "application/json" },
-  [DATASET_PATHS.events]: { key: DATASET_KEYS.events, type: "application/x-ndjson" },
-  [DATASET_PATHS.labs]: { key: DATASET_KEYS.labs, type: "text/csv" },
+const DATASET_ROUTES: Readonly<Record<string, { key: string; type: string; cadence: string }>> = {
+  [DATASET_PATHS.roles]: { key: DATASET_KEYS.roles, type: "application/json", cadence: "nightly" },
+  [DATASET_PATHS.events]: { key: DATASET_KEYS.events, type: "application/x-ndjson", cadence: "nightly" },
+  [DATASET_PATHS.labs]: { key: DATASET_KEYS.labs, type: "text/csv", cadence: "weekly" },
 };
 
 function openDataHeaders(type: string): Record<string, string> {
@@ -63,7 +63,7 @@ async function datasetResponse(env: ServeEnvironment, path: string): Promise<Res
     return null;
   }
   const body = await env.store.get(route.key);
-  return body === null ? new Response("This file has not been built yet. It is rebuilt nightly.", { status: 404, headers: { "cache-control": "no-store" } }) : new Response(body, { headers: openDataHeaders(route.type) });
+  return body === null ? new Response(`This file has not been built yet. It is rebuilt ${route.cadence}.`, { status: 404, headers: { "cache-control": "no-store" } }) : new Response(body, { headers: openDataHeaders(route.type) });
 }
 
 async function route(request: Request, env: ServeEnvironment): Promise<Response> {

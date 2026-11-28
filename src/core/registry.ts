@@ -327,6 +327,7 @@ export interface SourceRule {
 }
 
 export interface RegistrySources {
+  readonly seedThrough: string;
   readonly europePmc: SourceRule;
   readonly nih: SourceRule;
   readonly nsf: SourceRule;
@@ -343,7 +344,11 @@ function parseSourceRule(raw: unknown, where: string): SourceRule {
 
 export function parseRegistrySources(raw: unknown): RegistrySources {
   const fields = asFields(raw, "registry sources");
-  return { europePmc: parseSourceRule(fields["europePmc"], "europePmc"), nih: parseSourceRule(fields["nih"], "nih"), nsf: parseSourceRule(fields["nsf"], "nsf") };
+  const seedThrough = textField(fields, "seedThrough", "registry sources");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(seedThrough)) {
+    throw new DoorError("registry sources.seedThrough", "expected a day as year-month-day");
+  }
+  return { seedThrough, europePmc: parseSourceRule(fields["europePmc"], "europePmc"), nih: parseSourceRule(fields["nih"], "nih"), nsf: parseSourceRule(fields["nsf"], "nsf") };
 }
 
 export interface RegistryState extends Registry {
