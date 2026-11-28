@@ -1,6 +1,9 @@
+import { randomBytes } from "node:crypto";
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
 import { SITE_ORIGIN } from "../src/core/site.ts";
 import { run } from "./run.ts";
-import { readText } from "./repository.ts";
+import { readText, removeDirectory, repositoryRoot, writeText } from "./repository.ts";
 
 const BOOTSTRAP = process.argv.includes("--bootstrap");
 const DATABASE = "bci-jobs";
@@ -64,5 +67,16 @@ if (!BOOTSTRAP && !snapshotExists) {
   console.error("No snapshot is published yet, so the build cannot fetch one. For the very first deploy run with --bootstrap.");
   process.exit(1);
 }
-const output = wrangler("deploy", ["deploy", "--env", "production", "--message", `release ${step("revision", "git", ["rev-parse", "--short", "HEAD"]).trim()}`], BOOTSTRAP ? { BOOTSTRAP: "1" } : {});
+const SECRETS_DIRECTORY = ".scratch/first-secrets";
+const message = `release ${step("revision", "git", ["rev-parse", "--short", "HEAD"]).trim()}`;
+if (BOOTSTRAP) {
+  mkdirSync(join(repositoryRoot, SECRETS_DIRECTORY), { recursive: true });
+  writeText(`${SECRETS_DIRECTORY}/secrets.env`, `MAIL_SECRET=${randomBytes(32).toString("hex")}\nDEPLOY_HOOK_URL=\nOWNER_EMAIL=\n`);
+}
+const output = wrangler(
+  "deploy",
+  ["deploy", "--env", "production", "--message", message, ...(BOOTSTRAP ? ["--secrets-file", `${SECRETS_DIRECTORY}/secrets.env`] : [])],
+  BOOTSTRAP ? { BOOTSTRAP: "1" } : {},
+);
+removeDirectory(SECRETS_DIRECTORY);
 console.log(output.split("\n").slice(-12).join("\n"));

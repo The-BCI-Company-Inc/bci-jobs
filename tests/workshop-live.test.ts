@@ -53,4 +53,9 @@ describe("the first deploy's placeholder", () => {
   test("is written only when asked for, so a failing build can never deploy it by accident", () => {
     expect(run("node", ["workshop/bootstrap-site.ts"], { BOOTSTRAP: "0" }).ok).toBe(false);
   });
+
+  test("replaces what was in the site folder, so a stale build can never ship beside it", () => {
+    const listing = run("sh", ["-c", 'd=$(mktemp -d); touch "$d/stale.html"; node workshop/bootstrap-site.ts "$d" >/dev/null; ls "$d"; rm -rf "$d"'], { BOOTSTRAP: "1" }).output;
+    expect(listing.split("\n").filter((name) => name !== "")).toEqual(["404.html", "index.html"]);
+  });
 });
