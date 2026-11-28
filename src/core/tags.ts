@@ -27,6 +27,8 @@ const STRONG_FUNCTIONS: readonly Rule[] = [
   },
 ];
 
+const FIELD_SALES = /\b(territory|sales|account (manager|executive|representative|specialist)|clinical account|field (clinical|support|service)|clinical (sales|representative)|(?<!research )clinical specialist)\b/i;
+
 const WEAK_OPERATIONS = /\b(manager|director|coordinator|recruit(er|ing)|counsel|legal|finance|accountant|accounting|sales|account|marketing|operations|facilities|administrator|assistant|people|hr|procurement|designer|communications|business|partnership(s)?|customer|territory|product|project|program|consultant|chief of staff)\b/i;
 
 const LEVELS: readonly Rule[] = [
@@ -49,6 +51,9 @@ const MODALITIES: readonly Rule[] = [
 ];
 
 function functionOf(title: string): string {
+  if (FIELD_SALES.test(title)) {
+    return "Operations & business";
+  }
   const matched: string[] = [];
   let remaining = title;
   for (const rule of STRONG_FUNCTIONS) {

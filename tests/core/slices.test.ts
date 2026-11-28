@@ -46,6 +46,14 @@ describe("which slices exist", () => {
     ]);
   });
 
+  test("a heading says what the roles are, never that they are brain-computer interface jobs: the roles are the employers' own", () => {
+    expect(slicesOf(many(MIN_SLICE_ROLES, {})).map((slice) => slice.heading)).toEqual([
+      `EEG jobs at neurotech employers (${MIN_SLICE_ROLES} open)`,
+      `Neurotech jobs in Austin, TX (${MIN_SLICE_ROLES} open)`,
+      `Acme Neuro jobs (${MIN_SLICE_ROLES} open)`,
+    ]);
+  });
+
   test("one role fewer than the minimum, a closed role and a drawn role make no page", () => {
     expect(slicesOf(many(MIN_SLICE_ROLES - 1, {}))).toEqual([]);
     expect(slicesOf([...many(MIN_SLICE_ROLES - 1, {}), role({ closedOn: "2026-11-24" }), role({ drawn: true })])).toEqual([]);

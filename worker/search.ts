@@ -13,6 +13,7 @@ export const SEARCH: SearchConfig = parseSearchConfig(searchFile);
 export const QUERIES_PER_RUN = 3;
 export const SEARCH_INTERVAL_MILLISECONDS = 167 * 60 * 60 * 1000;
 export const NOT_CONFIGURED_INTERVAL_MILLISECONDS = 23 * 60 * 60 * 1000;
+export const SEARCHES_PER_MONTH = 2000;
 
 export interface SearchContext {
   readonly db: Database;
@@ -48,6 +49,12 @@ async function insertHit(db: Database, url: string, title: string, day: string |
   return typeof meta === "object" && meta !== null && "changes" in meta && meta.changes === 1;
 }
 
+async function searchesThisMonth(db: Database, now: string): Promise<number> {
+  const row = await db.prepare("SELECT COUNT(*) AS n FROM events WHERE kind IN ('search.asked', 'search.failed') AND at >= ?").bind(`${now.slice(0, 7)}-01T00:00:00Z`).first();
+  const count = typeof row === "object" && row !== null && "n" in row ? row.n : 0;
+  return typeof count === "number" ? count : 0;
+}
+
 export async function runSearch(ctx: SearchContext): Promise<SearchReport> {
   const config = ctx.config ?? SEARCH;
   const sources = await readSources(ctx.db);
@@ -61,12 +68,22 @@ export async function runSearch(ctx: SearchContext): Promise<SearchReport> {
     }
     return nothing;
   }
+  const room = SEARCHES_PER_MONTH - (await searchesThisMonth(ctx.db, ctx.now));
+  if (room <= 0) {
+    const before = sources.get("search");
+    if (before?.status !== "capped" || before.checkedAt === null || Date.parse(ctx.now) - Date.parse(before.checkedAt) >= NOT_CONFIGURED_INTERVAL_MILLISECONDS) {
+      await writeSource(ctx.db, { organisationId: "search", etag: null, checkedAt: ctx.now, lastOkAt: before?.lastOkAt ?? null, status: "capped", openCount: 0 });
+      await recordEvents(ctx.db, [{ at: ctx.now, kind: "search.capped", roleId: null, detail: { limit: SEARCHES_PER_MONTH } }]);
+    }
+    return nothing;
+  }
+  const allowed = Math.min(QUERIES_PER_RUN, room);
   let asked = 0;
   let hits = 0;
   let created = 0;
   for (const [index, query] of config.queries.entries()) {
     const before = sources.get(sourceOf(index));
-    if (asked >= QUERIES_PER_RUN || (before?.checkedAt !== null && before?.checkedAt !== undefined && Date.parse(ctx.now) - Date.parse(before.checkedAt) < SEARCH_INTERVAL_MILLISECONDS)) {
+    if (asked >= allowed || (before?.checkedAt !== null && before?.checkedAt !== undefined && Date.parse(ctx.now) - Date.parse(before.checkedAt) < SEARCH_INTERVAL_MILLISECONDS)) {
       continue;
     }
     asked += 1;

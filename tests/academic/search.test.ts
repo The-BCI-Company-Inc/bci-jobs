@@ -11,8 +11,8 @@ import { PoliteClient, type Clock, type TransportResponse } from "../../worker/c
 import { type Database } from "../../worker/database.ts";
 import { listEvents } from "../../worker/events.ts";
 import { LEADS_ORGANISATION } from "../../worker/leads.ts";
-import { QUERIES_PER_RUN, SEARCH, runSearch } from "../../worker/search.ts";
-import { readOrganisationRoles } from "../../worker/store.ts";
+import { QUERIES_PER_RUN, SEARCHES_PER_MONTH, SEARCH, runSearch } from "../../worker/search.ts";
+import { readOrganisationRoles, recordEvents } from "../../worker/store.ts";
 import { openLocalDatabase, type LocalDatabase } from "../../workshop/local-database.ts";
 
 const labs = parseLabs(labsFile);
@@ -172,5 +172,17 @@ describe("a week of the scheduled search", () => {
     expect((await listEvents(db, 200)).some((event) => event.kind === "search.failed")).toBe(true);
     const status = await db.prepare("SELECT status FROM sources WHERE organisation_id = 'search-0'").first();
     expect(textField(asFields(status, "source"), "status", "source")).toBe("failed");
+  }, 60000);
+
+  test("past the month's limit nothing is asked and the day is told once; the next month asks again", async () => {
+    const spent = Array.from({ length: SEARCHES_PER_MONTH - 1 }, () => ({ at: "2027-03-01T05:00:00Z", kind: "search.asked", roleId: null, detail: { query: 0, hits: 0, new: 0 } }));
+    await recordEvents(db, spent);
+    const internet = new Internet();
+    expect(await runSearch({ db, client: internet.client(), labs, apiKey: "test-key", now: "2027-03-02T06:00:00Z" })).toMatchObject({ asked: 1 });
+    expect(await runSearch({ db, client: internet.client(), labs, apiKey: "test-key", now: "2027-03-02T06:05:00Z" })).toMatchObject({ asked: 0 });
+    await runSearch({ db, client: internet.client(), labs, apiKey: "test-key", now: "2027-03-02T06:10:00Z" });
+    expect(internet.posts).toHaveLength(1);
+    expect((await listEvents(db, 5000)).filter((event) => event.kind === "search.capped")).toHaveLength(1);
+    expect(await runSearch({ db, client: internet.client(), labs, apiKey: "test-key", now: "2027-04-02T06:00:00Z" })).toMatchObject({ asked: QUERIES_PER_RUN });
   }, 60000);
 });

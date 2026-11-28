@@ -36,9 +36,9 @@ export function sliceAddress(kind: SliceKind, slug: string): string {
 function headingOf(kind: SliceKind, label: string, count: number): string {
   switch (kind) {
     case "modality":
-      return `${label} brain computer interface jobs (${count} open)`;
+      return `${label} jobs at neurotech employers (${count} open)`;
     case "place":
-      return `Brain computer interface jobs in ${label} (${count} open)`;
+      return `Neurotech jobs in ${label} (${count} open)`;
     case "employer":
       return `${label} jobs (${count} open)`;
   }
