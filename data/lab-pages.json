@@ -1,18 +1,169 @@
 {
   "pages": [
-    { "url": "https://www.willseylab.org/home/bci-research-positions", "lab": "Willsey Lab", "institution": "University of Michigan" },
-    { "url": "https://joefrancislab.org/", "lab": "Francis Lab", "institution": "University of Houston" },
-    { "url": "https://www.gla.ac.uk/schools/engineering/research/biomedical/phd/", "lab": "Biomedical Engineering BCI group", "institution": "University of Glasgow" },
-    { "url": "https://aibrain.kaist.ac.kr/openings", "lab": "Brain x Machine Intelligence Lab", "institution": "KAIST" },
-    { "url": "https://cone.hanyang.ac.kr/bbs/content.php?co_id=Positions", "lab": "CoNE Lab", "institution": "Hanyang University" },
-    { "url": "https://changlab.ucsf.edu/opportunities", "lab": "Chang Lab", "institution": "University of California, San Francisco" },
-    { "url": "https://www.rice-npl.com/", "lab": null, "institution": "Rice University" },
-    { "url": "https://bicr.atr.jp/dbi/en/open-positions/", "lab": "Dynamic Brain Imaging", "institution": "ATR" },
-    { "url": "https://binp.kaist.ac.kr/", "lab": "Brain Interface and Neural Prosthetics Lab", "institution": "KAIST" },
-    { "url": "https://www.bnilab.com/positions", "lab": "Bio and Neural Interfaces Lab", "institution": "Seoul National University" },
-    { "url": "https://nai.knu.ac.kr/join-us", "lab": "NeuroAI Lab", "institution": "Kyungpook National University" },
-    { "url": "https://www.braingate.org/our-team/join-our-team/", "lab": "BrainGate", "institution": "Mass General Brigham" },
-    { "url": "https://web.uri.edu/neuralpclab/open-positions/", "lab": "NeuralPC Lab", "institution": "University of Rhode Island" },
-    { "url": "https://ntu-cbcr.org/vacancies", "lab": "Centre for Brain Computing Research", "institution": "Nanyang Technological University" }
+    {
+      "url": "https://www.willseylab.org/home/bci-research-positions",
+      "lab": "Willsey Lab",
+      "institution": "University of Michigan"
+    },
+    {
+      "url": "https://joefrancislab.org/",
+      "lab": "Francis Lab",
+      "institution": "University of Houston"
+    },
+    {
+      "url": "https://www.gla.ac.uk/schools/engineering/research/biomedical/phd/",
+      "lab": "Biomedical Engineering BCI group",
+      "institution": "University of Glasgow"
+    },
+    {
+      "url": "https://aibrain.kaist.ac.kr/openings",
+      "lab": "Brain x Machine Intelligence Lab",
+      "institution": "KAIST"
+    },
+    {
+      "url": "https://cone.hanyang.ac.kr/bbs/content.php?co_id=Positions",
+      "lab": "CoNE Lab",
+      "institution": "Hanyang University"
+    },
+    {
+      "url": "https://changlab.ucsf.edu/opportunities",
+      "lab": "Chang Lab",
+      "institution": "University of California, San Francisco"
+    },
+    {
+      "url": "https://www.rice-npl.com/",
+      "lab": null,
+      "institution": "Rice University"
+    },
+    {
+      "url": "https://bicr.atr.jp/dbi/en/open-positions/",
+      "lab": "Dynamic Brain Imaging",
+      "institution": "ATR"
+    },
+    {
+      "url": "https://binp.kaist.ac.kr/",
+      "lab": "Brain Interface and Neural Prosthetics Lab",
+      "institution": "KAIST"
+    },
+    {
+      "url": "https://www.bnilab.com/positions",
+      "lab": "Bio and Neural Interfaces Lab",
+      "institution": "Seoul National University"
+    },
+    {
+      "url": "https://nai.knu.ac.kr/join-us",
+      "lab": "NeuroAI Lab",
+      "institution": "Kyungpook National University"
+    },
+    {
+      "url": "https://www.braingate.org/our-team/join-our-team/",
+      "lab": "BrainGate",
+      "institution": "Mass General Brigham"
+    },
+    {
+      "url": "https://web.uri.edu/neuralpclab/open-positions/",
+      "lab": "NeuralPC Lab",
+      "institution": "University of Rhode Island"
+    },
+    {
+      "url": "https://ntu-cbcr.org/vacancies",
+      "lab": "Centre for Brain Computing Research",
+      "institution": "Nanyang Technological University"
+    },
+    {
+      "url": "https://jobs.polyu.edu.hk/job_detail.php?job=261111005",
+      "lab": null,
+      "institution": "Hong Kong Polytechnic University"
+    },
+    {
+      "url": "https://jobs.hku.hk/jobs/post-doctoral-fellow-hong-kong-central-western-1b2f6dbf-d17b-471b-aff4-6f1052839056",
+      "lab": null,
+      "institution": "University of Hong Kong"
+    },
+    {
+      "url": "https://tamus.wd1.myworkdayjobs.com/en-US/TAMU_External/job/Postdoctoral-Research-Associate_R-098429-1",
+      "lab": null,
+      "institution": "Texas A&M University"
+    },
+    {
+      "url": "https://www.jobs.ac.uk/job/DTK859/postdoctoral-research-assistant-in-bioelectronics-and-neuroengineering-for-pain",
+      "lab": null,
+      "institution": "University of Oxford"
+    },
+    {
+      "url": "https://www.bionic-vision.org/jobs/phd-position-machine-learning-for-visual-neuroprostheses-bionicvisionlab-ucsantabarbara-santa-barbara-ca-usa-20261216",
+      "lab": null,
+      "institution": "UC Santa Barbara"
+    },
+    {
+      "url": "https://www.leibniz-gemeinschaft.de/karriere/stellenportal/detail/job/show/Job/postdoctoral-researcher-mfd-software-development-and-signal-analysis-for-real-time-closed-loop-eeg-triggered-neuromodulation",
+      "lab": null,
+      "institution": "Leibniz Institute for Resilience Research (LIR), Mainz"
+    },
+    {
+      "url": "https://instn.cea.fr/post-doctorat/decodeur-neuronal-auto-adaptatif-pour-une-interface-cerveau-moelle-epiniere-clinique/",
+      "lab": null,
+      "institution": "CEA / LETI / CLINATEC"
+    },
+    {
+      "url": "https://cea-recrute.talent-soft.com/offre-de-emploi/imprimer-fiche-emploi-post-doctorant-en-neuro-ingenierie-et-traitement-du-signal-biomedical-h-f_40724.aspx",
+      "lab": null,
+      "institution": "CEA / CLINATEC"
+    },
+    {
+      "url": "https://www.ru.nl/en/working-at/job-opportunities/postdoc-position-in-neuroai-biologically-grounded-neural-networks-for-cognition",
+      "lab": null,
+      "institution": "Radboud University (Donders)"
+    },
+    {
+      "url": "https://bgu-academic-recruitment.my.site.com/Recruiters/VF_BGUPositions?Id=02iR6000001omAYIAY",
+      "lab": null,
+      "institution": "Ben-Gurion University of the Negev"
+    },
+    {
+      "url": "https://utah.peopleadmin.com/postings/199257",
+      "lab": null,
+      "institution": "University of Utah"
+    },
+    {
+      "url": "https://jobs.silkroad.com/BU/Faculty/jobs/317413",
+      "lab": null,
+      "institution": "Boston University"
+    },
+    {
+      "url": "https://unc.peopleadmin.com/postings/325069",
+      "lab": null,
+      "institution": "UNC Chapel Hill"
+    },
+    {
+      "url": "https://jobs.polyu.edu.hk/job_detail.php?job=260724013",
+      "lab": null,
+      "institution": "Hong Kong Polytechnic University"
+    },
+    {
+      "url": "https://jobs.polyu.edu.hk/job_detail.php?job=260818012",
+      "lab": null,
+      "institution": "Hong Kong Polytechnic University"
+    },
+    {
+      "url": "https://stanford.referrals.selectminds.com/jobs/clinical-neurotechnology-research-assistant-30967",
+      "lab": null,
+      "institution": "Stanford University"
+    },
+    {
+      "url": "https://bme.bogazici.edu.tr/en/announcements/phd-researcher-position-artificial-intellige/8492",
+      "lab": null,
+      "institution": "Bogazici University"
+    },
+    {
+      "url": "https://web.uri.edu/neuralpclab/open-positions/ph-d-position/",
+      "lab": null,
+      "institution": "University of Rhode Island"
+    },
+    {
+      "url": "https://www.rnel.pitt.edu/post-doc-position-development-robust-brain-computer-interfaces",
+      "lab": null,
+      "institution": "University of Pittsburgh"
+    }
   ]
 }

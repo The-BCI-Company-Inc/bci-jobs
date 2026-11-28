@@ -1,12 +1,12 @@
 import labPagesFile from "../data/lab-pages.json" with { type: "json" };
 import { integerField, rowList, type Database } from "./database.ts";
-import { textField, textOrNullField } from "../src/core/door.ts";
+import { asFields, textField, textOrNullField } from "../src/core/door.ts";
 import { parseLabPages, type LabPage } from "../src/core/lab-pages.ts";
 import { leadWords, pageTitle, plainOfPage } from "../src/core/leads.ts";
 import { type Lab } from "../src/core/registry.ts";
 import { type PoliteClient } from "./conduct.ts";
 import { type NewEvent } from "./events.ts";
-import { LAB_PAGE_LIST, MAX_ATTEMPTS, resolveLeads } from "./leads.ts";
+import { LAB_PAGE_LIST, MAX_ATTEMPTS, closeRole, resolveLeads } from "./leads.ts";
 import { sha256Hex } from "./shadow.ts";
 import { recordEvents } from "./store.ts";
 
@@ -85,12 +85,28 @@ async function openLead(db: Database, url: string, title: string, now: string): 
     .run();
 }
 
+async function endPageRole(ctx: LabPagesContext, url: string): Promise<void> {
+  const found = await ctx.db.prepare("SELECT id, role_id FROM leads WHERE link = ? AND list = ?").bind(url, LAB_PAGE_LIST).first();
+  if (found === null) {
+    return;
+  }
+  const lead = asFields(found, "lead");
+  await ctx.db.prepare("UPDATE leads SET state = 'rejected', reason = 'the page is gone', updated_at = ? WHERE id = ?").bind(ctx.now, textField(lead, "id", "lead")).run();
+  const roleId = textOrNullField(lead, "role_id", "lead");
+  if (roleId !== null) {
+    await closeRole(ctx.db, roleId, ctx.now);
+  }
+}
+
 async function checkPage(ctx: LabPagesContext, page: DuePage, events: NewEvent[]): Promise<{ changed: boolean; lead: boolean }> {
   const answer = await ctx.client.get(page.url);
   if (answer.kind !== "ok") {
     const attempts = page.attempts + 1;
     const status = answer.kind === "missing" ? (attempts >= MAX_ATTEMPTS ? "gone" : "missing") : attempts >= MAX_ATTEMPTS ? "failed" : answer.kind;
     await ctx.db.prepare("UPDATE lab_pages SET status = ?, attempts = ?, checked_at = ? WHERE url = ?").bind(status, attempts, ctx.now, page.url).run();
+    if (status === "gone") {
+      await endPageRole(ctx, page.url);
+    }
     if (status === "gone" || status === "failed") {
       events.push({ at: ctx.now, kind: "labpage.unreadable", roleId: null, detail: { url: page.url, status } });
     }

@@ -296,7 +296,7 @@ async function slugOf(db: Database, roleId: string): Promise<string | null> {
   return row === null ? null : textField(asFields(row, "role"), "slug", "role");
 }
 
-async function closeRole(db: Database, roleId: string, now: string): Promise<void> {
+export async function closeRole(db: Database, roleId: string, now: string): Promise<void> {
   const stored = (await readOrganisationRoles(db, LEADS_ORGANISATION)).find((entry) => entry.role.id === roleId && entry.role.closedOn === null);
   if (stored !== undefined) {
     const today = now.slice(0, 10);

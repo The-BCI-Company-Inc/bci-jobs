@@ -188,6 +188,24 @@ describe("a week of the collector over lab pages", () => {
     expect((await listEvents(db, 300)).some((event) => event.kind === "labpage.unreadable")).toBe(true);
   }, 60000);
 
+  test("a page that gave a role and is then gone three weeks running closes its role", async () => {
+    const internet = new Internet();
+    const [vanishing] = pagesOf(origin("vanishing.labs.example"));
+    const pages = [vanishing ?? { url: "", lab: null, institution: null }];
+    internet.answers.set(vanishing?.url ?? "", pageHtml(HIRING));
+    await run(internet, "2027-02-10T06:00:00Z", pages);
+    expect(await leadState(vanishing?.url ?? "")).toBe("listed");
+    const listed = (await readOrganisationRoles(db, LEADS_ORGANISATION)).find((stored) => stored.role.applyUrl === vanishing?.url);
+    expect(listed?.role.closedOn).toBeNull();
+    internet.answers.delete(vanishing?.url ?? "");
+    await run(internet, "2027-02-18T06:00:00Z", pages);
+    await run(internet, "2027-02-26T06:00:00Z", pages);
+    expect((await readOrganisationRoles(db, LEADS_ORGANISATION)).find((stored) => stored.role.applyUrl === vanishing?.url)?.role.closedOn).toBeNull();
+    await run(internet, "2027-03-06T06:00:00Z", pages);
+    expect((await readOrganisationRoles(db, LEADS_ORGANISATION)).find((stored) => stored.role.applyUrl === vanishing?.url)?.role.closedOn).toBe("2027-03-06");
+    expect(await leadState(vanishing?.url ?? "")).toBe("rejected");
+  }, 60000);
+
   test("no more than twenty pages are read in a run, the oldest first, and the rest wait for the next", async () => {
     const internet = new Internet();
     const many = Array.from({ length: 25 }, (_, index) => ({ url: `${origin(`lab${index}.many.example`)}/jobs`, lab: null, institution: "University of Leeds" }));
