@@ -2,6 +2,7 @@ import { isSlug, slugify } from "../src/core/address.ts";
 import { type CatalogueEntry } from "../src/core/catalogue.ts";
 import { DoorError } from "../src/core/door.ts";
 import { plainText, toBlocks } from "../src/core/html-door.ts";
+import { positionOf } from "../src/core/academic.ts";
 import { NOT_STATED, type Role } from "../src/core/role.ts";
 import { tagTitle } from "../src/core/tags.ts";
 import { vendorApplyDomains } from "./adapters/vendor-hosts.ts";
@@ -33,6 +34,11 @@ function cleanTitle(raw: string, where: string): string {
     throw new DoorError(where, "the title is empty once markup is removed");
   }
   return text.length > MAX_TITLE_CHARACTERS ? `${text.slice(0, MAX_TITLE_CHARACTERS - 1).trimEnd()}…` : text;
+}
+
+function cleanEmployer(raw: string | null, fallback: string): string {
+  const text = raw === null ? "" : plainText(withoutTags(raw)).replace(/\s+/g, " ").trim();
+  return text === "" ? fallback : text.slice(0, MAX_TITLE_CHARACTERS);
 }
 
 function cleanPlace(raw: string): readonly string[] {
@@ -83,8 +89,8 @@ function newSlug(organisation: CatalogueEntry, title: string, sourceId: string, 
   return chosen;
 }
 
-function shown(role: Pick<Role, "title" | "places" | "remote" | "applyUrl" | "description" | "pay">): string {
-  return JSON.stringify([role.title, role.places, role.remote, role.applyUrl, role.description, role.pay]);
+function shown(role: Pick<Role, "title" | "employer" | "places" | "remote" | "applyUrl" | "description" | "pay" | "deadline">): string {
+  return JSON.stringify([role.title, role.employer, role.places, role.remote, role.applyUrl, role.description, role.pay, role.deadline]);
 }
 
 export function roleFromPosting(posting: Posting, sight: Sight): Role {
@@ -105,7 +111,7 @@ export function roleFromPosting(posting: Posting, sight: Sight): Role {
     id: roleId(organisation, posting.sourceId),
     slug: existing?.slug ?? newSlug(organisation, title, posting.sourceId, sight.takenSlugs),
     title,
-    employer: organisation.name,
+    employer: cleanEmployer(posting.employer, organisation.name),
     lab: existing?.lab ?? null,
     places,
     remote: posting.remote,
@@ -121,9 +127,9 @@ export function roleFromPosting(posting: Posting, sight: Sight): Role {
     applyUrl,
     description,
     drawn: false,
-    kind: "company",
-    position: null,
-    deadline: null,
+    kind: organisation.kind,
+    position: organisation.kind === "academic" ? positionOf(title) : null,
+    deadline: posting.deadline,
   };
   const unchanged = existing !== undefined && shown(existing) === shown(candidate) && existing.closedOn === null;
   return { ...candidate, updatedAt: unchanged ? existing.updatedAt : now };

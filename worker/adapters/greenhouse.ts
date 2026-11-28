@@ -17,6 +17,8 @@ export const greenhouse: Adapter = {
         place: location === null ? "" : (optionalText(location, "name", `${where}.location`) ?? ""),
         remote: false,
         postedOn: dayOf(job["first_published"]),
+        employer: null,
+        deadline: null,
         changeStamp: optionalText(job, "updated_at", where),
         applyUrl: textField(job, "absolute_url", where),
         descriptionHtml: null,

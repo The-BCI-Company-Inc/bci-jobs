@@ -10,7 +10,7 @@ import { readPointer } from "../../worker/pointer.ts";
 import { openLocalDatabase } from "../../workshop/local-database.ts";
 import { memoryStore } from "./memory-store.ts";
 
-const bamboo: CatalogueEntry = { id: "birch", name: "Birch Medical", country: "United States", segment: "Devices", site: null, admission: "company", kind: "company", modality: null, modalitySource: null, vendor: "bamboohr", token: "birch" };
+const bamboo: CatalogueEntry = { id: "birch", name: "Birch Medical", country: "United States", segment: "Devices", site: null, admission: "company", kind: "company", window: "full", cadence: "frequent", modality: null, modalitySource: null, vendor: "bamboohr", token: "birch" };
 
 describe("which slice pages are announced", () => {
   const A = "/jobs/modality/eeg/|6|2026-11-20T00:00:00Z";
@@ -32,7 +32,7 @@ describe("a ping the service refuses is said so, and is tried again at the next 
       const store = memoryStore();
       const url = adapterFor("bamboohr")?.listUrl("birch") ?? "";
       const client = (): PoliteClient => new PoliteClient({ now: () => 0, sleep: () => Promise.resolve() }, (address): Promise<TransportResponse> => Promise.resolve({ status: address === url ? 200 : 404, header: () => null, text: () => Promise.resolve(address === url ? JSON.stringify({ result: [{ id: "1", jobOpeningName: "Technician", location: { city: "Boston", state: "MA" } }] }) : "") }));
-      await collect({ db: clean.db, store, catalogue: [bamboo], makeClient: client, requestBuild: null, confirmLive: null }, "2026-11-28T11:00:00Z");
+      await collect({ db: clean.db, store, catalogue: [bamboo], makeClient: client, requestBuild: null, confirmLive: null, labs: null }, "2026-11-28T11:00:00Z");
       const key = (await readPointer(clean.db)).snapshotKey;
       const assets = { fetch: (): Promise<Response> => Promise.resolve(new Response(JSON.stringify({ snapshotKey: key, slices: [{ path: "/jobs/modality/eeg/", count: 5, lastmod: "2026-11-20T00:00:00Z" }] }), { status: 200 })) };
       const refuse = (): Promise<{ status: number; text(): Promise<string> }> => Promise.resolve({ status: 429, text: () => Promise.resolve("Too Many Requests") });
@@ -57,7 +57,7 @@ describe("the ping that follows a publish", () => {
       const jobs = (titles: readonly string[]): unknown => ({ result: titles.map((title, index) => ({ id: String(index + 1), jobOpeningName: title, location: { city: "Boston", state: "MA" } })) });
       const body: unknown = jobs(["Technician"]);
       const makeClient = (): PoliteClient => new PoliteClient(clock, (address): Promise<TransportResponse> => Promise.resolve({ status: address === url ? 200 : 404, header: () => null, text: () => Promise.resolve(address === url ? JSON.stringify(body) : "") }));
-      const context: CollectContext = { db: clean.db, store, catalogue: [bamboo], makeClient, requestBuild: null, confirmLive: null };
+      const context: CollectContext = { db: clean.db, store, catalogue: [bamboo], makeClient, requestBuild: null, confirmLive: null, labs: null };
       const bodies: string[] = [];
       const indexNow = (_address: string, sent: string | null): Promise<{ status: number; text(): Promise<string> }> => {
         bodies.push(sent ?? "");

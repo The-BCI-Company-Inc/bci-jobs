@@ -17,7 +17,7 @@ import { isEmailSender, isLimiter } from "./outgoing.ts";
 import { buildDatasets } from "./datasets.ts";
 import { runWatchdog } from "./watchdog.ts";
 import { DATASET_CRON, DIGEST_CRON, REGISTRY_CRON, SHADOW_CRON, WATCHDOG_CRON } from "./schedule.ts";
-import { runRegistry } from "./registry.ts";
+import { loadLabs, runRegistry } from "./registry.ts";
 import { runShadow, sha256Hex } from "./shadow.ts";
 import { makeClient, postRequest } from "./runtime.ts";
 import { recordVisit } from "./analytics.ts";
@@ -44,6 +44,7 @@ function collectContext(env: Env): CollectContext {
     store,
     catalogue,
     makeClient: () => makeClient(documentedApiHosts),
+    labs: () => loadLabs(store, parseLabs(labsFile)),
     confirmLive: (now) => confirmLive({ db, assets: env.ASSETS, indexNow: env.ENVIRONMENT === "production" ? postRequest : null }, now),
     requestBuild: hook === null ? null : async (now, key) => recordEvent(db, await requestBuild(hook, postRequest, now, key)),
   };

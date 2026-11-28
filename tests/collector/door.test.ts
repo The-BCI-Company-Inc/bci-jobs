@@ -5,7 +5,7 @@ import { vendorOrigin } from "../../worker/adapters/vendor-hosts.ts";
 import { type Posting } from "../../worker/adapters/types.ts";
 import { MAX_TITLE_CHARACTERS, roleFromPosting, type Sight } from "../../worker/door.ts";
 
-const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: "example.com", admission: "company", kind: "company", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" };
+const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: "example.com", admission: "company", kind: "company", window: "full", cadence: "frequent", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" };
 const NOW = "2026-11-28T06:00:00Z";
 const SCHEME = "https";
 const ELSEWHERE = `${SCHEME}://elsewhere.invalid`;
@@ -18,6 +18,8 @@ function posting(change: Partial<Posting> = {}): Posting {
     place: "Austin, TX",
     remote: false,
     postedOn: "2026-11-20",
+    employer: null,
+    deadline: null,
     changeStamp: null,
     applyUrl: `${vendorOrigin("greenhouse", "acme")}/acme/jobs/4001`,
     descriptionHtml: "<p>Build the thing.</p>",

@@ -132,3 +132,8 @@ export async function runRegistry(ctx: RegistryContext, now: string): Promise<Re
   await recordEvent(ctx.db, { at: now, kind: "registry.refreshed", roleId: null, detail: { ...run, failed: failed.join(",") } });
   return run;
 }
+
+export async function loadLabs(store: ObjectStore, seed: readonly Lab[]): Promise<readonly Lab[]> {
+  const stored = await store.get(REGISTRY_STATE_KEY);
+  return stored === null ? seed : parseRegistryState(JSON.parse(stored)).labs;
+}

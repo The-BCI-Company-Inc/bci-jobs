@@ -10,6 +10,8 @@ export interface Posting {
   readonly applyUrl: string;
   readonly descriptionHtml: string | null;
   readonly pay: string | null;
+  readonly employer: string | null;
+  readonly deadline: string | null;
 }
 
 export interface Detail {

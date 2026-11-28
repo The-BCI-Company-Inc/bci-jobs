@@ -16,6 +16,8 @@ export const breezy: Adapter = {
         place: optionalText(location, "name", `${where}.location`) ?? "",
         remote: location["is_remote"] === true,
         postedOn: dayOf(job["published_date"]),
+        employer: null,
+        deadline: null,
         changeStamp: null,
         applyUrl: textField(job, "url", where),
         descriptionHtml: null,

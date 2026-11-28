@@ -1,4 +1,5 @@
 import { type CatalogueEntry } from "../src/core/catalogue.ts";
+import { type Lab } from "../src/core/registry.ts";
 import { DoorError } from "../src/core/door.ts";
 import { adapterFor } from "./adapters/index.ts";
 import { type Posting } from "./adapters/types.ts";
@@ -27,6 +28,7 @@ export interface ReadContext {
   readonly client: PoliteClient;
   readonly now: string;
   readonly budget: DetailBudget;
+  readonly labs: readonly Lab[];
 }
 
 function event(ctx: ReadContext, kind: string, organisation: CatalogueEntry, detail: Record<string, string | number | null>): NewEvent {
@@ -107,7 +109,7 @@ export async function readOrganisation(ctx: ReadContext, organisation: Catalogue
   }
   const stored = await readOrganisationRoles(ctx.db, organisation.id);
   const detailed = await withDetail(ctx, organisation, postings, stored);
-  const plan = planSource({ organisation, now: ctx.now, stored, takenSlugs: await readTakenSlugs(ctx.db), postings: detailed });
+  const plan = planSource({ organisation, now: ctx.now, stored, takenSlugs: await readTakenSlugs(ctx.db), postings: detailed, labs: ctx.labs });
   await applyPlan(ctx.db, organisation.id, plan);
   const openCount = (await readOrganisationRoles(ctx.db, organisation.id)).filter((entry) => entry.role.closedOn === null).length;
   await writeSource(ctx.db, {

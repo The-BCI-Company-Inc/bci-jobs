@@ -44,6 +44,8 @@ export const personio: Adapter = {
         place: plainText(child(block, "office") ?? ""),
         remote: false,
         postedOn: dayOf(child(block, "createdAt")),
+        employer: null,
+        deadline: null,
         changeStamp: null,
         applyUrl: `${vendorOrigin("personio", token)}/job/${plainText(id)}`,
         descriptionHtml: descriptionOf(block),

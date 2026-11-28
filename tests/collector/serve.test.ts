@@ -20,8 +20,8 @@ import { memoryStore } from "./memory-store.ts";
 const SCHEME = "https";
 const HOOK = `${SCHEME}://example.com/hook`;
 
-const acme: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" };
-const bamboo: CatalogueEntry = { id: "birch", name: "Birch Medical", country: "United States", segment: "Devices", site: null, admission: "company", kind: "company", modality: null, modalitySource: null, vendor: "bamboohr", token: "birch" };
+const acme: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", window: "full", cadence: "frequent", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" };
+const bamboo: CatalogueEntry = { id: "birch", name: "Birch Medical", country: "United States", segment: "Devices", site: null, admission: "company", kind: "company", window: "full", cadence: "frequent", modality: null, modalitySource: null, vendor: "bamboohr", token: "birch" };
 
 interface Answer {
   readonly status: number;
@@ -93,6 +93,7 @@ function context(internet: Internet, store: ObjectStore, catalogue: readonly Cat
       await recordEvent(db, { at: now, kind: "build.requested", roleId: null, detail: { key } });
     },
     confirmLive: null,
+    labs: null,
   };
 }
 

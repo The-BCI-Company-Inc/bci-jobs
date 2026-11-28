@@ -1,7 +1,9 @@
+import { type Cadence } from "../src/core/catalogue.ts";
 import { instantField, textField, textOrNullField, type Fields } from "../src/core/door.ts";
 import { integerField, rowList, type Database } from "./database.ts";
 
 export const READ_INTERVAL_MILLISECONDS = 29 * 60 * 1000;
+export const DAILY_INTERVAL_MILLISECONDS = 23 * 60 * 60 * 1000;
 
 export interface SourceState {
   readonly organisationId: string;
@@ -42,6 +44,7 @@ export async function writeSource(db: Database, state: SourceState): Promise<voi
     .run();
 }
 
-export function isDue(state: SourceState | undefined, now: string): boolean {
-  return state?.checkedAt === null || state === undefined || Date.parse(now) - Date.parse(state.checkedAt) >= READ_INTERVAL_MILLISECONDS;
+export function isDue(state: SourceState | undefined, now: string, cadence: Cadence): boolean {
+  const interval = cadence === "daily" ? DAILY_INTERVAL_MILLISECONDS : READ_INTERVAL_MILLISECONDS;
+  return state?.checkedAt === null || state === undefined || Date.parse(now) - Date.parse(state.checkedAt) >= interval;
 }

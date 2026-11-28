@@ -2,14 +2,18 @@ import { isSlug } from "./address.ts";
 import { DoorError, asFields, asList, dateField, textField, textOrNullField, type Fields } from "./door.ts";
 import { MODALITY_LABELS } from "./tags.ts";
 
-export const VENDORS = ["greenhouse", "lever", "personio", "bamboohr", "workable", "breezy", "smartrecruiters", "ashby"] as const;
-export const ADMISSIONS = ["company", "keyword"] as const;
+export const VENDORS = ["greenhouse", "lever", "personio", "bamboohr", "workable", "breezy", "smartrecruiters", "ashby", "jobbank", "ucrecruit"] as const;
+export const ADMISSIONS = ["company", "keyword", "registry"] as const;
+export const WINDOWS = ["full", "recent"] as const;
+export const CADENCES = ["frequent", "daily"] as const;
 export const KINDS = ["company", "academic"] as const;
 
 export type Vendor = (typeof VENDORS)[number];
 
 export type Admission = (typeof ADMISSIONS)[number];
 export type Kind = (typeof KINDS)[number];
+export type Window = (typeof WINDOWS)[number];
+export type Cadence = (typeof CADENCES)[number];
 
 export interface ModalitySource {
   readonly url: string;
@@ -26,6 +30,8 @@ export interface CatalogueEntry {
   readonly modality: string | null;
   readonly modalitySource: ModalitySource | null;
   readonly kind: Kind;
+  readonly window: Window;
+  readonly cadence: Cadence;
   readonly vendor: Vendor;
   readonly token: string;
 }
@@ -101,6 +107,8 @@ export function parseCatalogue(raw: unknown): readonly CatalogueEntry[] {
       ...parseModality(fields, where),
       admission: parseChoice(ADMISSIONS, textOrNullField(fields, "admission", where), "company", `${where}.admission`),
       kind: parseChoice(KINDS, textOrNullField(fields, "kind", where), "company", `${where}.kind`),
+      window: parseChoice(WINDOWS, textOrNullField(fields, "window", where), "full", `${where}.window`),
+      cadence: parseChoice(CADENCES, textOrNullField(fields, "cadence", where), "frequent", `${where}.cadence`),
       country: textField(fields, "country", where),
       segment: textField(fields, "segment", where),
       vendor: parseVendor(textField(fields, "vendor", where), where),

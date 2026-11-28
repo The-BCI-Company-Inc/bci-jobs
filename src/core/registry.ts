@@ -51,10 +51,11 @@ function plainLetters(text: string): string {
 }
 
 const GENERIC_WORDS = new Set(
-  "university universite universidad universita universitat institute institut technology technical medical college school hospital national health sciences science research center centre state department faculty laboratory academy affiliated clinic clinical foundation".split(" "),
+  "university universite universidad universita universitat institute institut technology technical medical medicine engineering studies california college school hospital national health sciences science research center centre state department faculty laboratory academy affiliated clinic clinical foundation".split(" "),
 );
 
 const ALIASES: readonly (readonly [string, string])[] = [
+  ["california institute of technology", "caltech"],
   ["uc san francisco", "california san francisco"],
   ["ucsf", "california san francisco"],
   ["uc davis", "california davis"],
@@ -66,18 +67,27 @@ const ALIASES: readonly (readonly [string, string])[] = [
   ["uc riverside", "california riverside"],
   ["uc merced", "california merced"],
   ["uc santa cruz", "california santa cruz"],
+  ["usc", "southern california"],
   ["mit", "massachusetts institute technology"],
   ["cmu", "carnegie mellon"],
   ["eth zurich", "swiss federal institute technology zurich"],
   ["epfl", "federal polytechnic lausanne"],
 ];
 
+const TOKEN_CACHE = new Map<string, ReadonlySet<string>>();
+
 export function institutionTokens(name: string): ReadonlySet<string> {
+  const cached = TOKEN_CACHE.get(name);
+  if (cached !== undefined) {
+    return cached;
+  }
   let text = name.toLowerCase();
   for (const [alias, full] of ALIASES) {
     text = text.replace(new RegExp(`\\b${alias}\\b`, "g"), full);
   }
-  return new Set((plainLetters(text).toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((token) => !GENERIC_WORDS.has(token)));
+  const tokens = new Set((plainLetters(text).toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((token) => !GENERIC_WORDS.has(token)));
+  TOKEN_CACHE.set(name, tokens);
+  return tokens;
 }
 
 export function sameInstitution(left: string, right: string): boolean {

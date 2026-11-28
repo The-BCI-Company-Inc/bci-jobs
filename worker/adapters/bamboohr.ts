@@ -17,6 +17,8 @@ export const bamboohr: Adapter = {
         place: joinPlace([optionalText(location, "city", `${where}.location`), optionalText(location, "state", `${where}.location`)]),
         remote: job["isRemote"] === true || job["locationType"] === "1",
         postedOn: null,
+        employer: null,
+        deadline: null,
         changeStamp: [job["jobOpeningName"], job["departmentLabel"], job["employmentStatusLabel"], job["locationType"], location["city"], location["state"]].map((part) => (typeof part === "string" ? part : "")).join("|"),
         applyUrl: `${vendorOrigin("bamboohr", token)}/careers/${id}`,
         descriptionHtml: null,

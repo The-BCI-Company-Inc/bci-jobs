@@ -1,4 +1,5 @@
 import { type CatalogueEntry } from "../src/core/catalogue.ts";
+import { type Lab } from "../src/core/registry.ts";
 import { adapterFor } from "./adapters/index.ts";
 import { type PoliteClient } from "./conduct.ts";
 import { DATASET_KEYS, buildDatasets } from "./datasets.ts";
@@ -22,6 +23,7 @@ export interface CollectContext {
   readonly makeClient: () => PoliteClient;
   readonly requestBuild: ((now: string, key: string) => Promise<void>) | null;
   readonly confirmLive: ((now: string) => Promise<unknown>) | null;
+  readonly labs: (() => Promise<readonly Lab[]>) | null;
 }
 
 export interface CollectionRun {
@@ -64,15 +66,16 @@ export async function collect(ctx: CollectContext, now: string): Promise<Collect
   }
   try {
     const sources = await readSources(ctx.db);
-    const due = ctx.catalogue.filter((organisation) => isDue(sources.get(organisation.id), now));
+    const due = ctx.catalogue.filter((organisation) => isDue(sources.get(organisation.id), now, organisation.cadence));
     await recordEvent(ctx.db, { at: now, kind: "collector.tick", roleId: null, detail: { sources: due.length } });
     const client = ctx.makeClient();
     const budget = { remaining: MAX_DETAILS_PER_RUN };
+    const labs = ctx.labs === null ? [] : await ctx.labs();
     const groups = await Promise.all(
       byHost(due).map(async (group) => {
         const reports: SourceReport[] = [];
         for (const organisation of group) {
-          reports.push(await readOrganisation({ db: ctx.db, client, now, budget }, organisation, sources.get(organisation.id)));
+          reports.push(await readOrganisation({ db: ctx.db, client, now, budget, labs }, organisation, sources.get(organisation.id)));
         }
         return reports;
       }),

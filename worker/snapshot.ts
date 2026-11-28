@@ -1,3 +1,4 @@
+import { slugify } from "../src/core/address.ts";
 import { type CatalogueEntry } from "../src/core/catalogue.ts";
 import { documentJson, type Organisation, type RoleDocument } from "../src/core/organisation.ts";
 import { parseRoleDocument } from "../src/core/parse.ts";
@@ -25,12 +26,26 @@ export function newestFirst(left: Role, right: Role): number {
   return right.listedOn.localeCompare(left.listedOn) || left.id.localeCompare(right.id);
 }
 
+function freshId(name: string, taken: Set<string>): string {
+  const base = slugify(name) || "institution";
+  let id = base;
+  for (let attempt = 2; taken.has(id); attempt += 1) {
+    id = `${base}-${attempt}`;
+  }
+  taken.add(id);
+  return id;
+}
+
 export async function buildDocument(db: Database, catalogue: readonly CatalogueEntry[], now: string): Promise<RoleDocument> {
   const roles = (await readAllRoles(db)).map((stored) => stored.role).filter((role) => withinKeep(role, now)).sort(newestFirst);
   const employers = new Set(roles.map((role) => role.employer));
-  const organisations: Organisation[] = catalogue
+  const known: Organisation[] = catalogue
     .filter((entry) => employers.has(entry.name))
     .map((entry) => ({ id: entry.id, name: entry.name, textBasis: "public" }));
+  const taken = new Set([...catalogue.map((entry) => entry.id), ...known.map((entry) => entry.id)]);
+  const named = new Set(catalogue.map((entry) => entry.name));
+  const others: Organisation[] = [...employers].filter((name) => !named.has(name)).sort().map((name) => ({ id: freshId(name, taken), name, textBasis: "public" }));
+  const organisations = [...known, ...others];
   return { about: ABOUT, organisations, roles };
 }
 

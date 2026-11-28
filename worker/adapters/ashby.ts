@@ -20,6 +20,8 @@ export const ashby: Adapter = {
         place: optionalText(job, "location", where) ?? "",
         remote: job["isRemote"] === true,
         postedOn: dayOf(job["publishedAt"]),
+        employer: null,
+        deadline: null,
         changeStamp: null,
         applyUrl: optionalText(job, "applyUrl", where) ?? textField(job, "jobUrl", where),
         descriptionHtml: optionalText(job, "descriptionHtml", where),

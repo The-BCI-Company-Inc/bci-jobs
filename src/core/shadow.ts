@@ -1,4 +1,5 @@
 import { DoorError, asFields, asList, textField, textOrNullField } from "./door.ts";
+import { feedEntries, plain, tag, unescaped } from "./feed.ts";
 
 export type ChannelKind = "feed" | "sitemap" | "links";
 
@@ -50,37 +51,13 @@ export function expandedUrl(template: string, now: string): string {
   return template.replace("{year}", now.slice(0, 4)).replace("{month}", String(month)).replace("{monthName}", MONTH_NAMES[month - 1] ?? "");
 }
 
-function unescaped(text: string): string {
-  return text
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-    .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code: string) => String.fromCodePoint(parseInt(code, 16)))
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&amp;/g, "&");
-}
-
-function plain(text: string): string {
-  return unescaped(unescaped(text).replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
-}
-
-function tag(block: string, name: string): string | null {
-  const found = new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`).exec(block);
-  return found?.[1] === undefined ? null : plain(found[1]);
-}
-
 function feedItems(body: string): ShadowItem[] {
-  const blocks = [...body.matchAll(/<(item|entry)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/g)].map((match) => match[2] ?? "");
-  return blocks.flatMap((block) => {
-    const atomLink = /<link\b[^>]*\brel="alternate"[^>]*\bhref="([^"]+)"/.exec(block)?.[1] ?? /<link\b[^>]*\bhref="([^"]+)"/.exec(block)?.[1];
-    const key = tag(block, "link") ?? (atomLink === undefined ? null : unescaped(atomLink)) ?? tag(block, "guid") ?? tag(block, "id");
-    const title = tag(block, "title");
-    if (key === null || title === null || key === "") {
+  return feedEntries(body).flatMap((entry) => {
+    const key = entry.link ?? entry.id;
+    if (key === null || entry.title === null || key === "") {
       return [];
     }
-    return [{ key, title, published: tag(block, "pubDate") ?? tag(block, "published") ?? tag(block, "updated") }];
+    return [{ key, title: entry.title, published: entry.published ?? entry.updated }];
   });
 }
 

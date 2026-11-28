@@ -1,4 +1,8 @@
 import { type CatalogueEntry } from "../src/core/catalogue.ts";
+import { admission } from "../src/core/academic.ts";
+import { daysBetween } from "../src/core/dates.ts";
+import { plainText } from "../src/core/html-door.ts";
+import { type Lab } from "../src/core/registry.ts";
 import { mentionsNeuro } from "../src/core/relevance.ts";
 import { DoorError } from "../src/core/door.ts";
 import { type Role } from "../src/core/role.ts";
@@ -20,6 +24,7 @@ export interface SourceInput {
   readonly stored: readonly StoredRole[];
   readonly takenSlugs: ReadonlySet<string>;
   readonly postings: readonly Posting[];
+  readonly labs: readonly Lab[];
 }
 
 export type SourceOutcome = "applied" | "held" | "refused";
@@ -30,9 +35,19 @@ export interface SourcePlan {
   readonly events: readonly NewEvent[];
 }
 
-function admitted(organisation: CatalogueEntry, posting: Posting, alreadyHeld: boolean): boolean {
+export const MAX_DAYS_LISTED = 90;
+
+function withoutMarkup(text: string): string {
+  return plainText(text.replace(/<[^>]*>/g, " "));
+}
+
+function admitted(organisation: CatalogueEntry, posting: Posting, alreadyHeld: boolean, labs: readonly Lab[]): boolean {
   if (organisation.admission === "company") {
     return true;
+  }
+  if (organisation.admission === "registry") {
+    const text = posting.descriptionHtml === null ? "" : withoutMarkup(posting.descriptionHtml);
+    return admission(labs, { institution: posting.employer ?? organisation.name, title: withoutMarkup(posting.title), lab: null, text }) !== "none" || (posting.descriptionHtml === null && alreadyHeld);
   }
   return mentionsNeuro(posting.title, posting.descriptionHtml) || (posting.descriptionHtml === null && alreadyHeld);
 }
@@ -45,6 +60,21 @@ function event(at: string, kind: string, roleId: string | null, detail: NewEvent
   return { at, kind, roleId, detail };
 }
 
+function endedOn(role: Role, today: string): boolean {
+  return (role.deadline !== null && role.deadline < today) || daysBetween(role.listedOn, today) > MAX_DAYS_LISTED;
+}
+
+function recentOutcome(input: SourceInput, seen: ReadonlyMap<string, Role>, writes: StoredRole[], events: NewEvent[]): SourcePlan {
+  const today = input.now.slice(0, 10);
+  for (const entry of input.stored) {
+    if (isOpenRole(entry) && !seen.has(entry.role.id) && endedOn(entry.role, today)) {
+      writes.push({ role: { ...entry.role, closedOn: today, updatedAt: input.now }, misses: entry.misses, missingSince: entry.missingSince, changeStamp: entry.changeStamp });
+      events.push(event(input.now, "role.closed", entry.role.id, { organisation: input.organisation.id, reason: "deadline or age" }));
+    }
+  }
+  return { outcome: "applied", writes, events };
+}
+
 export function planSource(input: SourceInput): SourcePlan {
   const { organisation, now, stored } = input;
   const events: NewEvent[] = [];
@@ -54,11 +84,14 @@ export function planSource(input: SourceInput): SourcePlan {
   const stamps = new Map<string, string | null>();
   let refused = 0;
   const known = new Set(stored.map((entry) => entry.role.id));
-  const postings = input.postings.filter((posting) => !isEvergreen(posting) && admitted(organisation, posting, known.has(roleId(organisation, posting.sourceId))));
+  const postings = input.postings.filter((posting) => !isEvergreen(posting) && admitted(organisation, posting, known.has(roleId(organisation, posting.sourceId)), input.labs));
   for (const posting of postings) {
     try {
       const existing = byId.get(`${organisation.id}:${organisation.vendor}:${posting.sourceId}`)?.role;
       const role = roleFromPosting(posting, { organisation, now, existing, takenSlugs: taken });
+      if (organisation.window === "recent" && endedOn(role, now.slice(0, 10))) {
+        continue;
+      }
       taken.add(role.slug);
       seen.set(role.id, role);
       stamps.set(role.id, posting.changeStamp);
@@ -88,6 +121,9 @@ export function planSource(input: SourceInput): SourcePlan {
     }
   }
 
+  if (organisation.window === "recent") {
+    return recentOutcome(input, seen, writes, events);
+  }
   const missing = stored.filter((entry) => isOpenRole(entry) && !seen.has(entry.role.id));
   const openBefore = stored.filter(isOpenRole).length;
   const counted = missing.map((entry): StoredRole => ({ role: entry.role, misses: entry.misses + 1, missingSince: entry.missingSince ?? now, changeStamp: entry.changeStamp }));

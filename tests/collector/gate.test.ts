@@ -13,7 +13,7 @@ import { applyPlan, readOrganisationRoles, readTakenSlugs } from "../../worker/s
 import { openLocalDatabase, type LocalDatabase } from "../../workshop/local-database.ts";
 import { memoryStore } from "./memory-store.ts";
 
-const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" };
+const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", window: "full", cadence: "frequent", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" };
 const catalogue = [organisation];
 
 function posting(index: number, change: Partial<Posting> = {}): Posting {
@@ -23,6 +23,8 @@ function posting(index: number, change: Partial<Posting> = {}): Posting {
     place: "Austin, TX",
     remote: false,
     postedOn: "2026-11-20",
+    employer: null,
+    deadline: null,
     changeStamp: null,
     applyUrl: `${vendorOrigin("greenhouse", "acme")}/acme/jobs/${2000 + index}`,
     descriptionHtml: `<p>Text ${index}</p>`,
@@ -49,7 +51,7 @@ afterAll(async () => {
 
 async function read(postings: readonly Posting[], now: string): Promise<string> {
   const stored = await readOrganisationRoles(db, organisation.id);
-  const plan = planSource({ organisation, now, stored, takenSlugs: await readTakenSlugs(db), postings });
+  const plan = planSource({ organisation, now, stored, takenSlugs: await readTakenSlugs(db), postings, labs: [] });
   await applyPlan(db, organisation.id, plan);
   return plan.outcome;
 }

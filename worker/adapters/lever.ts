@@ -42,6 +42,8 @@ export const lever: Adapter = {
         place: optionalText(categories, "location", `${where}.categories`) ?? "",
         remote: job["workplaceType"] === "remote",
         postedOn: dayOf(job["createdAt"]),
+        employer: null,
+        deadline: null,
         changeStamp: null,
         applyUrl: textField(job, "hostedUrl", where),
         descriptionHtml: assembled(job, where),

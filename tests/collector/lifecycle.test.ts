@@ -5,7 +5,7 @@ import { type Posting } from "../../worker/adapters/types.ts";
 import { RELEASE_AFTER_MILLISECONDS } from "../../worker/gate.ts";
 import { planSource, type SourcePlan, type StoredRole } from "../../worker/lifecycle.ts";
 
-const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" };
+const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", window: "full", cadence: "frequent", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" };
 const SCHEME = "https";
 const ELSEWHERE = `${SCHEME}://elsewhere.invalid`;
 
@@ -16,6 +16,8 @@ function posting(index: number, change: Partial<Posting> = {}): Posting {
     place: "Austin, TX",
     remote: false,
     postedOn: "2026-11-20",
+    employer: null,
+    deadline: null,
     changeStamp: null,
     applyUrl: `${vendorOrigin("greenhouse", "acme")}/acme/jobs/${1000 + index}`,
     descriptionHtml: `<p>Text ${index}</p>`,
@@ -39,7 +41,7 @@ function after(plan: SourcePlan, previous: readonly StoredRole[]): StoredRole[] 
 }
 
 function run(stored: readonly StoredRole[], postings: readonly Posting[], now: string): { plan: SourcePlan; next: StoredRole[] } {
-  const plan = planSource({ organisation, now, stored, takenSlugs: new Set(stored.map((entry) => entry.role.slug)), postings });
+  const plan = planSource({ organisation, now, stored, takenSlugs: new Set(stored.map((entry) => entry.role.slug)), postings, labs: [] });
   return { plan, next: after(plan, stored) };
 }
 
@@ -145,7 +147,7 @@ describe("a bad run cannot close a source", () => {
   test("a feed that names another company is refused whole: nothing is written", () => {
     const { next } = run([], feed(10), T0);
     const hijacked = feed(10).map((item) => ({ ...item, applyUrl: `${ELSEWHERE}/job` }));
-    const plan = planSource({ organisation, now: T1, stored: next, takenSlugs: new Set(), postings: hijacked });
+    const plan = planSource({ organisation, now: T1, stored: next, takenSlugs: new Set(), postings: hijacked, labs: [] });
     expect(plan.outcome).toBe("refused");
     expect(plan.writes).toEqual([]);
     expect(kinds(plan)).toContain("source.refused");
@@ -203,7 +205,7 @@ describe("who is admitted", () => {
   const keywordOrganisation: CatalogueEntry = { ...organisation, admission: "keyword" };
 
   function runKeyword(stored: readonly StoredRole[], postings: readonly Posting[], now: string): StoredRole[] {
-    const plan = planSource({ organisation: keywordOrganisation, now, stored, takenSlugs: new Set(), postings });
+    const plan = planSource({ organisation: keywordOrganisation, now, stored, takenSlugs: new Set(), postings, labs: [] });
     return after(plan, stored);
   }
 
