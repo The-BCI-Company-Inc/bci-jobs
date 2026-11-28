@@ -63,7 +63,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - What it holds: one request per 2 s per host, robots.txt honoured (401 or 403 on it counts as disallow), a stop on 403 or 429, the User-Agent "bci.jobs open job index, https://bci.jobs", conditional requests; one adapter per vendor parsing the vendor's list into the Role record through the existing door (`toBlocks` for text); the planted text cases already in `tests/core/html-door.test.ts`.
   - Done when: `pnpm exec vitest run tests/collector/conduct.test.ts tests/collector/adapters.test.ts`
   - Scope: `worker/conduct.ts`, `worker/adapters/`
-- [ ] 19. B2. The feeds, tried from a Cloudflare Worker
+- [x] 19. B2. The feeds, tried from a Cloudflare Worker
   - Problem: vendors may treat Cloudflare's addresses differently from this laptop's; the public feeds must answer a Worker before anything is built on them.
   - Waiting on: the owner's session logging wrangler in on this machine (a probe Worker, no data, removed afterwards).
   - Done when: `node workshop/check-feed-record.ts` (the record is written by `node workshop/check-feeds-from-worker.ts`, which deploys a probe, reads each list once and removes it)
