@@ -1,0 +1,161 @@
+{
+  "at": "2026-11-28T11:35:00Z",
+  "rows": [
+    {
+      "organisation": "echo-neurotechnologies",
+      "vendor": "greenhouse",
+      "kind": "ok",
+      "count": 25
+    },
+    {
+      "organisation": "neuralink",
+      "vendor": "greenhouse",
+      "kind": "ok",
+      "count": 75
+    },
+    {
+      "organisation": "starfish-neuroscience",
+      "vendor": "greenhouse",
+      "kind": "ok",
+      "count": 1
+    },
+    {
+      "organisation": "piramidal",
+      "vendor": "greenhouse",
+      "kind": "ok",
+      "count": 3
+    },
+    {
+      "organisation": "neuropace",
+      "vendor": "greenhouse",
+      "kind": "ok",
+      "count": 17
+    },
+    {
+      "organisation": "ceribell",
+      "vendor": "greenhouse",
+      "kind": "ok",
+      "count": 35
+    },
+    {
+      "organisation": "kandu-neurolutions",
+      "vendor": "greenhouse",
+      "kind": "ok",
+      "count": 22
+    },
+    {
+      "organisation": "synaptrix-labs",
+      "vendor": "greenhouse",
+      "kind": "ok",
+      "count": 2
+    },
+    {
+      "organisation": "inbrain-neuroelectronics",
+      "vendor": "personio",
+      "kind": "ok",
+      "count": 14
+    },
+    {
+      "organisation": "subsense-inc",
+      "vendor": "lever",
+      "kind": "ok",
+      "count": 7
+    },
+    {
+      "organisation": "pison-technology",
+      "vendor": "lever",
+      "kind": "ok",
+      "count": 1
+    },
+    {
+      "organisation": "nirx",
+      "vendor": "personio",
+      "kind": "ok",
+      "count": 6
+    },
+    {
+      "organisation": "magnus-medical",
+      "vendor": "bamboohr",
+      "kind": "ok",
+      "count": 3
+    },
+    {
+      "organisation": "nia-therapeutics",
+      "vendor": "breezy",
+      "kind": "ok",
+      "count": 0
+    },
+    {
+      "organisation": "saluda-medical",
+      "vendor": "bamboohr",
+      "kind": "ok",
+      "count": 20
+    },
+    {
+      "organisation": "brain-products",
+      "vendor": "personio",
+      "kind": "ok",
+      "count": 1
+    },
+    {
+      "organisation": "neuroelectrics",
+      "vendor": "personio",
+      "kind": "ok",
+      "count": 2
+    },
+    {
+      "organisation": "epia-neuro",
+      "vendor": "ashby",
+      "kind": "ok",
+      "count": 10
+    },
+    {
+      "organisation": "futrue-neurosciences",
+      "vendor": "ashby",
+      "kind": "ok",
+      "count": 29
+    },
+    {
+      "organisation": "merge-labs",
+      "vendor": "ashby",
+      "kind": "ok",
+      "count": 35
+    },
+    {
+      "organisation": "alljoined",
+      "vendor": "ashby",
+      "kind": "ok",
+      "count": 5
+    },
+    {
+      "organisation": "comind",
+      "vendor": "ashby",
+      "kind": "ok",
+      "count": 5
+    },
+    {
+      "organisation": "afference",
+      "vendor": "ashby",
+      "kind": "ok",
+      "count": 4
+    },
+    {
+      "organisation": "cognito-therapeutics",
+      "vendor": "ashby",
+      "kind": "ok",
+      "count": 22
+    },
+    {
+      "organisation": "nudge",
+      "vendor": "ashby",
+      "kind": "ok",
+      "count": 24
+    },
+    {
+      "organisation": "orbit",
+      "vendor": "ashby",
+      "kind": "ok",
+      "count": 6
+    }
+  ]
+}

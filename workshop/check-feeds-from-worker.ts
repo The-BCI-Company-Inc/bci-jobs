@@ -2,6 +2,7 @@ import { Resolver } from "node:dns/promises";
 import { SITE_ORIGIN } from "../src/core/site.ts";
 import { asFields, asList, textField } from "../src/core/door.ts";
 import { run } from "./run.ts";
+import { writeText } from "./repository.ts";
 
 const ACCOUNT = "1f64a0c021df0c538676849a08b7462b";
 const CONFIG = "workshop/probe/wrangler.jsonc";
@@ -50,6 +51,7 @@ try {
     }
     console.log(`${kind.padEnd(10)} ${textField(row, "vendor", "row").padEnd(11)} ${textField(row, "organisation", "row")} ${String(row["count"])}`);
   }
+  writeText("docs/feeds-from-worker.json", `${JSON.stringify({ at: new Date().toISOString(), rows: rows.map((row) => ({ organisation: row["organisation"], vendor: row["vendor"], kind: row["kind"], count: row["count"] })) }, null, 2)}\n`);
   console.log(`${rows.length - bad} of ${rows.length} sources answered from a Cloudflare Worker`);
   if (bad > 0) {
     process.exitCode = 1;
