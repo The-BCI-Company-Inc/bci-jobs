@@ -6,6 +6,9 @@ import { integerField, rowList, type Database } from "./database.ts";
 export const UTM_SOURCE = "bci.jobs";
 
 export function withSource(applyUrl: string): string {
+  if (applyUrl.startsWith("mailto:")) {
+    return applyUrl;
+  }
   const target = new URL(applyUrl);
   target.searchParams.set("utm_source", UTM_SOURCE);
   return target.href;

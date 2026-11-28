@@ -158,7 +158,7 @@ export default tseslint.config(
     rules: { "no-restricted-syntax": syntaxRules({ allowEnvironment: true }) },
   },
   {
-    files: ["src/browser/load-roles.ts", "worker/index.ts", "worker/runtime.ts", "workshop/live-fetch.ts", "workshop/check-feeds-from-worker.ts", "src/adapters/subscribe.ts"],
+    files: ["src/browser/load-roles.ts", "worker/index.ts", "worker/runtime.ts", "workshop/live-fetch.ts", "workshop/check-feeds-from-worker.ts", "src/adapters/subscribe.ts", "src/adapters/lab-post.ts"],
     rules: {
       "no-restricted-globals": ["error", ...restrictedGlobals(true)],
       "no-restricted-properties": ["error", ...restrictedProperties(true)],

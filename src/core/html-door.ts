@@ -85,7 +85,7 @@ function tidy(text: string): string {
   return text.replace(SPACE_CHARACTERS, " ").trim();
 }
 
-function utf8Bytes(text: string): number {
+export function utf8Bytes(text: string): number {
   let bytes = 0;
   for (const character of text) {
     const code = character.codePointAt(0) ?? 0;

@@ -243,3 +243,20 @@ a.btn{text-decoration:none}
 .card .pl{margin-top:auto;font-size:13px;color:var(--mut)}
 @media (hover:hover) and (pointer:fine){.card:hover,.more-head a:hover{background:var(--sel)}.more-head a:hover{background:none;color:var(--fg)}}
 @media (max-width:759px){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}.card{flex:0 0 72%;scroll-snap-align:start}}
+
+.door{width:min(560px,100%);margin:0 auto;padding:40px 0 64px}
+.door h1{margin:0 0 20px;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
+.door .lbl{display:block;margin:16px 0 6px;font-size:13px;color:var(--mut)}
+.door .area{height:auto;min-height:160px;padding:10px 12px;line-height:1.5;resize:vertical;font-family:inherit}
+.door .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.door .two>div{min-width:0}
+.door .err{margin:14px 0 0;font-size:13px;color:var(--fg);border-left:2px solid var(--fg);padding-left:10px}
+.door .btn{margin-top:20px;width:100%;height:44px;font-size:14px}
+.door .btn:disabled{opacity:.5;cursor:default}
+.kinds{display:flex;gap:8px;flex-wrap:wrap}
+.kind{position:relative;display:inline-flex}
+.kind input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.kind span{height:34px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--fieldline);border-radius:17px;font-size:13px;white-space:nowrap}
+.kind input:checked+span{border-color:var(--fg);background:var(--sel)}
+.kind input:focus-visible+span{outline:2px solid var(--fg);outline-offset:2px}
+@media (max-width:759px){.door{padding-top:24px}.door .two{grid-template-columns:1fr}}

@@ -41,11 +41,11 @@ export async function verifyToken(secret: string, token: string, nowMilliseconds
     return null;
   }
   const signatureBytes = fromBase64Url(signature);
-  if (signatureBytes === null || !(await crypto.subtle.verify("HMAC", await keyFor(secret), signatureBytes, new TextEncoder().encode(body)))) {
+  if (signatureBytes === null || toBase64Url(signatureBytes) !== signature || !(await crypto.subtle.verify("HMAC", await keyFor(secret), signatureBytes, new TextEncoder().encode(body)))) {
     return null;
   }
   const bodyBytes = fromBase64Url(body);
-  if (bodyBytes === null) {
+  if (bodyBytes === null || toBase64Url(bodyBytes) !== body) {
     return null;
   }
   try {

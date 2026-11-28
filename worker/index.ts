@@ -30,7 +30,8 @@ function serveEnvironment(env: Env): ServeEnvironment {
   const mail = isEmailSender(env.EMAIL) && isLimiter(env.SUBSCRIBE_BY_ADDRESS) && isLimiter(env.SUBSCRIBE_BY_EMAIL) && typeof env.MAIL_SECRET === "string" && env.MAIL_SECRET !== ""
     ? { db: env.DB, sender: env.EMAIL, secret: env.MAIL_SECRET, byAddress: env.SUBSCRIBE_BY_ADDRESS, byEmail: env.SUBSCRIBE_BY_EMAIL, assets: env.ASSETS, now: () => Date.now() }
     : null;
-  return { assets: env.ASSETS, db: env.DB, store: storeFromBucket(env.SNAPSHOTS), mail };
+  const store = storeFromBucket(env.SNAPSHOTS);
+  return { assets: env.ASSETS, db: env.DB, store, mail, labs: () => loadLabs(store, parseLabs(labsFile)) };
 }
 
 function collectContext(env: Env): CollectContext {

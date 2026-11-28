@@ -27,6 +27,12 @@ export const MAIL_META: PageMeta = {
   imageAlt: LIST_META.imageAlt,
 };
 
+export const POST_META: PageMeta = {
+  title: `Post an academic role | ${SITE_NAME}`,
+  description: "A lab posts one academic brain computer interface role with a university email address.",
+  imageAlt: LIST_META.imageAlt,
+};
+
 export const NOT_FOUND_META: PageMeta = {
   title: `Page not found | ${SITE_NAME}`,
   description: "There is no page at this address. The list of open roles is on the home page.",

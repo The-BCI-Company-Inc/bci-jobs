@@ -47,8 +47,8 @@ function parseDescription(fields: Fields, where: string): readonly Block[] {
 
 function parseApplyUrl(fields: Fields, where: string): string {
   const url = textField(fields, "applyUrl", where);
-  if (!/^https:\/\/[^\s/]+\/\S*$/.test(url)) {
-    throw new DoorError(`${where}.applyUrl`, "expected an https address with a path");
+  if (!/^https:\/\/[^\s/]+\/\S*$/.test(url) && !/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/.test(url)) {
+    throw new DoorError(`${where}.applyUrl`, "expected an https address with a path, or an email link");
   }
   return url;
 }

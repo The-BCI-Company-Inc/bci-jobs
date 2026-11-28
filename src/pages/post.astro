@@ -1,0 +1,44 @@
+---
+import Layout from "../site/Layout.astro";
+import { POST_META } from "../core/pages.ts";
+import { KINDS } from "../core/lab-post.ts";
+---
+<Layout meta={POST_META} path="/post/" imagePath="/og/index.png" indexable={false}>
+  <section class="view role" aria-label="Post an academic role">
+    <div class="door">
+      <div id="doorSent" class="joined" hidden></div>
+      <form id="doorForm" novalidate>
+        <h1>Post an academic role</h1>
+        <label class="lbl" for="doorTitle">Role title</label>
+        <input class="in" id="doorTitle" name="title" type="text" maxlength="200" autocomplete="off">
+        <div class="lbl" id="doorKindLabel">Kind</div>
+        <div class="kinds" role="radiogroup" aria-labelledby="doorKindLabel">
+          {KINDS.map((kind, index) => (
+            <label class="kind"><input type="radio" name="kind" value={kind} checked={index === 0}><span>{kind}</span></label>
+          ))}
+        </div>
+        <label class="lbl" for="doorEmail">University email</label>
+        <input class="in" id="doorEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254">
+        <label class="lbl" for="doorLab">Lab</label>
+        <input class="in" id="doorLab" name="lab" type="text" maxlength="120" autocomplete="off">
+        <div class="two">
+          <div>
+            <label class="lbl" for="doorDeadline">Closes</label>
+            <input class="in" id="doorDeadline" name="deadline" type="date">
+          </div>
+          <div>
+            <label class="lbl" for="doorApply">Where to apply</label>
+            <input class="in" id="doorApply" name="apply" type="text" maxlength="300" autocomplete="off" placeholder="A link, or an email at your university">
+          </div>
+        </div>
+        <label class="lbl" for="doorDescription">Description</label>
+        <textarea class="in area" id="doorDescription" name="description" rows="8"></textarea>
+        <div class="err" id="doorErr" role="alert" hidden></div>
+        <button class="btn btn-primary" id="doorSend" type="submit">Send the confirmation link</button>
+      </form>
+    </div>
+  </section>
+  <script>
+    import "../browser/lab-door.ts";
+  </script>
+</Layout>

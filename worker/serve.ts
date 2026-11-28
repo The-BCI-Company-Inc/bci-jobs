@@ -9,6 +9,8 @@ import { DATASET_KEYS } from "./datasets.ts";
 import { handleOut } from "./outbound.ts";
 import { readPointer } from "./pointer.ts";
 import { STATUS_PATH, statusResponse } from "./status.ts";
+import { POST_CONFIRM_PATH, POST_PATH, POST_REMOVE_PATH, handlePost, handlePostConfirm, handlePostRemove, removedSlug } from "./lab-door.ts";
+import { type Lab } from "../src/core/registry.ts";
 import { CONFIRM_PATH, SUBSCRIBE_PATH, UNSUBSCRIBE_PATH, handleConfirm, handleSubscribe, handleUnsubscribe, type MailEnvironment } from "./subscribe.ts";
 
 export interface ServeEnvironment {
@@ -16,11 +18,12 @@ export interface ServeEnvironment {
   readonly db: Database;
   readonly store: ObjectStore;
   readonly mail: MailEnvironment | null;
+  readonly labs?: () => Promise<readonly Lab[]>;
   readonly record?: (visit: Visit) => void;
 }
 
 export const SNAPSHOT_PATH = "/snapshot.json";
-export const WORKER_FIRST_PATHS = ["/snapshot.json", "/status", "/api/subscribe", "/confirm/", "/unsubscribe/", "/", "/roles.json", "/llms.txt", "/sitemap.xml", "/robots.txt", "/data/*", "/role/*", "/out/*", "/jobs/*"] as const;
+export const WORKER_FIRST_PATHS = ["/snapshot.json", "/status", "/api/subscribe", "/api/post", "/post/confirm/", "/post/remove/", "/confirm/", "/unsubscribe/", "/", "/roles.json", "/llms.txt", "/sitemap.xml", "/robots.txt", "/data/*", "/role/*", "/out/*", "/jobs/*"] as const;
 export const SNAPSHOT_KEY_HEADER = "x-snapshot-key";
 const GONE_PAGE = "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"><title>This role has closed</title><body><p>This role has closed.</p><p><a href=\"/\">See open roles</a></p></body></html>";
 
@@ -91,9 +94,13 @@ async function route(request: Request, env: ServeEnvironment): Promise<Response>
   if (mailRoute !== null) {
     return env.mail === null ? new Response("Email is not set up here.", { status: 503 }) : mailRoute(request, env.mail);
   }
+  const doorRoute = url.pathname === POST_PATH ? handlePost : url.pathname === POST_CONFIRM_PATH ? handlePostConfirm : url.pathname === POST_REMOVE_PATH ? handlePostRemove : null;
+  if (doorRoute !== null) {
+    return env.mail === null || env.labs === undefined ? new Response("Posting is not set up here.", { status: 503 }) : doorRoute(request, { ...env.mail, labs: env.labs });
+  }
   if (isRoleAddress(url.pathname) && (request.method === "GET" || request.method === "HEAD")) {
     const slug = url.pathname.split("/")[2] ?? "";
-    if ((await closedOn(env.db, slug)) !== null) {
+    if ((await closedOn(env.db, slug)) !== null || (await removedSlug(env.db, slug))) {
       const page = await env.assets.fetch(request);
       const headers = new Headers({ "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300", "x-robots-tag": "noindex" });
       const body = page.status === 200 && request.method === "GET" ? withoutJobMarkup(await page.text()) : request.method === "GET" ? GONE_PAGE : null;
