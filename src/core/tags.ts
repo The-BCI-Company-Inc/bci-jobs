@@ -12,14 +12,14 @@ interface Rule {
 }
 
 const STRONG_FUNCTIONS: readonly Rule[] = [
-  { label: "Clinical, regulatory & quality", pattern: /\b(clinical|regulatory|quality|compliance|pharmacovigilance|qa|qc)\b/i },
+  { label: "Clinical, regulatory & quality", pattern: /\b(clinical|regulatory|quality|compliance|pharmacovigilance|design assurance|qa|qc)\b/i },
   {
     label: "Software, data & ML",
-    pattern: /\b(software|firmware|data (scientist|engineer|analyst)|machine learning|ml|ai|backend|frontend|full[- ]stack|devops|cloud|algorithm(s)?|computational|signal processing)\b/i,
+    pattern: /\b(software|firmware|data (scientist|engineer|analyst)|machine learning|ml|ai|backend|frontend|full[- ]stack|devops|cloud|algorithm(s)?|computational|signal processing|developer|programmer|mlops|android|ios|network engineer|security engineer|it security)\b/i,
   },
   {
     label: "Hardware & engineering",
-    pattern: /\b(mechanical|electrical|hardware|manufacturing|equipment|asic|rf|microfabrication|packaging|r&d|technician|test automation|physical design|process engineer|systems engineer)\b/i,
+    pattern: /\b(mechanical|electrical|hardware|manufacturing|equipment|asic|rf|microfabrication|packaging|r&d|technician|test automation|physical design|process engineer|systems engineer|electronics|analog|mixed[- ]signal|ic design|ic layout|optical|optics|robotics|robot|machinist|cnc|test engineer|verification engineer|technologist|mechatronics)\b/i,
   },
   {
     label: "Research & science",
@@ -27,7 +27,7 @@ const STRONG_FUNCTIONS: readonly Rule[] = [
   },
 ];
 
-const WEAK_OPERATIONS = /\b(manager|director|coordinator|recruit(er|ing)|counsel|legal|finance|accountant|accounting|sales|account|marketing|operations|facilities|administrator|assistant|people|hr|procurement|designer|communications|business|partnership(s)?|customer|territory|product|project|program)\b/i;
+const WEAK_OPERATIONS = /\b(manager|director|coordinator|recruit(er|ing)|counsel|legal|finance|accountant|accounting|sales|account|marketing|operations|facilities|administrator|assistant|people|hr|procurement|designer|communications|business|partnership(s)?|customer|territory|product|project|program|consultant|chief of staff)\b/i;
 
 const LEVELS: readonly Rule[] = [
   { label: "Intern", pattern: /\bintern(ship)?\b/i },

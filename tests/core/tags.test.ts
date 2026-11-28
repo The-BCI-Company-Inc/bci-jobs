@@ -15,6 +15,13 @@ describe("tags come from a title by conservative rules", () => {
     ["Senior Project Manager - SCI/CI", "Operations & business", "Senior", "Not stated"],
     ["EEG Research Associate", "Research & science", "Not stated", "EEG"],
     ["Endovascular Device Engineer", "Not stated", "Not stated", "Endovascular"],
+    ["Analog and Mixed-Signal IC Design Engineer Intern", "Hardware & engineering", "Intern", "Not stated"],
+    ["Analog Circuit Engineer", "Hardware & engineering", "Not stated", "Not stated"],
+    ["Robot Optics Intern", "Hardware & engineering", "Intern", "Not stated"],
+    ["Design Assurance Engineer", "Clinical, regulatory & quality", "Not stated", "Not stated"],
+    ["Senior Android Developer", "Software, data & ML", "Senior", "Not stated"],
+    ["IT Security & Identity Engineer", "Software, data & ML", "Not stated", "Not stated"],
+    ["Associate Therapy Consultant - Chicago", "Operations & business", "Not stated", "Not stated"],
   ];
 
   test.each(cases)("%s", (title, fn, level, modality) => {

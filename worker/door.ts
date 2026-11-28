@@ -11,6 +11,7 @@ export const MAX_TITLE_CHARACTERS = 200;
 export const MAX_PLACE_CHARACTERS = 120;
 export const MAX_SLUG_CHARACTERS = 80;
 
+const EVERGREEN_TITLE = /\b(talent (pool|community|network)|general application|future opportunities|join our|don.?t see your role)\b/i;
 const SOURCE_ID_SHAPE = /^[A-Za-z0-9._-]{1,80}$/;
 const EMAIL_SHAPE = /[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+/g;
 const PHONE_SHAPE = /\+?\d[\d\s().-]{7,}\d/g;
@@ -62,6 +63,10 @@ export function checkedApplyUrl(raw: string, organisation: CatalogueEntry, where
     throw new DoorError(where, `the apply address host ${host} is neither ${organisation.vendor} nor ${organisation.site ?? "the organisation's site"}`);
   }
   return url.href;
+}
+
+export function isEvergreen(posting: Posting): boolean {
+  return EVERGREEN_TITLE.test(plainText(withoutTags(posting.title)));
 }
 
 export function roleId(organisation: CatalogueEntry, sourceId: string): string {

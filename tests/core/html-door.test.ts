@@ -91,7 +91,7 @@ describe("an employer's html becomes plain blocks", () => {
     expect(toBlocks('<p>Apply <a href="https://example.com/apply">here</a> today.</p>')).toHaveLength(1);
   });
 
-  test("text over 60 KB is cut and the last block ends with an ellipsis", () => {
+  test("text over 28 KB is cut and the last block ends with an ellipsis", () => {
     const body = `<p>${"word ".repeat(24000)}</p>`;
     expect(body.length).toBeGreaterThan(120 * 1000);
     const blocks = toBlocks(body);

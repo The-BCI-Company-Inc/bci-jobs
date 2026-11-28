@@ -127,15 +127,6 @@
       "token": "kandu"
     },
     {
-      "id": "muse",
-      "name": "Muse",
-      "country": "Canada",
-      "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
-      "site": "choosemuse.com",
-      "vendor": "lever",
-      "token": "interaxon"
-    },
-    {
       "id": "myndlift",
       "name": "Myndlift",
       "country": "Israel",

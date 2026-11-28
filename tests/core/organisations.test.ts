@@ -12,9 +12,9 @@ describe("the organisation table says who is read", () => {
   const entries = parseCatalogue(catalogueFile);
 
   test("the seeded table parses, with only vendors a program reads and no board twice", () => {
-    expect(entries).toHaveLength(19);
+    expect(entries).toHaveLength(18);
     expect(new Set(entries.map((organisation) => organisation.vendor))).toEqual(new Set(["greenhouse", "lever", "personio", "bamboohr", "workable", "breezy"]));
-    expect(new Set(entries.map((organisation) => `${organisation.vendor}/${organisation.token}`)).size).toBe(19);
+    expect(new Set(entries.map((organisation) => `${organisation.vendor}/${organisation.token}`)).size).toBe(18);
   });
 
   test("a parent organisation's board and a repeated token are left out", () => {
@@ -22,6 +22,7 @@ describe("the organisation table says who is read", () => {
     expect(ids).not.toContain("arbor-neurotech");
     expect(ids).not.toContain("artinis");
     expect(ids).toContain("neuralink");
+    expect(ids).not.toContain("muse");
   });
 
   test("a vendor whose robots file refuses us is not a vendor here", () => {

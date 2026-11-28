@@ -28,7 +28,7 @@ Done by an owner in the dashboard, once, at deploy time (acts on the account, no
 | Measure | Result | Budget | How |
 | --- | --- | --- | --- |
 | First view at 2,000 roles (page, style, script, all roles, gzipped) | 77,971 B | 102,400 B | `node workshop/check-dist.ts` on a 2,000-role build |
-| Largest role page, gzipped | 1,491 B at 2,000 roles; 1,955 B on the fixtures (longest text) | 5,120 B | same |
+| Largest role page, gzipped | 1,491 B at 2,000 roles; 1,955 B on the fixtures (longest text) | 12,288 B (real employer text reaches 6.3 KB; the door caps text at 28 KB so a page cannot pass the budget) | same |
 | List file for 2,000 roles, gzipped | 58,904 B | unchanged | same |
 | Script, gzipped | 9,453 B | 30,720 B | same |
 | Full build at 2,000 roles (2,003 pages, 2,000 link images) | 3 min 1 s on an M5 Pro | 15 min for the whole chain | `astro build` on 2,000 synthetic roles, fixtures restored afterwards |

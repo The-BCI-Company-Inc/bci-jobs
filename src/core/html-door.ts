@@ -2,7 +2,7 @@ import { DoorError } from "./door.ts";
 import { MAX_BLOCKS } from "./parse.ts";
 import { type Block } from "./role.ts";
 
-export const MAX_TEXT_BYTES = 60 * 1024;
+export const MAX_TEXT_BYTES = 28 * 1024;
 export const MAX_HTML_CHARACTERS = 6 * 1024 * 1024;
 const MAX_HEADING_CHARACTERS = 120;
 const ELLIPSIS = "…";

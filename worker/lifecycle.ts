@@ -2,7 +2,7 @@ import { type CatalogueEntry } from "../src/core/catalogue.ts";
 import { DoorError } from "../src/core/door.ts";
 import { type Role } from "../src/core/role.ts";
 import { type Posting } from "./adapters/types.ts";
-import { roleFromPosting } from "./door.ts";
+import { isEvergreen, roleFromPosting } from "./door.ts";
 import { type NewEvent } from "./events.ts";
 import { MISSES_TO_CLOSE, closingHeld, feedRefused, pastRelease } from "./gate.ts";
 
@@ -45,7 +45,8 @@ export function planSource(input: SourceInput): SourcePlan {
   const seen = new Map<string, Role>();
   const stamps = new Map<string, string | null>();
   let refused = 0;
-  for (const posting of input.postings) {
+  const postings = input.postings.filter((posting) => !isEvergreen(posting));
+  for (const posting of postings) {
     try {
       const existing = byId.get(`${organisation.id}:${organisation.vendor}:${posting.sourceId}`)?.role;
       const role = roleFromPosting(posting, { organisation, now, existing, takenSlugs: taken });
@@ -60,8 +61,8 @@ export function planSource(input: SourceInput): SourcePlan {
       events.push(event(now, "posting.refused", null, { organisation: organisation.id, source: posting.sourceId, reason: error.message.slice(0, 200) }));
     }
   }
-  if (feedRefused(input.postings.length, refused)) {
-    events.push(event(now, "source.refused", null, { organisation: organisation.id, postings: input.postings.length, refused }));
+  if (feedRefused(postings.length, refused)) {
+    events.push(event(now, "source.refused", null, { organisation: organisation.id, postings: postings.length, refused }));
     return { outcome: "refused", writes: [], events };
   }
 

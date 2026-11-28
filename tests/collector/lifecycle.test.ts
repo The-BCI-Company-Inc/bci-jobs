@@ -182,6 +182,22 @@ describe("a bad run cannot close a source", () => {
   });
 });
 
+describe("what is not a role", () => {
+  test("a talent pool, a general application and a future-opportunities entry are not roles", () => {
+    const titles = ["Join our Talent Community", "General Application", "Future Opportunities at Acme", "TALENT POOL (PERMANENT POSITION) - Don't See Your Role? Tell Us", "Starfish General Application"];
+    const { next } = run([], [...feed(3), ...titles.map((title, index) => posting(10 + index, { title }))], T0);
+    expect(next.map((entry) => entry.role.title)).toEqual(["Engineer 0", "Engineer 1", "Engineer 2"]);
+  });
+
+  test("a role that turns into a talent pool entry is counted as gone", () => {
+    const { next } = run([], feed(10), T0);
+    const renamed = feed(10);
+    renamed[0] = posting(0, { title: "General Application" });
+    const one = run(next, renamed, T1);
+    expect(one.next.find((entry) => entry.misses === 1)?.role.title).toBe("Engineer 0");
+  });
+});
+
 describe("addresses", () => {
   test("two postings with the same title in one read get two addresses", () => {
     const same = [posting(1, { title: "Engineer" }), posting(2, { title: "Engineer" })];
