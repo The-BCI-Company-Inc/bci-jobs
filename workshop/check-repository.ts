@@ -1,5 +1,5 @@
 import { WORKER_FIRST_PATHS } from "../worker/serve.ts";
-import { COLLECT_CRON, DATASET_CRON, DIGEST_CRON, WATCHDOG_CRON } from "../worker/schedule.ts";
+import { COLLECT_CRON, DATASET_CRON, DIGEST_CRON, SHADOW_CRON, WATCHDOG_CRON } from "../worker/schedule.ts";
 import { readText, fileExists, listFiles } from "./repository.ts";
 import { run } from "./run.ts";
 import { parsePartsTable } from "./parts.ts";
@@ -49,7 +49,7 @@ found.push(
     claudeSettings: fileExists(".claude/settings.json") ? readText(".claude/settings.json") : undefined,
     hooksPath,
     inCi: readEnvironment("CI") !== undefined || hooksPath === undefined,
-    crons: [COLLECT_CRON, DIGEST_CRON, DATASET_CRON, WATCHDOG_CRON],
+    crons: [COLLECT_CRON, DIGEST_CRON, DATASET_CRON, WATCHDOG_CRON, SHADOW_CRON],
     workerPaths: WORKER_FIRST_PATHS,
   }),
 );

@@ -1,0 +1,81 @@
+{
+ "channels": [
+  {
+   "id": "bci-society-jobbank",
+   "kind": "feed",
+   "url": "https://bcisociety.org/category/job-bank/feed/"
+  },
+  {
+   "id": "uc-recruit-ucsf",
+   "kind": "feed",
+   "url": "https://aprecruit.ucsf.edu/apply.atom"
+  },
+  {
+   "id": "uc-recruit-ucdavis",
+   "kind": "feed",
+   "url": "https://recruit.ucdavis.edu/apply.atom"
+  },
+  {
+   "id": "uc-recruit-berkeley",
+   "kind": "feed",
+   "url": "https://aprecruit.berkeley.edu/apply.atom"
+  },
+  {
+   "id": "uc-recruit-ucsd",
+   "kind": "feed",
+   "url": "https://apol-recruit.ucsd.edu/apply.atom"
+  },
+  {
+   "id": "uc-recruit-ucla",
+   "kind": "feed",
+   "url": "https://recruit.apo.ucla.edu/apply.atom"
+  },
+  {
+   "id": "uc-recruit-uci",
+   "kind": "feed",
+   "url": "https://recruit.ap.uci.edu/apply.atom"
+  },
+  {
+   "id": "uc-recruit-ucsb",
+   "kind": "feed",
+   "url": "https://recruit.ap.ucsb.edu/apply.atom"
+  },
+  {
+   "id": "uc-recruit-ucr",
+   "kind": "feed",
+   "url": "https://aprecruit.ucr.edu/apply.atom"
+  },
+  {
+   "id": "uc-recruit-ucmerced",
+   "kind": "feed",
+   "url": "https://recruit.ucmerced.edu/apply.atom"
+  },
+  {
+   "id": "uc-recruit-ucsc",
+   "kind": "feed",
+   "url": "https://apo-recruit.ucsc.edu/apply.atom"
+  },
+  {
+   "id": "comp-neuro",
+   "kind": "links",
+   "url": "https://lists.cnsorg.org/hyperkitty/list/comp-neuro%40lists.cnsorg.org/{year}/{month}/?count=100",
+   "linkPattern": "/thread/"
+  },
+  {
+   "id": "eeglablist",
+   "kind": "links",
+   "url": "https://sccn.ucsd.edu/pipermail/eeglablist/{year}/date.html",
+   "linkPattern": "\\d+\\.html$"
+  },
+  {
+   "id": "jobs-ac-uk",
+   "kind": "sitemap",
+   "url": "https://www.jobs.ac.uk/sitemap.xml"
+  },
+  {
+   "id": "academictransfer",
+   "kind": "sitemap",
+   "url": "https://www.academictransfer.com/sitemap-vacancies.xml"
+  }
+ ]
+}
