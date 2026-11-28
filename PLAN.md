@@ -158,10 +158,10 @@ The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academi
   - Problem: a keyword rule on a general neuroscience list is right on 25% of strict flags. A post found there becomes a lead that names a lab; it is listed only once the post's own link is read and passes the admission rule on its full text.
   - Done when: `pnpm exec vitest run tests/academic/leads.test.ts`
   - Scope: `worker/adapters/hyperkitty.ts`, `worker/adapters/pipermail.ts`, `worker/leads.ts`, `worker/migrations/`
-- [ ] 41. AC10. The same opening seen twice is one role with two sightings
+- [x] 41. AC10. The same opening seen twice is one role with two sightings
   - Problem: the same opening appears on a lab page, a list and a board; listed twice it looks like noise, merged wrongly two postdocs in one lab become one. Key: institution, lab or PI surname, kind and title words; the earliest sighting sets first-public and every sighting is kept.
   - Done when: `pnpm exec vitest run tests/academic/merge.test.ts`
-  - Scope: `src/core/merge.ts`, `worker/events.ts`, `worker/migrations/`
+  - Scope: `src/core/merge.ts`, `worker/sightings.ts`, `worker/snapshot.ts`, `worker/migrations/`, `fixtures/academic/merge-gold.json`
 - [ ] 42. AC11. Lab pages of registry labs are watched for change
   - Problem: 34% of gold openings were first on a lab or group page, and a page has no feed. A hash of the page's text blocks, read weekly per registry lab with a known page, turns a change into a lead the admission rule reads in full.
   - Done when: `pnpm exec vitest run tests/academic/labpages.test.ts`

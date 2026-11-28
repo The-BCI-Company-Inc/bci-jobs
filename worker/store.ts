@@ -58,7 +58,7 @@ function roleStatement(db: Database, organisationId: string, stored: StoredRole)
     .bind(role.id, organisationId, role.slug, role.listedOn, role.closedOn, role.confirmedOpenAt, role.updatedAt, JSON.stringify(role), stored.misses, stored.missingSince, stored.changeStamp);
 }
 
-async function runInBatches(db: Database, statements: readonly Statement[]): Promise<void> {
+export async function runInBatches(db: Database, statements: readonly Statement[]): Promise<void> {
   for (let start = 0; start < statements.length; start += BATCH_SIZE) {
     await db.batch(statements.slice(start, start + BATCH_SIZE));
   }

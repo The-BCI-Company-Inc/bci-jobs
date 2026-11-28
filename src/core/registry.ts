@@ -72,6 +72,7 @@ const ALIASES: readonly (readonly [string, string])[] = [
   ["cmu", "carnegie mellon"],
   ["eth zurich", "swiss federal institute technology zurich"],
   ["epfl", "federal polytechnic lausanne"],
+  ["tum", "technical university munich"],
 ];
 
 const TOKEN_CACHE = new Map<string, ReadonlySet<string>>();

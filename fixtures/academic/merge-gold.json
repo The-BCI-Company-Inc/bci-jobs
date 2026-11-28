@@ -1,0 +1,163 @@
+[
+ {
+  "name": "G001 Northwestern: the Job Bank post and its own feed entry",
+  "left": {
+   "vendor": "jobbank",
+   "ref": "5101",
+   "employer": "Northwestern University",
+   "title": "Postdoctoral position available in the Slutzky Neuroprosthetics Laboratory",
+   "on": "2026-11-04",
+   "url": "https://bcisociety.org/postdoctoral-position-available-in-the-slutzky-neuroprosthetics-laboratory/?utm_source=feed"
+  },
+  "right": {
+   "vendor": "jobbank",
+   "ref": "5102",
+   "employer": "Northwestern University",
+   "title": "Postdoctoral position available in the Slutzky Neuroprosthetics Laboratory",
+   "on": "2026-11-04",
+   "url": "https://bcisociety.org/postdoctoral-position-available-in-the-slutzky-neuroprosthetics-laboratory/"
+  },
+  "merges": "address"
+ },
+ {
+  "name": "G003 Michigan: a lab page and a post that links the page",
+  "left": {
+   "vendor": "lead",
+   "ref": "willsey1",
+   "employer": "University of Michigan",
+   "title": "Postdoc in speech BCI and machine learning",
+   "on": "2026-11-14",
+   "url": "https://www.willseylab.org/home/bci-research-positions"
+  },
+  "right": {
+   "vendor": "labpage",
+   "ref": "willsey2",
+   "employer": "University of Michigan",
+   "title": "Postdoc in speech BCI and machine learning",
+   "on": "2026-11-28",
+   "url": "https://willseylab.org/home/bci-research-positions/"
+  },
+  "merges": "address"
+ },
+ {
+  "name": "G009 CNRS: an English page and a French page, no shared address or number",
+  "left": {
+   "vendor": "jsonld",
+   "ref": "j9",
+   "employer": "CNRS / NeuroPSI",
+   "title": "Postdoctoral Researcher in All-Optical Brain-Machine Interfaces and Somatosensory Feedback",
+   "on": "2026-10-30",
+   "url": "https://example.com/emploi/9"
+  },
+  "right": {
+   "vendor": "lead",
+   "ref": "j9b",
+   "employer": "CNRS",
+   "title": "Chercheuse, chercheur post-doctorant en neurotechnologie",
+   "on": "2026-10-30",
+   "url": "https://example.com/other-9"
+  },
+  "merges": null
+ },
+ {
+  "name": "G016 Santa Barbara: the lab's page and a post that links it, nine weeks later",
+  "left": {
+   "vendor": "labpage",
+   "ref": "bv1",
+   "employer": "UC Santa Barbara",
+   "title": "PhD position: machine learning for visual neuroprostheses",
+   "on": "2026-08-26",
+   "url": "https://www.bionic-vision.org/jobs/phd-position-machine-learning-for-visual-neuroprostheses-20261216"
+  },
+  "right": {
+   "vendor": "lead",
+   "ref": "bv2",
+   "employer": "UC Santa Barbara",
+   "title": "Join the Bionic Vision Lab",
+   "on": "2026-10-28",
+   "url": "https://bionic-vision.org/jobs/phd-position-machine-learning-for-visual-neuroprostheses-20261216/"
+  },
+  "merges": "address"
+ },
+ {
+  "name": "G020 Beijing: the English and the Chinese address of one page",
+  "left": {
+   "vendor": "labpage",
+   "ref": "c1",
+   "employer": "Chinese Institute for Brain Research, Beijing",
+   "title": "Postdoctoral researcher, Mandarin speech BCI (Cai lab, CIBR)",
+   "on": "2026-10-10",
+   "url": "https://en.cibr.ac.cn/detail/cibrRecruitmentrecruitInfo/c1d9264369af4e538d5ce04453c6bf38"
+  },
+  "right": {
+   "vendor": "labpage",
+   "ref": "c2",
+   "employer": "Chinese Institute for Brain Research, Beijing",
+   "title": "Postdoctoral researcher, Mandarin speech BCI (Cai lab, CIBR)",
+   "on": "2026-10-10",
+   "url": "https://cibr.ac.cn/detail/cibrRecruitmentrecruitInfo/c1d9264369af4e538d5ce04453c6bf38"
+  },
+  "merges": "address"
+ },
+ {
+  "name": "G025 Geneva: an aggregator's title and the lab's own title, same week",
+  "left": {
+   "vendor": "labpage",
+   "ref": "g1",
+   "employer": "HEPIA, HES-SO Geneva",
+   "title": "HES doctoral assistant (PhD): brain-computer interfaces for speech and language disorders",
+   "on": "2026-09-25",
+   "url": "https://example.com/hes/1"
+  },
+  "right": {
+   "vendor": "jsonld",
+   "ref": "g2",
+   "employer": "HES-SO Geneva",
+   "title": "HES Doctoral Student Assistant PhD position FNS project: brain-computer interfaces for speech and language disorders",
+   "on": "2026-09-25",
+   "url": "https://example.com/jobs/hes-2"
+  },
+  "merges": "title"
+ },
+ {
+  "name": "G031 Radboud: AcademicTransfer and the university's own page, the number on the page",
+  "left": {
+   "vendor": "jsonld",
+   "ref": "365079",
+   "employer": "Radboud University",
+   "title": "Postdoc Position in NeuroAI: Biologically Grounded Neural Networks for Cognition",
+   "on": "2026-10-27",
+   "url": "https://example.com/en/jobs/365079/postdoc"
+  },
+  "right": {
+   "vendor": "ru",
+   "ref": "ru7",
+   "employer": "Radboud University (Donders)",
+   "title": "Postdoc position in NeuroAI",
+   "on": "2026-11-25",
+   "url": "https://example.com/en/working-at/postdoc-position-in-neuroai",
+   "text": "Vacancy number 365079. Closing date 1 December."
+  },
+  "merges": "reference"
+ },
+ {
+  "name": "G046 Munich: the university's page and the Job Bank repeat three days later",
+  "left": {
+   "vendor": "labpage",
+   "ref": "t1",
+   "employer": "Technical University of Munich",
+   "title": "Tenure Track Assistant Professor in Implantable Brain-Computer Interfaces (W2)",
+   "on": "2026-06-29",
+   "url": "http://include.mytum.de/jobs/professuren/NewsArticle_20260629_120822"
+  },
+  "right": {
+   "vendor": "jobbank",
+   "ref": "t2",
+   "employer": "TUM",
+   "title": "Tenure Track Assistant Professor in Implantable Brain-Computer Interfaces",
+   "on": "2026-07-02",
+   "url": "https://bcisociety.org/tenure-track-assistant-professor-implantable-bci/"
+  },
+  "merges": "title"
+ }
+]

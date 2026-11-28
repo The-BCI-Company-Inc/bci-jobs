@@ -8,6 +8,8 @@ import { recordEvent } from "./events.ts";
 import { publishHeld } from "./gate.ts";
 import { type ObjectStore } from "./object-store.ts";
 import { movePointer, readPointer } from "./pointer.ts";
+import { mergeRoles, type Hidden } from "../src/core/merge.ts";
+import { recordSightings, sourceRank } from "./sightings.ts";
 import { readAllRoles } from "./store.ts";
 
 export const KEEP_CLOSED_DAYS = 60;
@@ -36,8 +38,19 @@ function freshId(name: string, taken: Set<string>): string {
   return id;
 }
 
+export interface BuiltDocument {
+  readonly document: RoleDocument;
+  readonly hidden: readonly Hidden[];
+}
+
 export async function buildDocument(db: Database, catalogue: readonly CatalogueEntry[], now: string): Promise<RoleDocument> {
-  const roles = (await readAllRoles(db)).map((stored) => stored.role).filter((role) => withinKeep(role, now)).sort(newestFirst);
+  return (await buildMerged(db, catalogue, now)).document;
+}
+
+export async function buildMerged(db: Database, catalogue: readonly CatalogueEntry[], now: string): Promise<BuiltDocument> {
+  const kept = (await readAllRoles(db)).map((stored) => stored.role).filter((role) => withinKeep(role, now));
+  const merged = mergeRoles(kept, sourceRank);
+  const roles = [...merged.roles].sort(newestFirst);
   const employers = new Set(roles.map((role) => role.employer));
   const known: Organisation[] = catalogue
     .filter((entry) => employers.has(entry.name))
@@ -46,7 +59,7 @@ export async function buildDocument(db: Database, catalogue: readonly CatalogueE
   const named = new Set(catalogue.map((entry) => entry.name));
   const others: Organisation[] = [...employers].filter((name) => !named.has(name)).sort().map((name) => ({ id: freshId(name, taken), name, textBasis: "public" }));
   const organisations = [...known, ...others];
-  return { about: ABOUT, organisations, roles };
+  return { document: { about: ABOUT, organisations, roles }, hidden: merged.hidden };
 }
 
 function openCountOf(text: string | null): number {
@@ -65,7 +78,8 @@ export type PublishResult =
   | { readonly published: false; readonly reason: "held" | "unchanged" | "nothing-to-publish"; readonly open: number };
 
 export async function publishSnapshot(db: Database, store: ObjectStore, catalogue: readonly CatalogueEntry[], now: string): Promise<PublishResult> {
-  const document = await buildDocument(db, catalogue, now);
+  const { document, hidden } = await buildMerged(db, catalogue, now);
+  await recordSightings(db, hidden, now);
   const open = document.roles.filter(isOpen).length;
   const pointer = await readPointer(db);
   const previousText = pointer.snapshotKey === null ? null : await store.get(pointer.snapshotKey);
