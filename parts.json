@@ -1,0 +1,131 @@
+{
+  "parts": [
+    {
+      "name": "core",
+      "path": "src/core",
+      "holds": "The meaning of a role and everything computed from roles: the typed record, the parser at the door, filtering and counting, formatting, addresses. Pure: no page, no file, no network, no clock of its own.",
+      "uses": [],
+      "packages": []
+    },
+    {
+      "name": "data",
+      "path": "src/data",
+      "holds": "Where roles come from and the other reaches into the machine (files, environment). Today the source is a fixtures file; the data system replaces this one seam.",
+      "uses": [
+        "core"
+      ],
+      "packages": [
+        "node:fs",
+        "node:path",
+        "node:url"
+      ]
+    },
+    {
+      "name": "adapters",
+      "path": "src/adapters",
+      "holds": "Acts that leave the page, each behind one function a platform plugs in. Today: subscribing to the weekly email, which succeeds locally and sends nothing.",
+      "uses": [
+        "core"
+      ],
+      "packages": []
+    },
+    {
+      "name": "browser",
+      "path": "src/browser",
+      "holds": "The code that runs in the visitor's page: the list with its filters, the role page's neighbours, the email panel. Reads roles once through one loader and keeps state in the address.",
+      "uses": [
+        "core",
+        "adapters"
+      ],
+      "packages": []
+    },
+    {
+      "name": "site",
+      "path": "src/site",
+      "holds": "How a page looks: layouts, components, styles, fonts and the link-image drawing.",
+      "uses": [
+        "core",
+        "browser"
+      ],
+      "packages": [
+        "astro",
+        "satori",
+        "@resvg/resvg-js",
+        "@fontsource/inter",
+        "@fontsource-variable/inter"
+      ]
+    },
+    {
+      "name": "pages",
+      "path": "src/pages",
+      "holds": "The addresses of the site, one file each. Thin: each fetches roles from the data seam and hands them to a layout.",
+      "uses": [
+        "core",
+        "data",
+        "site",
+        "browser"
+      ],
+      "packages": [
+        "astro"
+      ]
+    },
+    {
+      "name": "config",
+      "path": ".",
+      "holds": "The build and test tool settings at the root of the repository.",
+      "uses": [
+        "core"
+      ],
+      "packages": [
+        "astro",
+        "astro/config",
+        "vitest",
+        "vitest/config"
+      ]
+    },
+    {
+      "name": "workshop",
+      "path": "workshop",
+      "holds": "The checks, generators and scripts that build and judge the repository. Never shipped.",
+      "uses": [
+        "core",
+        "data",
+        "adapters",
+        "browser",
+        "site",
+        "pages",
+        "config"
+      ],
+      "packages": [
+        "node:*",
+        "typescript"
+      ]
+    },
+    {
+      "name": "tests",
+      "path": "tests",
+      "holds": "Tests that run a thing and read what comes out. Each new test is proved by breaking what it guards.",
+      "uses": [
+        "core",
+        "data",
+        "adapters",
+        "browser",
+        "site",
+        "pages",
+        "config",
+        "workshop"
+      ],
+      "packages": [
+        "vitest",
+        "eslint",
+        "node:*"
+      ]
+    }
+  ],
+  "rootFiles": {
+    "astro.config.ts": "config",
+    "vitest.config.ts": "config",
+    "parts.json": "config",
+    "fixtures": "data"
+  }
+}
