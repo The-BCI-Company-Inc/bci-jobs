@@ -86,7 +86,8 @@ export async function readOrganisation(ctx: ReadContext, organisation: Catalogue
   if (adapter === undefined) {
     return finish(ctx, organisation, before, "failed", { ok: false }, [event(ctx, "source.failed", organisation, { reason: "no adapter for this vendor" })], 0);
   }
-  const answer = await ctx.client.get(adapter.listUrl(organisation.token), before?.etag === null || before === undefined ? {} : { "If-None-Match": before.etag });
+  const waiting = (await readOrganisationRoles(ctx.db, organisation.id)).some((entry) => entry.changeStamp === null && entry.role.closedOn === null);
+  const answer = await ctx.client.get(adapter.listUrl(organisation.token), before?.etag === null || before === undefined || waiting ? {} : { "If-None-Match": before.etag });
   if (answer.kind === "not-modified") {
     return finish(ctx, organisation, before, "not-modified", { ok: true }, [], 0);
   }

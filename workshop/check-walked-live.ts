@@ -2,7 +2,7 @@ import { SITE_ORIGIN } from "../src/core/site.ts";
 import { pngDimensions } from "./dist-rules.ts";
 import { fileExists, readBytes, readText } from "./repository.ts";
 
-const REQUIRED = ["live-list-desktop", "live-role-desktop", "live-closed-role-desktop", "live-list-phone", "live-role-phone", "live-email-confirm-phone", "live-status-desktop"];
+const REQUIRED = ["live-list-desktop", "live-role-desktop", "live-list-phone", "live-role-phone", "live-email-form-phone", "live-email-sent-phone", "live-status-desktop"];
 
 function walkedOrigin(): string | undefined {
   if (!fileExists("docs/pictures/live/walk.json")) {

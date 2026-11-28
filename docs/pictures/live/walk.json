@@ -1,0 +1,9 @@
+{
+  "origin": "https://bci.jobs",
+  "walked": "2026-11-28",
+  "how": "a headless Chromium of our own (desktop 1440 by 900, and an iPhone 14 profile with touch), reaching the live Cloudflare address; the subscribe form was submitted once with the owner's own address",
+  "notYetWalked": [
+    "a closed role (the 410 page): no role has closed yet, the first one will",
+    "the confirm page behind the link in the email: the click needs the owner's inbox"
+  ]
+}

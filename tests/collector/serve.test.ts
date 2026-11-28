@@ -41,9 +41,12 @@ class Internet {
   };
 
   client(): PoliteClient {
-    return new PoliteClient(this.clock, (url): Promise<TransportResponse> => {
+    return new PoliteClient(this.clock, (url, headers): Promise<TransportResponse> => {
       this.calls.push(url);
       const answer = this.answers.get(url) ?? { status: 404 };
+      if (answer.etag !== undefined && headers["If-None-Match"] === answer.etag) {
+        return Promise.resolve({ status: 304, header: () => null, text: () => Promise.resolve("") });
+      }
       return Promise.resolve({ status: answer.status, header: (name) => (name.toLowerCase() === "etag" ? (answer.etag ?? null) : null), text: () => Promise.resolve(answer.body ?? "") });
     });
   }
@@ -197,6 +200,44 @@ describe("the text is limited per run", () => {
       await collect(fresh, "2026-11-29T07:00:00Z");
       const second = await readOrganisationRoles(clean.db, "acme");
       expect(second.filter((entry) => entry.role.description.length > 0)).toHaveLength(many);
+    } finally {
+      await clean.dispose();
+    }
+  }, 120000);
+});
+
+describe("a list the source says has not changed", () => {
+  test("is still read in full while some roles wait for their text", async () => {
+    const internet = new Internet();
+    const many = MAX_DETAILS_PER_RUN + 10;
+    internet.answers.set(listUrl(acme), { status: 200, body: JSON.stringify({ jobs: Array.from({ length: many }, (_, index) => greenhouseJob(index)) }), etag: '"v1"' });
+    for (let index = 0; index < many; index += 1) {
+      internet.serve(detailUrl(index), { content: `&lt;p&gt;Text ${index}&lt;/p&gt;` });
+    }
+    const clean = await openLocalDatabase("serve-etag");
+    try {
+      const fresh: CollectContext = { ...context(internet, memoryStore(), [acme]), db: clean.db };
+      await collect(fresh, "2026-11-29T06:00:00Z");
+      await collect(fresh, "2026-11-29T07:00:00Z");
+      const roles = await readOrganisationRoles(clean.db, "acme");
+      expect(roles.filter((entry) => entry.role.description.length > 0)).toHaveLength(many);
+    } finally {
+      await clean.dispose();
+    }
+  }, 120000);
+
+  test("is skipped once every role has its text", async () => {
+    const internet = new Internet();
+    internet.answers.set(listUrl(acme), { status: 200, body: JSON.stringify({ jobs: [greenhouseJob(1)] }), etag: '"v1"' });
+    internet.serve(detailUrl(1), { content: "&lt;p&gt;Text&lt;/p&gt;" });
+    const clean = await openLocalDatabase("serve-etag-done");
+    try {
+      const fresh: CollectContext = { ...context(internet, memoryStore(), [acme]), db: clean.db };
+      await collect(fresh, "2026-11-29T06:00:00Z");
+      const before = internet.calls.length;
+      await collect(fresh, "2026-11-29T07:00:00Z");
+      expect(internet.calls.slice(before).filter((url) => url === detailUrl(1))).toEqual([]);
+      expect((await listEvents(clean.db, 200)).some((event) => event.kind === "source.unchanged" || event.kind === "collector.finished")).toBe(true);
     } finally {
       await clean.dispose();
     }
