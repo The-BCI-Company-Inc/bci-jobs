@@ -174,7 +174,7 @@ The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academi
   - Problem: rules alone found the kind in 97% of 145 job posts, the institution in 69%, a deadline in 62% and an email in 25%. What they miss is shown as missing, never guessed.
   - Done when: `pnpm exec vitest run tests/academic/extract.test.ts`
   - Scope: `src/core/extract.ts`, `worker/leads.ts`, `fixtures/academic/`
-- [ ] 45. AC14. The audit: an independent capture every month, and recall and lead time computed from it
+- [x] 45. AC14. The audit: an independent capture every month, and recall and lead time computed from it
   - Problem: a list built from our own channels flatters them. A monthly capture by someone who has not read bci.jobs, compared with what bci.jobs lists, gives recall and the days between first public appearance and our listing; capture-recapture says how much neither side holds. Targets from the first measurement: about 5% of the estimated population by feeds, lists and boards alone and about 25% with scheduled search; median lead of 3 days or less for what feeds carry.
   - Done when: `node workshop/audit-academic.ts --fixture`
   - Scope: `workshop/audit-academic.ts`, `docs/audit.md`
