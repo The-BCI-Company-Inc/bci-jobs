@@ -99,7 +99,7 @@ describe("generated files are never hand edited", () => {
 });
 
 describe("the three wires are checked", () => {
-  const good = { preCommit: "exec pnpm check", wranglerConfig: '"command": "pnpm check && pnpm build:production"', claudeSettings: "before-edit after-edit", hooksPath: ".githooks", inCi: false };
+  const good = { preCommit: "exec pnpm check", wranglerConfig: '"command": "pnpm check && pnpm build:production" "account_id": "a" "account_id": "a"', claudeSettings: "before-edit after-edit", hooksPath: ".githooks", inCi: false };
 
   test("a fully wired repository passes", () => {
     expect(wiringViolations(good)).toEqual([]);
@@ -108,6 +108,7 @@ describe("the three wires are checked", () => {
   test("each missing wire is refused with the file to fix", () => {
     expect(wiringViolations({ ...good, preCommit: undefined })[0]?.file).toBe(".githooks/pre-commit");
     expect(wiringViolations({ ...good, wranglerConfig: '"command": "pnpm build"' })[0]?.file).toBe("wrangler.jsonc");
+    expect(wiringViolations({ ...good, wranglerConfig: '"command": "pnpm check" "account_id": "a"' })[0]?.message).toContain("account_id must be pinned");
     const scheduled = { ...good, crons: ["0 3 * * *"] };
     expect(wiringViolations({ ...scheduled, wranglerConfig: `${good.wranglerConfig} "0 3 * * *" "0 3 * * *"` })).toEqual([]);
     expect(wiringViolations({ ...scheduled, wranglerConfig: `${good.wranglerConfig} "0 3 * * *"` })[0]?.message).toContain("both the default and the production");

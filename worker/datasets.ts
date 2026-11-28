@@ -20,7 +20,7 @@ export async function buildDatasets(db: Database, store: ObjectStore, catalogue:
   const marks = PUBLIC_EVENT_PREFIXES.map(() => "kind LIKE ?").join(" OR ");
   const rows = rowList(
     await db
-      .prepare(`SELECT at, kind, role_id, detail FROM events WHERE ${marks} ORDER BY id ASC LIMIT ?`)
+      .prepare(`SELECT at, kind, role_id, detail FROM (SELECT id, at, kind, role_id, detail FROM events WHERE ${marks} ORDER BY id DESC LIMIT ?) ORDER BY id ASC`)
       .bind(...PUBLIC_EVENT_PREFIXES.map((prefix) => `${prefix}%`), MAX_EVENT_LINES)
       .all(),
     "events",

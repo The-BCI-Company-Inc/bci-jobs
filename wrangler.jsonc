@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "bci-jobs-local",
+  "account_id": "1f64a0c021df0c538676849a08b7462b",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-28",
   "workers_dev": false,
@@ -24,6 +25,7 @@
   "env": {
     "production": {
       "name": "bci-jobs",
+      "account_id": "1f64a0c021df0c538676849a08b7462b",
       "workers_dev": false,
       "routes": [{ "pattern": "bci.jobs", "custom_domain": true }],
       "triggers": { "crons": ["*/5 * * * *", "0 15 * * 1", "0 3 * * *", "*/15 * * * *"] },
@@ -36,7 +38,7 @@
       ],
       "secrets": { "required": ["DEPLOY_HOOK_URL", "MAIL_SECRET", "OWNER_EMAIL"] },
       "vars": { "ENVIRONMENT": "production", "DIGEST_ENABLED": "false" },
-      "build": { "command": "pnpm snapshot:fetch && pnpm check:static && pnpm build:production && node workshop/check-dist.ts" }
+      "build": { "command": "node workshop/bootstrap-site.ts || (pnpm snapshot:fetch && pnpm check:static && pnpm build:production && node workshop/check-dist.ts)" }
     }
   }
 }

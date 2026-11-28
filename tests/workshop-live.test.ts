@@ -1,0 +1,56 @@
+import { describe, expect, test } from "vitest";
+import { LIVE_P95_SECONDS, MIN_TRIALS_FOR_P95, liveFindings, p95, type LiveObservation } from "../workshop/live-rules.ts";
+import { run } from "../workshop/run.ts";
+
+const good: LiveObservation = {
+  origin: "https://bci.jobs",
+  snapshotStatus: 200,
+  snapshotKey: "snapshots/a.json",
+  builtKey: "snapshots/a.json",
+  openInSnapshot: 40,
+  openInList: 40,
+  samplePageGzipBytes: 6000,
+  samplePageStatus: 200,
+  closedPageStatus: 410,
+  answers: [{ path: "/", status: 200 }],
+  sitemapLocations: 50,
+  budgetBytes: 12288,
+  liveSeconds: [],
+};
+
+describe("what the live check refuses", () => {
+  test("a site that matches its snapshot passes", () => {
+    expect(liveFindings(good)).toEqual([]);
+  });
+
+  test("nothing published, a site built from an older list, and a list of another size are each said", () => {
+    expect(liveFindings({ ...good, snapshotStatus: 404 })[0]).toContain("nothing is published");
+    expect(liveFindings({ ...good, builtKey: "snapshots/old.json" })[0]).toContain("live list is behind");
+    expect(liveFindings({ ...good, openInList: 39 })[0]).toContain("39 open roles");
+  });
+
+  test("a heavy role page, a closed role that is not gone, a page that does not answer and a short sitemap are each said", () => {
+    expect(liveFindings({ ...good, samplePageGzipBytes: 20000 })[0]).toContain("over the 12288 budget");
+    expect(liveFindings({ ...good, closedPageStatus: 200 })[0]).toContain("not 410");
+    expect(liveFindings({ ...good, answers: [{ path: "/llms.txt", status: 404 }] })[0]).toContain("/llms.txt answered 404");
+    expect(liveFindings({ ...good, sitemapLocations: 10 })[0]).toContain("fewer than the 40");
+  });
+
+  test("the fifteen-minute promise is judged only once there are enough publishes to have a 95th percentile", () => {
+    const slow = Array.from({ length: MIN_TRIALS_FOR_P95 }, () => LIVE_P95_SECONDS + 60);
+    expect(liveFindings({ ...good, liveSeconds: slow })[0]).toContain("95th percentile");
+    expect(liveFindings({ ...good, liveSeconds: slow.slice(1) })).toEqual([]);
+  });
+
+  test("the 95th percentile of twenty is the nineteenth, not the largest", () => {
+    const values = Array.from({ length: 20 }, (_, index) => index + 1);
+    expect(p95(values)).toBe(19);
+    expect(p95([])).toBeNull();
+  });
+});
+
+describe("the first deploy's placeholder", () => {
+  test("is written only when asked for, so a failing build can never deploy it by accident", () => {
+    expect(run("node", ["workshop/bootstrap-site.ts"], { BOOTSTRAP: "0" }).ok).toBe(false);
+  });
+});

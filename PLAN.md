@@ -94,7 +94,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Problem: the domain serves nothing today.
   - Waiting on: the owner's session (Cloudflare account ready, bci.jobs active as a zone, Workers Paid).
   - Done when: `node workshop/check-live.ts`
-  - Scope: `wrangler.jsonc`, `workshop/deploy.ts`, `workshop/check-live.ts`
+  - Scope: `wrangler.jsonc`, `workshop/release.ts`, `workshop/rollback.ts`, `workshop/check-live.ts`
 - [ ] 26. I. Walked live as a visitor, desktop and phone
   - Problem: green checks say the parts work, not that the whole is something a person would live in.
   - Done when: `node workshop/check-walked-live.ts`

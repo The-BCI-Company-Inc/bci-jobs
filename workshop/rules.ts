@@ -103,6 +103,9 @@ export function wiringViolations(inputs: {
   if (!inputs.wranglerConfig?.includes("pnpm check")) {
     found.push({ file: "wrangler.jsonc", message: "The production build command in wrangler.jsonc must run `pnpm check`, so a deploy cannot skip the checks." });
   }
+  if ((inputs.wranglerConfig ?? "").split('"account_id"').length - 1 < 2) {
+    found.push({ file: "wrangler.jsonc", message: "The account_id must be pinned in both the default and the production configuration, so a deploy can only reach the BCI account." });
+  }
   if (inputs.claudeSettings === undefined || !inputs.claudeSettings.includes("before-edit") || !inputs.claudeSettings.includes("after-edit")) {
     found.push({ file: ".claude/settings.json", message: "The edit hooks (before-edit and after-edit) must be wired in .claude/settings.json." });
   }

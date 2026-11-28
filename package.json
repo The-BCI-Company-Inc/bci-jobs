@@ -15,6 +15,9 @@
     "check": "node workshop/check.ts",
     "check:static": "node workshop/check.ts --static",
     "plan": "node workshop/plan-state.ts",
+    "release": "node workshop/release.ts",
+    "rollback": "node workshop/rollback.ts",
+    "check:live": "node workshop/check-live.ts",
     "generate": "node workshop/generate.ts",
     "text:remove": "node workshop/text-remove.ts",
     "prepare": "git config core.hooksPath .githooks || true"

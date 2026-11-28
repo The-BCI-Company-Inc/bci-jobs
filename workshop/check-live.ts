@@ -1,0 +1,69 @@
+import { gzipSync } from "node:zlib";
+import { asFields, asList, textField } from "../src/core/door.ts";
+import { parseRoleDocument } from "../src/core/parse.ts";
+import { isOpen } from "../src/core/role.ts";
+import { SITE_ORIGIN } from "../src/core/site.ts";
+import { ROLE_PAGE_GZIP_BYTES } from "./budget.ts";
+import { integerField } from "../worker/database.ts";
+import { liveFindings, p95 } from "./live-rules.ts";
+
+const originIndex = process.argv.indexOf("--origin");
+const origin = originIndex >= 0 ? (process.argv[originIndex + 1] ?? SITE_ORIGIN) : SITE_ORIGIN;
+
+async function get(path: string): Promise<{ status: number; text: string; key: string | null }> {
+  const response = await fetch(`${origin}${path}`, { headers: { "cache-control": "no-cache" } });
+  return { status: response.status, text: await response.text(), key: response.headers.get("x-snapshot-key") };
+}
+
+const snapshot = await get("/snapshot.json");
+const document = snapshot.status === 200 ? parseRoleDocument(JSON.parse(snapshot.text)) : null;
+const open = document === null ? [] : document.roles.filter(isOpen);
+const built = await get("/build.json");
+const builtKey = built.status === 200 ? textField(asFields(JSON.parse(built.text), "build.json"), "snapshotKey", "build.json") : null;
+const list = await get("/roles.json");
+const listCount = list.status === 200 ? parseRoleDocumentCount(list.text) : null;
+const sample = open[0];
+const samplePage = sample === undefined ? null : await get(`/role/${sample.slug}/`);
+const closed = document?.roles.find((role) => !isOpen(role));
+const closedPage = closed === undefined ? null : await get(`/role/${closed.slug}/`);
+const events = await get("/data/events.jsonl");
+const seconds = events.status === 200 ? liveSeconds(events.text) : [];
+const answers = await Promise.all(["/", "/robots.txt", "/sitemap.xml", "/llms.txt", "/status"].map(async (path) => ({ path, status: (await get(path)).status })));
+const sitemap = await get("/sitemap.xml");
+
+function parseRoleDocumentCount(text: string): number {
+  return asList(JSON.parse(text), "roles.json").length;
+}
+
+function liveSeconds(text: string): number[] {
+  const found: number[] = [];
+  for (const line of text.split("\n").filter((entry) => entry !== "")) {
+    const entry = asFields(JSON.parse(line), "event");
+    if (textField(entry, "kind", "event") === "snapshot.live") {
+      found.push(integerField(asFields(entry["detail"], "detail"), "seconds", "detail"));
+    }
+  }
+  return found;
+}
+
+const findings = liveFindings({
+  origin,
+  snapshotStatus: snapshot.status,
+  snapshotKey: snapshot.key,
+  builtKey,
+  openInSnapshot: open.length,
+  openInList: listCount,
+  samplePageGzipBytes: samplePage === null ? null : gzipSync(samplePage.text).length,
+  samplePageStatus: samplePage?.status ?? null,
+  closedPageStatus: closedPage?.status ?? null,
+  answers,
+  sitemapLocations: (sitemap.text.match(/<loc>/g) ?? []).length,
+  budgetBytes: ROLE_PAGE_GZIP_BYTES,
+  liveSeconds: seconds,
+});
+for (const finding of findings) {
+  console.error(finding);
+}
+const spread = p95(seconds);
+console.log(`${origin}: ${open.length} open roles, ${seconds.length} timed publishes${spread === null ? "" : `, p95 ${Math.round(spread)} s to live`}`);
+process.exit(findings.length === 0 ? 0 : 1);
