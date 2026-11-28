@@ -6,13 +6,13 @@ import { isEmailAddress, type MailScope } from "../src/core/mail.ts";
 import { SITE_NAME } from "../src/core/site.ts";
 import { type Database } from "./database.ts";
 import { recordEvent } from "./events.ts";
+import { renderPage } from "./page.ts";
 import { type EmailSender, type Limiter, SENDER } from "./outgoing.ts";
 import { randomId, signToken, verifyToken } from "./tokens.ts";
 
 export const CONFIRM_PATH = "/confirm/";
 export const UNSUBSCRIBE_PATH = "/unsubscribe/";
 export const SUBSCRIBE_PATH = "/api/subscribe";
-export const MAIL_TEMPLATE_PATH = "/mail/";
 export const CONFIRM_VALID_MILLISECONDS = 7 * 24 * 60 * 60 * 1000;
 export const MAX_BODY_BYTES = 2048;
 export const MAX_EMAIL_CHARACTERS = 254;
@@ -86,18 +86,8 @@ export async function handleSubscribe(request: Request, env: MailEnvironment): P
   return json(200, { accepted: true });
 }
 
-async function page(env: MailEnvironment, status: number, heading: string, bodyHtml: string): Promise<Response> {
-  const headers = { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" };
-  try {
-    const template = await env.assets.fetch(new Request(absoluteUrl(MAIL_TEMPLATE_PATH)));
-    if (template.status === 200) {
-      const html = (await template.text()).replace("__HEADING__", () => escapeHtml(heading)).replace("__BODY__", () => bodyHtml);
-      return new Response(html, { status, headers });
-    }
-  } catch {
-    return new Response(`<!doctype html><title>${escapeHtml(heading)}</title><h1>${escapeHtml(heading)}</h1>${bodyHtml}`, { status, headers });
-  }
-  return new Response(`<!doctype html><title>${escapeHtml(heading)}</title><h1>${escapeHtml(heading)}</h1>${bodyHtml}`, { status, headers });
+function page(env: MailEnvironment, status: number, heading: string, bodyHtml: string): Promise<Response> {
+  return renderPage(env.assets, status, heading, bodyHtml);
 }
 
 function form(path: string, token: string, label: string): string {

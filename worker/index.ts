@@ -10,7 +10,8 @@ import { sendDigests } from "./digest.ts";
 import { isBucket, storeFromBucket } from "./object-store.ts";
 import { isEmailSender, isLimiter } from "./outgoing.ts";
 import { buildDatasets } from "./datasets.ts";
-import { DATASET_CRON, DIGEST_CRON } from "./schedule.ts";
+import { runWatchdog } from "./watchdog.ts";
+import { DATASET_CRON, DIGEST_CRON, WATCHDOG_CRON } from "./schedule.ts";
 import { makeClient, postRequest } from "./runtime.ts";
 import { handleRequest, type ServeEnvironment } from "./serve.ts";
 
@@ -49,6 +50,12 @@ export default {
     if (controller.cron === DATASET_CRON) {
       const { db, store } = serveEnvironment(env);
       context.waitUntil(buildDatasets(db, store, parseCatalogue(catalogueFile), at));
+      return;
+    }
+    if (controller.cron === WATCHDOG_CRON) {
+      const { db } = serveEnvironment(env);
+      const owner: unknown = env.OWNER_EMAIL;
+      context.waitUntil(runWatchdog({ db, sender: isEmailSender(env.EMAIL) ? env.EMAIL : null, owner: typeof owner === "string" && owner !== "" ? owner : null, now: at }));
       return;
     }
     if (controller.cron === DIGEST_CRON) {

@@ -86,10 +86,10 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Problem: agents should read the board without scraping it: /roles.json, a JSON and a markdown twin per role, /llms.txt, and the events and roles dataset (CC BY 4.0) rebuilt nightly into R2 and served from the site.
   - Done when: `pnpm exec vitest run tests/collector/surface.test.ts`
   - Scope: `worker/surface.ts`, `src/pages/`
-- [ ] 24. G. Observability without analytics
+- [x] 24. G. Observability without analytics
   - Problem: owners must hear of a stale collector or a held mass closing before a visitor does, with no outside account.
   - Done when: `pnpm exec vitest run tests/collector/watchdog.test.ts`
-  - Scope: `src/pages/status.astro`, `worker/watchdog.ts`
+  - Scope: `worker/status.ts`, `worker/watchdog.ts`
 - [ ] 25. H. Deploy, rollback, and the live check
   - Problem: the domain serves nothing today.
   - Waiting on: the owner's session (Cloudflare account ready, bci.jobs active as a zone, Workers Paid).

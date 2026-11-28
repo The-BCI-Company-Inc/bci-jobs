@@ -10,7 +10,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  "triggers": { "crons": ["*/5 * * * *", "0 15 * * 1", "0 3 * * *"] },
+  "triggers": { "crons": ["*/5 * * * *", "0 15 * * 1", "0 3 * * *", "*/15 * * * *"] },
   "d1_databases": [{ "binding": "DB", "database_name": "bci-jobs", "migrations_dir": "worker/migrations" }],
   "r2_buckets": [{ "binding": "SNAPSHOTS", "bucket_name": "bci-jobs-data" }],
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["weekly@bci.jobs"] }],
@@ -18,7 +18,7 @@
     { "name": "SUBSCRIBE_BY_ADDRESS", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
     { "name": "SUBSCRIBE_BY_EMAIL", "namespace_id": "1002", "simple": { "limit": 1, "period": 60 } }
   ],
-  "secrets": { "required": ["DEPLOY_HOOK_URL", "MAIL_SECRET"] },
+  "secrets": { "required": ["DEPLOY_HOOK_URL", "MAIL_SECRET", "OWNER_EMAIL"] },
   "vars": { "ENVIRONMENT": "development", "DIGEST_ENABLED": "false" },
   "build": { "command": "pnpm build" },
   "env": {
@@ -26,7 +26,7 @@
       "name": "bci-jobs",
       "workers_dev": false,
       "routes": [{ "pattern": "bci.jobs", "custom_domain": true }],
-      "triggers": { "crons": ["*/5 * * * *", "0 15 * * 1", "0 3 * * *"] },
+      "triggers": { "crons": ["*/5 * * * *", "0 15 * * 1", "0 3 * * *", "*/15 * * * *"] },
       "d1_databases": [{ "binding": "DB", "database_name": "bci-jobs", "migrations_dir": "worker/migrations" }],
       "r2_buckets": [{ "binding": "SNAPSHOTS", "bucket_name": "bci-jobs-data" }],
       "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["weekly@bci.jobs"] }],
@@ -34,7 +34,7 @@
         { "name": "SUBSCRIBE_BY_ADDRESS", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
         { "name": "SUBSCRIBE_BY_EMAIL", "namespace_id": "1002", "simple": { "limit": 1, "period": 60 } }
       ],
-      "secrets": { "required": ["DEPLOY_HOOK_URL", "MAIL_SECRET"] },
+      "secrets": { "required": ["DEPLOY_HOOK_URL", "MAIL_SECRET", "OWNER_EMAIL"] },
       "vars": { "ENVIRONMENT": "production", "DIGEST_ENABLED": "false" },
       "build": { "command": "pnpm snapshot:fetch && pnpm check:static && pnpm build:production && node workshop/check-dist.ts" }
     }

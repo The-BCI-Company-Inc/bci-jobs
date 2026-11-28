@@ -55,6 +55,18 @@ Dashboard click-path (the owner does these once; an agent never does):
 4. Store the URL as the Worker secret: `pnpm exec wrangler secret put DEPLOY_HOOK_URL --env production` (paste the URL).
 5. Set the second secret the same way: `MAIL_SECRET` (a long random value, for example `openssl rand -hex 32`).
 
+## Who hears when something is wrong (no analytics, no outside account)
+
+A second Cron Trigger, every 15 minutes, runs `worker/watchdog.ts` and emails the owner at `OWNER_EMAIL` (a secret, never in the repository) from weekly@bci.jobs. Three things count:
+
+| Problem | Rule | Repeats |
+|---|---|---|
+| Stale collector | no `collector.finished` in the last 20 minutes (or never) | once a day while it lasts |
+| Held closing | a `gate.held` (one source closing over a fifth of its roles) or `publish.held` (a fall of over a fifth in open roles) in the last 24 hours | once per held event |
+| Published but not live | the current snapshot was published over 60 minutes ago and has no `snapshot.live` event | once per snapshot |
+
+A send that fails is retried on the next run. With no owner address or sender configured, the problem is recorded once as `watchdog.not-configured` and mailed when the secret is set. `/status` shows the same facts publicly, with no secret in them, and is `noindex`.
+
 ## What was measured (T6, T8), and what was not
 
 | Measure | Result | Budget | How |

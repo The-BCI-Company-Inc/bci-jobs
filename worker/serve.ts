@@ -5,6 +5,7 @@ import { type ObjectStore } from "./object-store.ts";
 import { DATASET_PATHS, DATASET_LICENSE, DATASET_LICENSE_URL, licenseText } from "../src/core/surface.ts";
 import { DATASET_KEYS } from "./datasets.ts";
 import { readPointer } from "./pointer.ts";
+import { STATUS_PATH, statusResponse } from "./status.ts";
 import { CONFIRM_PATH, SUBSCRIBE_PATH, UNSUBSCRIBE_PATH, handleConfirm, handleSubscribe, handleUnsubscribe, type MailEnvironment } from "./subscribe.ts";
 
 export interface ServeEnvironment {
@@ -57,6 +58,9 @@ export async function handleRequest(request: Request, env: ServeEnvironment): Pr
   const url = new URL(request.url);
   if (url.pathname === SNAPSHOT_PATH) {
     return snapshotResponse(env);
+  }
+  if (url.pathname === STATUS_PATH && (request.method === "GET" || request.method === "HEAD")) {
+    return statusResponse(env.db, env.assets, new Date().toISOString());
   }
   if (url.pathname.startsWith("/data/") && (request.method === "GET" || request.method === "HEAD")) {
     const dataset = await datasetResponse(env, url.pathname);
