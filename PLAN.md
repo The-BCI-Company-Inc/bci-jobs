@@ -68,7 +68,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Waiting on: the owner's session logging wrangler in on this machine (a probe Worker, no data, removed afterwards).
   - Done when: `node workshop/check-feeds-from-worker.ts`
   - Scope: `workshop/probe/`, `docs/cloudflare.md`
-- [ ] 20. C. Lifecycle events, the gate and the snapshot, written to D1 and R2
+- [x] 20. C. Lifecycle events, the gate and the snapshot, written to D1 and R2
   - Problem: a role's life (first seen, changed by hash of what is shown, missing counted, closed on two misses, reopened) is the one truth every view reads; a bad run must never publish a drop of more than 20%.
   - What it holds: the lifecycle in `worker/lifecycle.ts` over the D1 tables; a gate that holds a closing of more than 20% of one source and keeps the last good snapshot in R2; planted failures: an empty feed, a half feed, a feed naming another company, an outage, a mass closing, a flicker.
   - Done when: `pnpm exec vitest run tests/collector/lifecycle.test.ts tests/collector/gate.test.ts`
@@ -95,7 +95,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Waiting on: the owner's session (Cloudflare account ready, bci.jobs active as a zone, Workers Paid).
   - Done when: `node workshop/check-live.ts`
   - Scope: `wrangler.jsonc`, `workshop/deploy.ts`, `workshop/check-live.ts`
-- [x] 26. I. Walked live as a visitor, desktop and phone
+- [ ] 26. I. Walked live as a visitor, desktop and phone
   - Problem: green checks say the parts work, not that the whole is something a person would live in.
-  - Done when: `node workshop/check-pictures.ts`
-  - Scope: `docs/pictures/`
+  - Done when: `node workshop/check-walked-live.ts`
+  - Scope: `docs/pictures/live/`, `workshop/check-walked-live.ts`
