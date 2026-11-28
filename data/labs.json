@@ -1,0 +1,5348 @@
+[
+{
+"person": "Ming D",
+"institution": "Tianjin University",
+"country": "CN",
+"rule": "A",
+"papers": 27,
+"awards": 0,
+"latest": "2026-11-04"
+},
+{
+"person": "Fu Y",
+"institution": "Kunming University of Science and Technology",
+"country": "CN",
+"rule": "A",
+"papers": 21,
+"awards": 0,
+"latest": "2026-10-03"
+},
+{
+"person": "Jin J",
+"institution": "East China University of Science and Technology",
+"country": "CN",
+"rule": "A",
+"papers": 17,
+"awards": 0,
+"latest": "2026-10-14"
+},
+{
+"person": "Gao X",
+"institution": "Tsinghua University",
+"country": "CN",
+"rule": "A",
+"papers": 10,
+"awards": 0,
+"latest": "2026-06-15"
+},
+{
+"person": "Kidgell DJ",
+"institution": "Monash University",
+"country": "AU",
+"rule": "A",
+"papers": 10,
+"awards": 0,
+"latest": "2026-09-19"
+},
+{
+"person": "Kozai TDY",
+"institution": "University of Pittsburgh",
+"country": "US",
+"rule": "A+B",
+"papers": 10,
+"awards": 3,
+"latest": "2026-05-02"
+},
+{
+"person": "Capadona JR",
+"institution": "Case Western Reserve University",
+"country": "US",
+"rule": "A+B",
+"papers": 9,
+"awards": 3,
+"latest": "2026-08-05"
+},
+{
+"person": "Chen X",
+"institution": "Chinese Academy of Medical Science and Peking Union Medical College",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-07-16"
+},
+{
+"person": "Andersen RA",
+"institution": "California Institute of Technology",
+"country": "US",
+"rule": "A+B",
+"papers": 8,
+"awards": 1,
+"latest": "2026-06-26"
+},
+{
+"person": "Xu G",
+"institution": "Hebei University of Technology",
+"country": "",
+"rule": "A",
+"papers": 8,
+"awards": 0,
+"latest": "2026-02-01"
+},
+{
+"person": "Gaunt RA",
+"institution": "University of Pittsburgh",
+"country": "US",
+"rule": "A+B",
+"papers": 8,
+"awards": 1,
+"latest": "2026-07-15"
+},
+{
+"person": "Vucic S",
+"institution": "The University of Sydney",
+"country": "AU",
+"rule": "A",
+"papers": 8,
+"awards": 0,
+"latest": "2026-06-16"
+},
+{
+"person": "He B",
+"institution": "Carnegie Mellon University",
+"country": "US",
+"rule": "A+B",
+"papers": 7,
+"awards": 1,
+"latest": "2026-07-15"
+},
+{
+"person": "Müller-Putz GR",
+"institution": "Graz University of Technology",
+"country": "AT",
+"rule": "A",
+"papers": 7,
+"awards": 0,
+"latest": "2026-05-22"
+},
+{
+"person": "Daly I",
+"institution": "University of Essex",
+"country": "GB",
+"rule": "A",
+"papers": 7,
+"awards": 0,
+"latest": "2026-11-04"
+},
+{
+"person": "Ushiba J",
+"institution": "Keio University",
+"country": "JP",
+"rule": "A",
+"papers": 6,
+"awards": 0,
+"latest": "2026-09-28"
+},
+{
+"person": "Collinger JL",
+"institution": "University of Pittsburgh",
+"country": "US",
+"rule": "A+B",
+"papers": 6,
+"awards": 8,
+"latest": "2026-11-10"
+},
+{
+"person": "Wu D",
+"institution": "Huazhong University of Science and Technology",
+"country": "CN",
+"rule": "A",
+"papers": 6,
+"awards": 0,
+"latest": "2025-11-25"
+},
+{
+"person": "Kong W",
+"institution": "Hangzhou Dianzi University",
+"country": "CN",
+"rule": "A",
+"papers": 6,
+"awards": 0,
+"latest": "2026-02-24"
+},
+{
+"person": "Pancrazio JJ",
+"institution": "The University of Texas at Dallas",
+"country": "US",
+"rule": "A",
+"papers": 6,
+"awards": 0,
+"latest": "2026-10-06"
+},
+{
+"person": "Jaberzadeh S",
+"institution": "Monash University",
+"country": "AU",
+"rule": "A",
+"papers": 6,
+"awards": 0,
+"latest": "2026-10-01"
+},
+{
+"person": "Fregni F",
+"institution": "Neuromodulation Center and Center for Clinical Research Learning",
+"country": "US",
+"rule": "A",
+"papers": 6,
+"awards": 0,
+"latest": "2025-05-23"
+},
+{
+"person": "Lebedev MA",
+"institution": "Lomonosov Moscow State University",
+"country": "RU",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-04-30"
+},
+{
+"person": "Punsawad Y",
+"institution": "Walailak University",
+"country": "TH",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-10-29"
+},
+{
+"person": "Wang Y",
+"institution": "Chinese Academy of Sciences",
+"country": "CN",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-06-05"
+},
+{
+"person": "Yu X",
+"institution": "Northwestern Polytechnical University",
+"country": "CN",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-10-30"
+},
+{
+"person": "Ramsey N",
+"institution": "University Medical Center Utrecht Brain Center",
+"country": "NL",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-05-26"
+},
+{
+"person": "Chang EF",
+"institution": "University of California San Francisco",
+"country": "US",
+"rule": "A+B",
+"papers": 5,
+"awards": 5,
+"latest": "2026-09-14"
+},
+{
+"person": "Grayden DB",
+"institution": "The University of Melbourne",
+"country": "AU",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2025-10-24"
+},
+{
+"person": "Tang Z",
+"institution": "Tongji Medical College",
+"country": "CN",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-01-02"
+},
+{
+"person": "Millán JDR",
+"institution": "The University of Texas at Austin",
+"country": "US",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-07-15"
+},
+{
+"person": "Zhang D",
+"institution": "University of Bath",
+"country": "GB",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-05-17"
+},
+{
+"person": "Lee AG",
+"institution": "Baylor College of Medicine",
+"country": "US",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-02-13"
+},
+{
+"person": "Guan C",
+"institution": "Nanyang Technological University",
+"country": "SG",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-01-16"
+},
+{
+"person": "Kaplan A",
+"institution": "Lomonosov Moscow State University",
+"country": "RU",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-02-14"
+},
+{
+"person": "Cogan SF",
+"institution": "The University of Texas at Dallas",
+"country": "US",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-07-27"
+},
+{
+"person": "Shanechi MM",
+"institution": "University of Southern California",
+"country": "US",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-04-29"
+},
+{
+"person": "Martinez M",
+"institution": "Universite de Montreal",
+"country": "CA",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-09-23"
+},
+{
+"person": "Kidgell DJ",
+"institution": "Monash University Exercise Neuroplasticity Research Unit",
+"country": "AU",
+"rule": "A",
+"papers": 5,
+"awards": 0,
+"latest": "2026-03-17"
+},
+{
+"person": "Kinney-Lang E",
+"institution": "University of Calgary",
+"country": "CA",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2026-08-10"
+},
+{
+"person": "Pandarinath C",
+"institution": "Emory University and Georgia Institute of Technology",
+"country": "US",
+"rule": "A+B",
+"papers": 4,
+"awards": 1,
+"latest": "2026-08-11"
+},
+{
+"person": "Jochumsen M",
+"institution": "Aalborg University",
+"country": "DK",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2026-09-25"
+},
+{
+"person": "Chestek CA",
+"institution": "University of Michigan Ann Arbor",
+"country": "US",
+"rule": "A+B",
+"papers": 4,
+"awards": 3,
+"latest": "2026-08-05"
+},
+{
+"person": "Willett FR",
+"institution": "Stanford University",
+"country": "US",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2026-11-26"
+},
+{
+"person": "Hao Y",
+"institution": "Zhejiang University",
+"country": "CN",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2026-04-29"
+},
+{
+"person": "Volosyak I",
+"institution": "Rhine-Waal University of Applied Sciences",
+"country": "DE",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2026-08-20"
+},
+{
+"person": "Crone NE",
+"institution": "The Johns Hopkins University School of Medicine",
+"country": "US",
+"rule": "A+B",
+"papers": 4,
+"awards": 2,
+"latest": "2025-10-06"
+},
+{
+"person": "Zhao J",
+"institution": "Capital Medical University",
+"country": "CN",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2025-12-01"
+},
+{
+"person": "Zhang Q",
+"institution": "Changchun Institute of Applied Chemistry",
+"country": "",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2026-05-12"
+},
+{
+"person": "Herff C",
+"institution": "Mental Health and Neuroscience Research Institute",
+"country": "",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2025-11-17"
+},
+{
+"person": "Cui XT",
+"institution": "University of Pittsburgh",
+"country": "US",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2025-09-24"
+},
+{
+"person": "Contreras-Vidal JL",
+"institution": "University of Houston",
+"country": "US",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2025-12-30"
+},
+{
+"person": "Chen X",
+"institution": "University of Science and Technology of China",
+"country": "CN",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2026-01-22"
+},
+{
+"person": "Kemp SWP",
+"institution": "University of Michigan Ann Arbor",
+"country": "US",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2026-06-05"
+},
+{
+"person": "Danishvar S",
+"institution": "Brunel University London",
+"country": "GB",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2025-08-04"
+},
+{
+"person": "Hu H",
+"institution": "Shanghai Advanced Research Institute",
+"country": "CN",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2026-03-27"
+},
+{
+"person": "Azorín JM",
+"institution": "Miguel Hernandez University of Elche",
+"country": "ES",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2026-07-21"
+},
+{
+"person": "Zhang J",
+"institution": "Hangzhou Dianzi University",
+"country": "CN",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2025-11-04"
+},
+{
+"person": "Tankisi H",
+"institution": "Aarhus University Hospital",
+"country": "DK",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2025-12-24"
+},
+{
+"person": "Taube W",
+"institution": "University of Fribourg",
+"country": "CH",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2026-07-05"
+},
+{
+"person": "Lee B",
+"institution": "University of Southern California",
+"country": "US",
+"rule": "A+B",
+"papers": 4,
+"awards": 1,
+"latest": "2025-08-16"
+},
+{
+"person": "Semmler JG",
+"institution": "Adelaide University",
+"country": "AU",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-09-17"
+},
+{
+"person": "Noda Y",
+"institution": "Keio University School of Medicine",
+"country": "",
+"rule": "A",
+"papers": 4,
+"awards": 0,
+"latest": "2025-09-09"
+},
+{
+"person": "Brandman DM",
+"institution": "University of California Davis",
+"country": "US",
+"rule": "A+B",
+"papers": 3,
+"awards": 1,
+"latest": "2026-06-15"
+},
+{
+"person": "Orsborn AL",
+"institution": "University of Washington Seattle",
+"country": "US",
+"rule": "A+B",
+"papers": 3,
+"awards": 3,
+"latest": "2026-09-15"
+},
+{
+"person": "Power SD",
+"institution": "Memorial University of Newfoundland",
+"country": "CA",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-09-11"
+},
+{
+"person": "Schieber MH",
+"institution": "University of Rochester",
+"country": "US",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-11-12"
+},
+{
+"person": "Miller KJ",
+"institution": "Mayo Clinic",
+"country": "US",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-11-26"
+},
+{
+"person": "Arvaneh M",
+"institution": "University of Sheffield",
+"country": "GB",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-08-01"
+},
+{
+"person": "Vourvopoulos A",
+"institution": "Institute for Systems and Robotics (ISR-Lisboa)",
+"country": "PT",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-03-20"
+},
+{
+"person": "Vinod AP",
+"institution": "Singapore Institute of Technology",
+"country": "SG",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-09-20"
+},
+{
+"person": "Sawan M",
+"institution": "Westlake University",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-06-04"
+},
+{
+"person": "Ienca M",
+"institution": "Technical University of Munich",
+"country": "DE",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-06-25"
+},
+{
+"person": "Jia J",
+"institution": "Fudan University",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-10-18"
+},
+{
+"person": "Liu Y",
+"institution": "the First Affiliated Hospital of Dalian Medical University",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-10-11"
+},
+{
+"person": "Zhang S",
+"institution": "Xi'an Jiaotong University",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-06-01"
+},
+{
+"person": "Li Y",
+"institution": "South China University of Technology",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-03-04"
+},
+{
+"person": "Wang H",
+"institution": "Victoria University",
+"country": "AU",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-07-08"
+},
+{
+"person": "Shoffstall AJ",
+"institution": "Case Western Reserve University",
+"country": "US",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-09-29"
+},
+{
+"person": "Santacruz SR",
+"institution": "University of Texas at Austin",
+"country": "US",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-07-10"
+},
+{
+"person": "Ye ZW",
+"institution": "Tongji Medical College",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-07-10"
+},
+{
+"person": "Wang C",
+"institution": "Beijing Institute of Basic Medical Sciences",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-06-30"
+},
+{
+"person": "Aldayel M",
+"institution": "King Saud University",
+"country": "SA",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-08-10"
+},
+{
+"person": "Shen Y",
+"institution": "The First Affiliated Hospital with Nanjing Medical University",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-09-09"
+},
+{
+"person": "Chung CK",
+"institution": "Seoul National University Medical Research Center",
+"country": "KR",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-04-23"
+},
+{
+"person": "Hochberg LR",
+"institution": "Brown University",
+"country": "US",
+"rule": "A+B",
+"papers": 3,
+"awards": 3,
+"latest": "2026-09-21"
+},
+{
+"person": "Zhu X",
+"institution": "Shanghai Jiao Tong University",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-04-08"
+},
+{
+"person": "Oken B",
+"institution": "Oregon Health & Science University",
+"country": "US",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-04-30"
+},
+{
+"person": "Roy RN",
+"institution": "Universite de Toulouse",
+"country": "FR",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-05-29"
+},
+{
+"person": "Kanoh S",
+"institution": "Graduate School of Engineering and Science",
+"country": "JP",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-05-21"
+},
+{
+"person": "Im CH",
+"institution": "Hanyang University",
+"country": "KR",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-11-03"
+},
+{
+"person": "Anand RS",
+"institution": "Indian Institute of Technology Roorkee",
+"country": "",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-06-18"
+},
+{
+"person": "Liu J",
+"institution": "Harvard University",
+"country": "US",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-10-06"
+},
+{
+"person": "Gong C",
+"institution": "Inner Mongolia University",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-11-26"
+},
+{
+"person": "Wang Y",
+"institution": "Key Laboratory of Solid-State Optoelectronics Information Technology",
+"country": "",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-03-21"
+},
+{
+"person": "De Pauw K",
+"institution": "Vrije Universiteit Brussel",
+"country": "BE",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2024-09-25"
+},
+{
+"person": "Xu M",
+"institution": "Tianjin University",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-05-04"
+},
+{
+"person": "Ahn M",
+"institution": "Handong Global University",
+"country": "KR",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2024-10-28"
+},
+{
+"person": "Jun SC",
+"institution": "Gwangju Institute of Science and Technology",
+"country": "KR",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-11-05"
+},
+{
+"person": "Rahman MH",
+"institution": "University of Wisconsin-Milwaukee",
+"country": "US",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-12-01"
+},
+{
+"person": "Chen H",
+"institution": "Guangxi University",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-05-01"
+},
+{
+"person": "Putrino D",
+"institution": "Icahn School of Medicine at Mount Sinai",
+"country": "US",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-01-20"
+},
+{
+"person": "Shen G",
+"institution": "Beijing Institute of Technology",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-01-02"
+},
+{
+"person": "Thielen J",
+"institution": "Radboud University",
+"country": "NL",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-07-10"
+},
+{
+"person": "Tangermann M",
+"institution": "Radboud University",
+"country": "NL",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-05-09"
+},
+{
+"person": "Shin H",
+"institution": "Kyungpook National University",
+"country": "KR",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-03-20"
+},
+{
+"person": "Luo Z",
+"institution": "Hangzhou Dianzi University",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-03-13"
+},
+{
+"person": "Fernandez E",
+"institution": "University Miguel Hernandez",
+"country": "ES",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-11-23"
+},
+{
+"person": "Chen Z",
+"institution": "Yunnan Normal University",
+"country": "",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-06-25"
+},
+{
+"person": "Kang X",
+"institution": "Fudan University",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-06-08"
+},
+{
+"person": "Jensen W",
+"institution": "Aalborg University",
+"country": "DK",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-06-06"
+},
+{
+"person": "Chen Y",
+"institution": "Beijing Institute of Mechanical Equipment",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-07-30"
+},
+{
+"person": "Rowland NC",
+"institution": "Medical University of South Carolina",
+"country": "US",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-07-28"
+},
+{
+"person": "Meng M",
+"institution": "Hangzhou Dianzi University",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-05-30"
+},
+{
+"person": "Hummel FC",
+"institution": "Ecole Polytechnique Federale de Lausanne (EPFL)",
+"country": "CH",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-08-04"
+},
+{
+"person": "Jongsma KR",
+"institution": "University Medical Center Utrecht",
+"country": "NL",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-10-10"
+},
+{
+"person": "Andersen TL",
+"institution": "University of Southern Denmark",
+"country": "DK",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-08-22"
+},
+{
+"person": "Lin CT",
+"institution": "University of Technology Sydney",
+"country": "AU",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-05-13"
+},
+{
+"person": "Zhang K",
+"institution": "The First Affiliated Hospital of Nanjing Medical University",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-10-27"
+},
+{
+"person": "Nelson AJ",
+"institution": "McMaster University",
+"country": "CA",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-11-17"
+},
+{
+"person": "Chen R",
+"institution": "University Health Network",
+"country": "CA",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-01-17"
+},
+{
+"person": "Faisal AA",
+"institution": "Imperial College London",
+"country": "GB",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-01-23"
+},
+{
+"person": "Yamashiro K",
+"institution": "Niigata University of Health and Welfare",
+"country": "JP",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2025-01-01"
+},
+{
+"person": "Li M",
+"institution": "Beijing University of Technology",
+"country": "CN",
+"rule": "A",
+"papers": 3,
+"awards": 0,
+"latest": "2026-02-06"
+},
+{
+"person": "Quiles-Cucarella E",
+"institution": "Universitat Politecnica de Valencia",
+"country": "ES",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-10-26"
+},
+{
+"person": "Metcalfe B",
+"institution": "University of Bath",
+"country": "GB",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-08-11"
+},
+{
+"person": "Vansteensel MJ",
+"institution": "University Medical Center",
+"country": "NL",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-18"
+},
+{
+"person": "McEwan A",
+"institution": "The University of Sydney",
+"country": "AU",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-11-11"
+},
+{
+"person": "Lei F",
+"institution": "Shaoyang University",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-10-16"
+},
+{
+"person": "Ustinova K",
+"institution": "Central Michigan University",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-04-16"
+},
+{
+"person": "Stavisky SD",
+"institution": "University of California Davis",
+"country": "US",
+"rule": "A+B",
+"papers": 2,
+"awards": 1,
+"latest": "2026-04-15"
+},
+{
+"person": "Djemal R",
+"institution": "University of Sfax",
+"country": "TN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-26"
+},
+{
+"person": "Khizroev S",
+"institution": "University of Miami",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-28"
+},
+{
+"person": "Janssen P",
+"institution": "KU Leuven and the Leuven Brain Institute",
+"country": "BE",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-04-15"
+},
+{
+"person": "Del R Millán J",
+"institution": "The University of Texas at Austin",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-06-10"
+},
+{
+"person": "Lotte F",
+"institution": "Inria Center at the University of Bordeaux",
+"country": "FR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-09-28"
+},
+{
+"person": "Corsi MC",
+"institution": "Sorbonne Universite",
+"country": "FR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-29"
+},
+{
+"person": "Wu J",
+"institution": "Shanghai Medical College",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-09-29"
+},
+{
+"person": "Faccio D",
+"institution": "University of Glasgow",
+"country": "GB",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-04"
+},
+{
+"person": "Lin Y",
+"institution": "Hainan Normal University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-11-09"
+},
+{
+"person": "Guo F",
+"institution": "Indiana University Bloomington",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-11-06"
+},
+{
+"person": "Meng J",
+"institution": "Shanghai Jiao Tong University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-12-29"
+},
+{
+"person": "Chau T",
+"institution": "University of Toronto",
+"country": "CA",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-07-10"
+},
+{
+"person": "Belkacem AN",
+"institution": "United Arab Emirates University",
+"country": "AE",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-08-26"
+},
+{
+"person": "Rubin DB",
+"institution": "Massachusetts General Hospital",
+"country": "US",
+"rule": "A+B",
+"papers": 2,
+"awards": 3,
+"latest": "2026-03-30"
+},
+{
+"person": "Liu G",
+"institution": "Zhengzhou University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-10-12"
+},
+{
+"person": "Xu S",
+"institution": "Fudan University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-22"
+},
+{
+"person": "Solzbacher F",
+"institution": "The University of Utah",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-20"
+},
+{
+"person": "Kim SP",
+"institution": "Ulsan National Institute of Science and Technology (UNIST)",
+"country": "KR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-09-08"
+},
+{
+"person": "Tallent J",
+"institution": "University of Essex",
+"country": "GB",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-06"
+},
+{
+"person": "Wei Q",
+"institution": "Nanchang University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-10-23"
+},
+{
+"person": "Hu J",
+"institution": "Yantai Institute of Science and Technology",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-10-31"
+},
+{
+"person": "Prasad A",
+"institution": "University of Miami",
+"country": "US",
+"rule": "A+B",
+"papers": 2,
+"awards": 3,
+"latest": "2025-05-10"
+},
+{
+"person": "Iossifidis I",
+"institution": "Ruhr West University of Applied Sciences",
+"country": "DE",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-06-04"
+},
+{
+"person": "Abibullaev B",
+"institution": "Nazarbayev University",
+"country": "KZ",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-01-20"
+},
+{
+"person": "Damiano DL",
+"institution": "National Institutes of Health",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-16"
+},
+{
+"person": "Schack T",
+"institution": "Bielefeld University",
+"country": "DE",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-06-02"
+},
+{
+"person": "Fried-Oken M",
+"institution": "Oregon Health & Science University",
+"country": "US",
+"rule": "A+B",
+"papers": 2,
+"awards": 1,
+"latest": "2026-11-23"
+},
+{
+"person": "He H",
+"institution": "Chinese Academy of Sciences",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-11-17"
+},
+{
+"person": "Yuan X",
+"institution": "Harbin Institute of Technology",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-27"
+},
+{
+"person": "Brinjikji W",
+"institution": "Mayo Clinic",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-03"
+},
+{
+"person": "Tedesco A",
+"institution": "University of Naples Federico II",
+"country": "IT",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-08-12"
+},
+{
+"person": "Liu G",
+"institution": "Shandong University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-30"
+},
+{
+"person": "Vansteensel MJ",
+"institution": "University Medical Center Utrecht Brain Center",
+"country": "NL",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-06-01"
+},
+{
+"person": "Yuan P",
+"institution": "The Affiliated Wuxi People's Hospital of Nanjing Medical University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-03"
+},
+{
+"person": "Erdoğan SB",
+"institution": "Acıbadem Mehmet Ali Aydınlar University",
+"country": "TR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-07-14"
+},
+{
+"person": "Wang N",
+"institution": "The Hong Kong Polytechnic University",
+"country": "HK",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-19"
+},
+{
+"person": "Zhang Y",
+"institution": "Central South University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-08-01"
+},
+{
+"person": "Jin L",
+"institution": "Tongji University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-07-13"
+},
+{
+"person": "Brhaish MS",
+"institution": "Hadhramout University",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-09-08"
+},
+{
+"person": "Xu G",
+"institution": "Nanjing Medical University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-10-12"
+},
+{
+"person": "Hu Y",
+"institution": "The University of Hong Kong-Shenzhen Hospital",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-06-01"
+},
+{
+"person": "Mao Y",
+"institution": "The First Affiliated Hospital of Zhejiang Chinese Medical University (Zhejiang Provincial Hospital of Chinese Medicine)",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-06-24"
+},
+{
+"person": "Rekha G",
+"institution": "Koneru Lakshmaiah Education Foundation",
+"country": "IN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-07-16"
+},
+{
+"person": "Kyzyrkanov A",
+"institution": "Astana IT University",
+"country": "KZ",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-01-02"
+},
+{
+"person": "Wang J",
+"institution": "The University of Texas at Austin.",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-09-23"
+},
+{
+"person": "Ganguly K",
+"institution": "University of California San Francisco",
+"country": "US",
+"rule": "A+B",
+"papers": 2,
+"awards": 3,
+"latest": "2026-01-03"
+},
+{
+"person": "Yin E",
+"institution": "Defense Innovation Institute",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-08-21"
+},
+{
+"person": "Wang H",
+"institution": "Southeast University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-07-03"
+},
+{
+"person": "Sun B",
+"institution": "Soochow University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-29"
+},
+{
+"person": "Kim SP",
+"institution": "Ulsan National Institute of Science and Technology",
+"country": "KR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-09-05"
+},
+{
+"person": "Zhang M",
+"institution": "The Affiliated Xuzhou Rehabilitation Hospital of Xuzhou Medical University",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-09-03"
+},
+{
+"person": "Cui W",
+"institution": "Sichuan University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-10-09"
+},
+{
+"person": "Selim S",
+"institution": "Nile University",
+"country": "EG",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-08-29"
+},
+{
+"person": "Marchesotti S",
+"institution": "University of Geneva",
+"country": "CH",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-02-20"
+},
+{
+"person": "De Vico Fallani F",
+"institution": "Sorbonne Universite",
+"country": "FR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-07-25"
+},
+{
+"person": "Cai X",
+"institution": "Aerospace Information Research Institute",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-11"
+},
+{
+"person": "Jung TP",
+"institution": "University of California San Diego",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-11-13"
+},
+{
+"person": "Toschi N",
+"institution": "University of Rome Tor Vergata",
+"country": "IT",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-07-13"
+},
+{
+"person": "Ruan Y",
+"institution": "Nanjing University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-19"
+},
+{
+"person": "O'Leary T",
+"institution": "University of Cambridge",
+"country": "GB",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-17"
+},
+{
+"person": "Zheng C",
+"institution": "Tianjin University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-08-26"
+},
+{
+"person": "Serino A",
+"institution": "University Hospital Lausanne (CHUV)",
+"country": "CH",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-04-17"
+},
+{
+"person": "Li Y",
+"institution": "The First Affiliated Hospital of Nanjing Medical University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-08-29"
+},
+{
+"person": "Gao Z",
+"institution": "Tianjin University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-08-01"
+},
+{
+"person": "Parkkonen L",
+"institution": "Aalto University",
+"country": "FI",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-07-15"
+},
+{
+"person": "Chau T",
+"institution": "Bloorview Research Institute",
+"country": "CA",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-03"
+},
+{
+"person": "Korkmaz OE",
+"institution": "Ataturk University",
+"country": "TR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-11-13"
+},
+{
+"person": "Nambu I",
+"institution": "Nagaoka University of Technology",
+"country": "JP",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-18"
+},
+{
+"person": "Weber DJ",
+"institution": "Carnegie Mellon University",
+"country": "US",
+"rule": "A+B",
+"papers": 2,
+"awards": 2,
+"latest": "2026-09-17"
+},
+{
+"person": "Fang F",
+"institution": "The First Affiliated Hospital of the Naval Medical University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-04-24"
+},
+{
+"person": "Callejas-Cuervo M",
+"institution": "Universidad Pedagogica y Tecnologica de Colombia",
+"country": "CO",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-10-16"
+},
+{
+"person": "Kübler A",
+"institution": "University of Wurzburg",
+"country": "DE",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-02-20"
+},
+{
+"person": "Sheng W",
+"institution": "The First Affiliated Hospital of Xinjiang Medical University",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-07-01"
+},
+{
+"person": "Fry A",
+"institution": "University of Melbourne",
+"country": "AU",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-02-06"
+},
+{
+"person": "Kirton A",
+"institution": "University of Calgary",
+"country": "CA",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-22"
+},
+{
+"person": "Yu Z",
+"institution": "South China University of Technology",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-10"
+},
+{
+"person": "Pan Y",
+"institution": "Tsinghua University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-12"
+},
+{
+"person": "Yao D",
+"institution": "University of Electronic Science and Technology of China",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-24"
+},
+{
+"person": "Lu L",
+"institution": "Peking University Sixth Hospital",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-08-19"
+},
+{
+"person": "Ye C",
+"institution": "Air Force Medical Center of Chinese PLA",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-07-27"
+},
+{
+"person": "Mesgarani N",
+"institution": "Columbia University",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-11"
+},
+{
+"person": "Ding Q",
+"institution": "Southern Medical University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-02"
+},
+{
+"person": "Xu X",
+"institution": "Nanjing University of Posts and Telecommunications",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-06-23"
+},
+{
+"person": "Cao Y",
+"institution": "CAS Key Laboratory of Nano-Bio Interface",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-12-14"
+},
+{
+"person": "Wu W",
+"institution": "Shanghai Jiao Tong University School of Medicine",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-10-28"
+},
+{
+"person": "Liu J",
+"institution": "Shanghai Jiao Tong University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-07-03"
+},
+{
+"person": "Gökrem L",
+"institution": "Tokat Gaziosmanpasa University",
+"country": "TR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-11-08"
+},
+{
+"person": "Li H",
+"institution": "Northwestern Polytechnical University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-12-08"
+},
+{
+"person": "Nakagawa S",
+"institution": "Chiba University",
+"country": "JP",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-08-16"
+},
+{
+"person": "Eid M",
+"institution": "New York University Abu Dhabi",
+"country": "AE",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-09-30"
+},
+{
+"person": "Mrachacz-Kersting N",
+"institution": "Albert-Ludwigs-Universitat Freiburg",
+"country": "DE",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-04-02"
+},
+{
+"person": "Speier W",
+"institution": "University of California Los Angeles",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-10-01"
+},
+{
+"person": "Wang X",
+"institution": "Shanghai Dianji University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-08-03"
+},
+{
+"person": "Vourvopoulos A",
+"institution": "Universidade de Lisboa",
+"country": "PT",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-09"
+},
+{
+"person": "Liu J",
+"institution": "Tiangong University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-12-18"
+},
+{
+"person": "Wang L",
+"institution": "Jilin University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-04-22"
+},
+{
+"person": "Klein E",
+"institution": "University of Washington Seattle",
+"country": "US",
+"rule": "A+B",
+"papers": 2,
+"awards": 2,
+"latest": "2026-05-27"
+},
+{
+"person": "Cichocki A",
+"institution": "Systems Research Institute of Polish Academy of Science",
+"country": "PL",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-06-27"
+},
+{
+"person": "Rong L",
+"institution": "The Third Affiliated Hospital of Sun Yat-sen University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-07"
+},
+{
+"person": "Aricò P",
+"institution": "Sapienza University of Rome",
+"country": "IT",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-25"
+},
+{
+"person": "Xia L",
+"institution": "Capital Normal University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-04-16"
+},
+{
+"person": "Qi H",
+"institution": "Tianjin University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-06-27"
+},
+{
+"person": "M S",
+"institution": "Anna University",
+"country": "IN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-04-05"
+},
+{
+"person": "Hu W",
+"institution": "Huzhou University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-11"
+},
+{
+"person": "Lennon O",
+"institution": "University College Dublin",
+"country": "IE",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-06-30"
+},
+{
+"person": "Luan L",
+"institution": "Rice University",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-09-04"
+},
+{
+"person": "Cichocki A",
+"institution": "Systems Research Institute",
+"country": "PL",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-07-10"
+},
+{
+"person": "Abiri R",
+"institution": "University of Rhode Island",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-07-31"
+},
+{
+"person": "Erfanian A",
+"institution": "Iran University of Science and Technology (IUST)",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-12-23"
+},
+{
+"person": "Sui L",
+"institution": "University of Shanghai for Science and Technology",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-05-13"
+},
+{
+"person": "Castelo-Branco M",
+"institution": "University of Coimbra",
+"country": "PT",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-05-14"
+},
+{
+"person": "Borisova VA",
+"institution": "M.F. Vladimirsky Moscow Regional Research Clinical Institute",
+"country": "RU",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-01-01"
+},
+{
+"person": "John SE",
+"institution": "The University of Melbourne",
+"country": "AU",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-07-09"
+},
+{
+"person": "Li C",
+"institution": "Tsinghua University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-04"
+},
+{
+"person": "Huang G",
+"institution": "Shenzhen University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-07"
+},
+{
+"person": "Zhang P",
+"institution": "Huazhong University of Science and Technology",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-06-03"
+},
+{
+"person": "Lin HB",
+"institution": "Lunghwa University of Science and Technology",
+"country": "TW",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-08-31"
+},
+{
+"person": "Kuang Z",
+"institution": "Changchun University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-08-28"
+},
+{
+"person": "Wang H",
+"institution": "Wuyi University",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-05"
+},
+{
+"person": "Liu J",
+"institution": "Nanchang University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-06-04"
+},
+{
+"person": "Birbaumer N",
+"institution": "Tubingen University",
+"country": "DE",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-12-01"
+},
+{
+"person": "Wang J",
+"institution": "Fudan University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-11-09"
+},
+{
+"person": "Chen Y",
+"institution": "Xi'an Jiaotong University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-09-24"
+},
+{
+"person": "Ni G",
+"institution": "Tianjin University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-12-08"
+},
+{
+"person": "Cai C",
+"institution": "University of Copenhagen",
+"country": "DK",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-07-10"
+},
+{
+"person": "Zafeiriou S",
+"institution": "Imperial College London",
+"country": "GB",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-02-17"
+},
+{
+"person": "Li H",
+"institution": "Tianjin University of Technology",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-01-28"
+},
+{
+"person": "Rocchi L",
+"institution": "University of Cagliari",
+"country": "IT",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-11-09"
+},
+{
+"person": "Son D",
+"institution": "Sungkyunkwan University (SKKU)",
+"country": "KR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-07-04"
+},
+{
+"person": "Wu X",
+"institution": "Beijing Institute of Technology",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-07-14"
+},
+{
+"person": "Bhatnagar V",
+"institution": "Manipal University Jaipur",
+"country": "IN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-06-06"
+},
+{
+"person": "Xu K",
+"institution": "Zhejiang University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-08"
+},
+{
+"person": "Shin JH",
+"institution": "Translational Research Center for Rehabilitation Robots",
+"country": "KR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-01-06"
+},
+{
+"person": "Daliri MR",
+"institution": "Iran University of Science and Technology (IUST)",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-06-09"
+},
+{
+"person": "Gong A",
+"institution": "Chinese People's Armed Police Force Engineering University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-18"
+},
+{
+"person": "Wang W",
+"institution": "University of Chinese Academy of Sciences",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-01-15"
+},
+{
+"person": "Micera S",
+"institution": "EPFL",
+"country": "CH",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-07-31"
+},
+{
+"person": "Fan Z",
+"institution": "Northwestern Polytechnical University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-07-27"
+},
+{
+"person": "Li Z",
+"institution": "The Fifth Affiliated Hospital of Zhengzhou University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-05-12"
+},
+{
+"person": "Zhang J",
+"institution": "Shanghai University of Sport",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-10-06"
+},
+{
+"person": "Hess-Dunning A",
+"institution": "Case Western Reserve University",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-06-26"
+},
+{
+"person": "Liu J",
+"institution": "Dalian University of Technology",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-09-08"
+},
+{
+"person": "Dadarlat MC",
+"institution": "Purdue University",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-27"
+},
+{
+"person": "Li P",
+"institution": "Anhui University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-07-17"
+},
+{
+"person": "Emami A",
+"institution": "California Institute of Technology",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-06-01"
+},
+{
+"person": "Sun F",
+"institution": "Tsinghua University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-08-03"
+},
+{
+"person": "Bi L",
+"institution": "Beijing Institute of Technology",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-10-17"
+},
+{
+"person": "Mattout J",
+"institution": "University Lyon 1",
+"country": "FR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-12-16"
+},
+{
+"person": "Kanold PO",
+"institution": "Johns Hopkins University",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-07-03"
+},
+{
+"person": "Yanagisawa T",
+"institution": "Osaka University.",
+"country": "JP",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-05-20"
+},
+{
+"person": "Aharonson V",
+"institution": "University of Witwatersrand",
+"country": "ZA",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-03-18"
+},
+{
+"person": "Mirtaheri P",
+"institution": "OsloMet-Oslo Metropolitan University",
+"country": "NO",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-05-10"
+},
+{
+"person": "de Araújo JE",
+"institution": "University of Sao Paulo",
+"country": "BR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-10-01"
+},
+{
+"person": "Li L",
+"institution": "Hangzhou Dianzi University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-06-30"
+},
+{
+"person": "Isler Y",
+"institution": "Izmir Katip Celebi University",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-12-17"
+},
+{
+"person": "Wu M",
+"institution": "The Second Hospital of Jilin University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-11-15"
+},
+{
+"person": "Zander TO",
+"institution": "Brandenburg University of Technology Cottbus-Senftenberg",
+"country": "DE",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-10-15"
+},
+{
+"person": "Güçlü B",
+"institution": "Bogazici University",
+"country": "TR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-11-27"
+},
+{
+"person": "Zhang J",
+"institution": "Chinese PLA General Hospital",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-11-19"
+},
+{
+"person": "Yu L",
+"institution": "Nanjing University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-04-14"
+},
+{
+"person": "Liu J",
+"institution": "University of Chinese Academy of Sciences",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-04-19"
+},
+{
+"person": "McGinty VB",
+"institution": "Rutgers University - Newark",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-10-15"
+},
+{
+"person": "Vansteensel MJ",
+"institution": "University Medical Center Utrecht",
+"country": "NL",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-03-30"
+},
+{
+"person": "Semprini M",
+"institution": "Italian Institute of Technology",
+"country": "IT",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-06-30"
+},
+{
+"person": "Heilig M",
+"institution": "Linkoping University",
+"country": "SE",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-10-23"
+},
+{
+"person": "Kung TA",
+"institution": "University of Michigan Ann Arbor",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-11-05"
+},
+{
+"person": "Chen L",
+"institution": "Fudan University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-09-10"
+},
+{
+"person": "Soudani A",
+"institution": "King Saud University",
+"country": "SA",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-12-19"
+},
+{
+"person": "Maleki A",
+"institution": "Semnan University",
+"country": "IR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-08-01"
+},
+{
+"person": "Pal PK",
+"institution": "National Institute of Mental Health and Neuro Sciences (NIMHANS)",
+"country": "IN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-08-21"
+},
+{
+"person": "Huang L",
+"institution": "Nanjing University of Posts and Telecommunications",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-19"
+},
+{
+"person": "Bostock H",
+"institution": "UCL Queen Square Institute of Neurology",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-09-29"
+},
+{
+"person": "Wang M",
+"institution": "Chongqing College of Traditional Chinese Medicine",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-04-04"
+},
+{
+"person": "Oblak D",
+"institution": "University of Calgary",
+"country": "CA",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-09-26"
+},
+{
+"person": "Wang Y",
+"institution": "Zhejiang University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-10-20"
+},
+{
+"person": "Stagg CJ",
+"institution": "University of Oxford",
+"country": "GB",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-04"
+},
+{
+"person": "Lauber B",
+"institution": "University of Fribourg",
+"country": "CH",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-09"
+},
+{
+"person": "Chen X",
+"institution": "The First Affiliated Hospital of Anhui Medical University",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-09"
+},
+{
+"person": "Liu Q",
+"institution": "Dalian University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-04-12"
+},
+{
+"person": "Green RA",
+"institution": "Imperial College London",
+"country": "GB",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-09-23"
+},
+{
+"person": "Shams L",
+"institution": "University of California Los Angeles",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-17"
+},
+{
+"person": "Gai Y",
+"institution": "Saint Louis University",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-04-15"
+},
+{
+"person": "Li T",
+"institution": "Chinese Academy of Medical Sciences & Peking Union Medical College",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-12-11"
+},
+{
+"person": "Zhuo Y",
+"institution": "Chinese Academy of Sciences",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-30"
+},
+{
+"person": "Leng J",
+"institution": "Qilu University of Technology (Shandong Academy of Sciences)",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-03-12"
+},
+{
+"person": "Henderson JM",
+"institution": "Stanford University",
+"country": "US",
+"rule": "A+B",
+"papers": 2,
+"awards": 8,
+"latest": "2025-05-30"
+},
+{
+"person": "Chen JL",
+"institution": "Donghua University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-07-20"
+},
+{
+"person": "Bastos-Filho TF",
+"institution": "Federal University of Espirito Santo (UFES)",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-05-11"
+},
+{
+"person": "Padmanabhan P",
+"institution": "Nanyang Technological University",
+"country": "SG",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-07-21"
+},
+{
+"person": "Vaz JR",
+"institution": "Egas Moniz School of Health & Science",
+"country": "PT",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-10-31"
+},
+{
+"person": "Abadchi JK",
+"institution": "McGill University",
+"country": "CA",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-10-01"
+},
+{
+"person": "Lan Y",
+"institution": "The Second Affiliated Hospital of South China University of Technology (Guangzhou First People's Hospital)",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-11-16"
+},
+{
+"person": "Strauss I",
+"institution": "Tel Aviv Sourasky Medical Center",
+"country": "IL",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-06-27"
+},
+{
+"person": "Zheng L",
+"institution": "Southern Medical University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-27"
+},
+{
+"person": "Bologna M",
+"institution": "Sapienza University of Rome",
+"country": "IT",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-08-19"
+},
+{
+"person": "Li H",
+"institution": "Harbin Institute of Technology",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-11-19"
+},
+{
+"person": "Dehais F",
+"institution": "Institut Superieur de l'Aeronautique et de l'Espace",
+"country": "FR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-05-20"
+},
+{
+"person": "Malliaras GG",
+"institution": "University of Cambridge",
+"country": "GB",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-08-19"
+},
+{
+"person": "Qin X",
+"institution": "Xi'an University of Science and Technology",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-03-09"
+},
+{
+"person": "Stevenson IH",
+"institution": "University of Connecticut",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-04-29"
+},
+{
+"person": "Petrus E",
+"institution": "Uniformed Services University of the Health Sciences",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-09-30"
+},
+{
+"person": "Ansari NN",
+"institution": "Tehran University of Medical Sciences",
+"country": "IR",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-04-29"
+},
+{
+"person": "Chen J",
+"institution": "University of California Los Angeles",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-05-01"
+},
+{
+"person": "Neumann WJ",
+"institution": "Charite-Universitatsmedizin Berlin",
+"country": "DE",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-09-24"
+},
+{
+"person": "Herr HM",
+"institution": "Massachusetts Institute of Technology",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-31"
+},
+{
+"person": "Power K",
+"institution": "Memorial University of Newfoundland",
+"country": "CA",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-12"
+},
+{
+"person": "Beyeler M",
+"institution": "University of California Santa Barbara.",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-07-01"
+},
+{
+"person": "Raspopovic S",
+"institution": "ETH Zurich",
+"country": "CH",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-12-30"
+},
+{
+"person": "Kavehei O",
+"institution": "The University of Sydney",
+"country": "AU",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-06"
+},
+{
+"person": "Yang GY",
+"institution": "Shanghai Jiao Tong University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-10-21"
+},
+{
+"person": "Stabenfeldt SE",
+"institution": "Arizona State University",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-07-08"
+},
+{
+"person": "Wang H",
+"institution": "Shanghai DianJi University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-12-16"
+},
+{
+"person": "Hayashida Y",
+"institution": "Mie University",
+"country": "JP",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-16"
+},
+{
+"person": "Krishnan C",
+"institution": "University of Michigan Ann Arbor",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-09-14"
+},
+{
+"person": "Lei Y",
+"institution": "Texas A&M University",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-05-07"
+},
+{
+"person": "Foffani G",
+"institution": "Hospital Universitario HM Puerta del Sur",
+"country": "ES",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-10-30"
+},
+{
+"person": "Byblow WD",
+"institution": "The University of Auckland",
+"country": "NZ",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-05-30"
+},
+{
+"person": "Fregni F",
+"institution": "Spaulding Rehabilitation Hospital and Massachusetts General Hospital",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-06-05"
+},
+{
+"person": "Rossi S",
+"institution": "University of Siena",
+"country": "IT",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-04-16"
+},
+{
+"person": "Deriu F",
+"institution": "University of Sassari",
+"country": "IT",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-07-01"
+},
+{
+"person": "Kimberley TJ",
+"institution": "MGH Institute of Health Professions",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-02-05"
+},
+{
+"person": "Stanley GB",
+"institution": "Georgia Institute of Technology and Emory University",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-10-15"
+},
+{
+"person": "Vallence AM",
+"institution": "Murdoch University",
+"country": "AU",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-06-10"
+},
+{
+"person": "Entz L",
+"institution": "Semmelweis University",
+"country": "HU",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-10-18"
+},
+{
+"person": "Kojović M",
+"institution": "University Medical Centre Ljubljana",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-09-14"
+},
+{
+"person": "Kaas JH",
+"institution": "Vanderbilt University",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-03-18"
+},
+{
+"person": "van Gerven M",
+"institution": "Radboud University",
+"country": "NL",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-12-15"
+},
+{
+"person": "Atienza M",
+"institution": "Pablo de Olavide University",
+"country": "ES",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-10-16"
+},
+{
+"person": "Knoch D",
+"institution": "University of Bern",
+"country": "",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-11-24"
+},
+{
+"person": "Sugawara K",
+"institution": "Kanagawa University of Human Services",
+"country": "JP",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-04-28"
+},
+{
+"person": "Chen B",
+"institution": "Xi'an Jiaotong University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-04-07"
+},
+{
+"person": "Croarkin PE",
+"institution": "Mayo Clinic",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-28"
+},
+{
+"person": "Menon P",
+"institution": "The University of Sydney",
+"country": "AU",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2026-05-26"
+},
+{
+"person": "Bensmaia SJ",
+"institution": "University of Chicago",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-01-16"
+},
+{
+"person": "Valenza G",
+"institution": "University of Pisa",
+"country": "IT",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-10-06"
+},
+{
+"person": "Long J",
+"institution": "Jinan University",
+"country": "CN",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-07-16"
+},
+{
+"person": "Guesgen HW",
+"institution": "Massey University",
+"country": "NZ",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-11-11"
+},
+{
+"person": "Manganotti P",
+"institution": "University of Trieste",
+"country": "IT",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-05-29"
+},
+{
+"person": "Fregni F",
+"institution": "Spaulding Rehabilitation Hospital",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-10-05"
+},
+{
+"person": "Trinka E",
+"institution": "Christian Doppler University Hospital",
+"country": "AT",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-04-16"
+},
+{
+"person": "Wenderoth N",
+"institution": "ETH Zurich",
+"country": "CH",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-08-27"
+},
+{
+"person": "Yu X",
+"institution": "Massachusetts General Hospital and Harvard Medical School",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-01-21"
+},
+{
+"person": "Neva JL",
+"institution": "Universite de Montreal",
+"country": "CA",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-08-01"
+},
+{
+"person": "Aboodarda SJ",
+"institution": "University of Calgary",
+"country": "CA",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2025-09-01"
+},
+{
+"person": "Akhter MP",
+"institution": "Creighton University",
+"country": "US",
+"rule": "A",
+"papers": 2,
+"awards": 0,
+"latest": "2024-07-28"
+},
+{
+"person": "Jennifer L. Collinger",
+"institution": "UNIVERSITY OF CALIFORNIA LOS ANGELES",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-03-01"
+},
+{
+"person": "Ashley L Feinsinger",
+"institution": "UNIVERSITY OF CALIFORNIA LOS ANGELES",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-03-01"
+},
+{
+"person": "Marc W. Slutzky",
+"institution": "NORTHWESTERN UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-08-25"
+},
+{
+"person": "Tyler  Singer-Clark",
+"institution": "UNIVERSITY OF CALIFORNIA AT DAVIS",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-09-30"
+},
+{
+"person": "JAMES John Stanley NORTON",
+"institution": "ALBANY RESEARCH INSTITUTE, INC.",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2024-08-06"
+},
+{
+"person": "John E Downey",
+"institution": "UNIVERSITY OF CHICAGO",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-08-15"
+},
+{
+"person": "Matthew Tyler Kaufman",
+"institution": "UNIVERSITY OF CHICAGO",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 8,
+"latest": "2023-08-15"
+},
+{
+"person": "Vivek  Athalye",
+"institution": "ALLEN INSTITUTE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2022-07-01"
+},
+{
+"person": "Adam G Rouse",
+"institution": "UNIVERSITY OF KANSAS MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-09-03"
+},
+{
+"person": "Zachary Danziger",
+"institution": "Emory University",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Amol P Yadav",
+"institution": "UNIV OF NORTH CAROLINA CHAPEL HILL",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2023-09-07"
+},
+{
+"person": "Iahn  Cajigas Gonzalez",
+"institution": "UNIVERSITY OF PENNSYLVANIA",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-09-16"
+},
+{
+"person": "Argha  Bandyopadhyay",
+"institution": "NEW YORK UNIVERSITY SCHOOL OF MEDICINE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-05-01"
+},
+{
+"person": "Ralph  Etienne-Cummings",
+"institution": "JOHNS HOPKINS UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 10,
+"latest": "2022-09-30"
+},
+{
+"person": "KEBRETEN F MANAYE",
+"institution": "JOHNS HOPKINS UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 10,
+"latest": "2022-09-30"
+},
+{
+"person": "Evaristus A Nwulia",
+"institution": "JOHNS HOPKINS UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 11,
+"latest": "2022-09-30"
+},
+{
+"person": "Sridevi V. Sarma",
+"institution": "JOHNS HOPKINS UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 20,
+"latest": "2022-09-30"
+},
+{
+"person": "NITISH VYOMESH THAKOR",
+"institution": "JOHNS HOPKINS UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 19,
+"latest": "2022-09-30"
+},
+{
+"person": "Youseph  Yazdi",
+"institution": "JOHNS HOPKINS UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 19,
+"latest": "2022-09-30"
+},
+{
+"person": "Kevin Michael Pitt",
+"institution": "UNIVERSITY OF NEBRASKA LINCOLN",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-12-05"
+},
+{
+"person": "Boyla  Mainsah",
+"institution": "DUKE UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-09-14"
+},
+{
+"person": "Paul  Nuyujukian",
+"institution": "STANFORD UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 8,
+"latest": "2022-07-15"
+},
+{
+"person": "Eddy  Albarran",
+"institution": "COLUMBIA UNIVERSITY HEALTH SCIENCES",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-01-16"
+},
+{
+"person": "Mark Thomas Harnett",
+"institution": "MASSACHUSETTS INSTITUTE OF TECHNOLOGY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2024-07-18"
+},
+{
+"person": "Fernandino LF",
+"institution": "MEDICAL COLLEGE OF WISCONSIN",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2024-04-01"
+},
+{
+"person": "Aaron Paul Batista",
+"institution": "UNIVERSITY OF PITTSBURGH AT PITTSBURGH",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 4,
+"latest": "2022-09-01"
+},
+{
+"person": "Steven M Chase",
+"institution": "UNIVERSITY OF PITTSBURGH AT PITTSBURGH",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 4,
+"latest": "2022-09-01"
+},
+{
+"person": "Byron M. Yu",
+"institution": "UNIVERSITY OF PITTSBURGH AT PITTSBURGH",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 4,
+"latest": "2022-09-01"
+},
+{
+"person": "Jeffrey R Capadona",
+"institution": "LOUIS STOKES CLEVELAND VA MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 5,
+"latest": "2026-07-01"
+},
+{
+"person": "Andrew  Shoffstall",
+"institution": "LOUIS STOKES CLEVELAND VA MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2026-07-01"
+},
+{
+"person": "Anna  Li",
+"institution": "UNIVERSITY OF WASHINGTON",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2024-06-16"
+},
+{
+"person": "Preeya  Khanna",
+"institution": "UNIVERSITY OF CALIFORNIA BERKELEY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2021-09-29"
+},
+{
+"person": "Kaspar  Podgorski",
+"institution": "ALLEN INSTITUTE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2023-09-01"
+},
+{
+"person": "DANIEL  YOSHOR",
+"institution": "UNIVERSITY OF PENNSYLVANIA",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2013-09-01"
+},
+{
+"person": "Shaul  Druckmann",
+"institution": "STANFORD UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 4,
+"latest": "2021-08-02"
+},
+{
+"person": "Chris  Ullrich",
+"institution": "COGNIXION CORPORATION",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-07-20"
+},
+{
+"person": "Su  Liu",
+"institution": "UNIVERSITY OF MIAMI SCHOOL OF MEDICINE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-09-01"
+},
+{
+"person": "Kelsey  Chetnik",
+"institution": "CARNEGIE-MELLON UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-09-01"
+},
+{
+"person": "James McClure Jeanne",
+"institution": "YALE UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2020-03-01"
+},
+{
+"person": "Elise  Denghausen",
+"institution": "BAYLOR COLLEGE OF MEDICINE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2024-12-13"
+},
+{
+"person": "JOHN P SEYMOUR",
+"institution": "UNIVERSITY OF TEXAS HLTH SCI CTR HOUSTON",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2023-02-01"
+},
+{
+"person": "NITIN  TANDON",
+"institution": "UNIVERSITY OF TEXAS HLTH SCI CTR HOUSTON",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2023-02-01"
+},
+{
+"person": "Jack W Judy",
+"institution": "UNIVERSITY OF FLORIDA",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2025-05-01"
+},
+{
+"person": "Michael Nicholas Economo",
+"institution": "BOSTON UNIVERSITY (CHARLES RIVER CAMPUS)",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2022-02-01"
+},
+{
+"person": "Wyeth Daniel Bair",
+"institution": "UNIVERSITY OF WASHINGTON",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-09-15"
+},
+{
+"person": "Anitha  Pasupathy",
+"institution": "UNIVERSITY OF WASHINGTON",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-09-15"
+},
+{
+"person": "David Allenson Borton",
+"institution": "BROWN UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2024-05-01"
+},
+{
+"person": "WILSON  TRUCCOLO",
+"institution": "BROWN UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2024-05-01"
+},
+{
+"person": "Jerry  Tang",
+"institution": "UNIVERSITY OF TEXAS AT AUSTIN",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2024-09-01"
+},
+{
+"person": "David A Boas",
+"institution": "BOSTON UNIVERSITY (CHARLES RIVER CAMPUS)",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-08-15"
+},
+{
+"person": "Xiaojun  Cheng",
+"institution": "BOSTON UNIVERSITY (CHARLES RIVER CAMPUS)",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-08-15"
+},
+{
+"person": "Jawaad Raouf Belkhir",
+"institution": "CARNEGIE-MELLON UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2025-09-04"
+},
+{
+"person": "Lydia Jing Lin",
+"institution": "CALIFORNIA INSTITUTE OF TECHNOLOGY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2025-08-01"
+},
+{
+"person": "Jennifer L. Collinger",
+"institution": "NORTHWESTERN UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-09-18"
+},
+{
+"person": "Nicholas G Hatsopoulos",
+"institution": "NORTHWESTERN UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-09-18"
+},
+{
+"person": "Lee  Miller",
+"institution": "NORTHWESTERN UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-09-18"
+},
+{
+"person": "Wendy M Murray",
+"institution": "NORTHWESTERN UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-09-18"
+},
+{
+"person": "LEIGH R HOCHBERG",
+"institution": "PROVIDENCE VA  MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 5,
+"latest": "2024-04-01"
+},
+{
+"person": "Jennifer L. Collinger",
+"institution": "UNIVERSITY OF CHICAGO",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2022-01-15"
+},
+{
+"person": "Robert A Gaunt",
+"institution": "UNIVERSITY OF CHICAGO",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2022-01-15"
+},
+{
+"person": "Nicholas G Hatsopoulos",
+"institution": "UNIVERSITY OF CHICAGO",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 6,
+"latest": "2023-09-20"
+},
+{
+"person": "Lee  Miller",
+"institution": "UNIVERSITY OF CHICAGO",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2022-01-15"
+},
+{
+"person": "Hunter  Schone",
+"institution": "UNIVERSITY OF PITTSBURGH AT PITTSBURGH",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2024-12-01"
+},
+{
+"person": "Stefan  Radev",
+"institution": "RENSSELAER POLYTECHNIC INSTITUTE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-09-01"
+},
+{
+"person": "Aatmesh  Shrivastava",
+"institution": "NORTHEASTERN UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-09-07"
+},
+{
+"person": "Roozbeh  Kiani",
+"institution": "NEW YORK UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 5,
+"latest": "2025-06-16"
+},
+{
+"person": "Luca  Mazzucato",
+"institution": "NEW YORK UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 5,
+"latest": "2025-06-16"
+},
+{
+"person": "FRANCA  CAMBI",
+"institution": "UNIVERSITY OF PITTSBURGH AT PITTSBURGH",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-06-01"
+},
+{
+"person": "Daniel Luis Gonzales",
+"institution": "VANDERBILT UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-07-01"
+},
+{
+"person": "Lucia Isabel Navarro de Lara",
+"institution": "MASSACHUSETTS GENERAL HOSPITAL",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-04-03"
+},
+{
+"person": "Ikechukwu Emmanuel Ogbonna",
+"institution": "UNIVERSITY OF CALIFORNIA, SAN FRANCISCO",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-09-01"
+},
+{
+"person": "John  Medaglia",
+"institution": "UNIVERSITY OF PENNSYLVANIA",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2021-06-01"
+},
+{
+"person": "Flavia  Vitale",
+"institution": "UNIVERSITY OF PENNSYLVANIA",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2021-06-01"
+},
+{
+"person": "John David Simeral",
+"institution": "PROVIDENCE VA  MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2022-07-01"
+},
+{
+"person": "Aaron Paul Batista",
+"institution": "CARNEGIE-MELLON UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-04-15"
+},
+{
+"person": "Steven M Chase",
+"institution": "CARNEGIE-MELLON UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-04-15"
+},
+{
+"person": "William Richard Stauffer",
+"institution": "CARNEGIE-MELLON UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-04-15"
+},
+{
+"person": "Vivek Jay Srinivasan",
+"institution": "UNIVERSITY OF CALIFORNIA AT DAVIS",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2022-06-20"
+},
+{
+"person": "Isabella  Rischall",
+"institution": "NEW YORK UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2025-09-01"
+},
+{
+"person": "ADAM R FERGUSON",
+"institution": "VETERANS AFFAIRS MED CTR SAN FRANCISCO",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2016-12-01"
+},
+{
+"person": "Joni D Wallis",
+"institution": "UNIVERSITY OF CALIFORNIA BERKELEY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2024-09-21"
+},
+{
+"person": "Mark M Churchland",
+"institution": "COLUMBIA UNIVERSITY HEALTH SCIENCES",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2024-07-01"
+},
+{
+"person": "Rifqi Oklano Affan",
+"institution": "BETH ISRAEL DEACONESS MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2022-09-15"
+},
+{
+"person": "MAROM  BIKSON",
+"institution": "CITY COLLEGE OF NEW YORK",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-07-24"
+},
+{
+"person": "Jodi Lynn Camberg",
+"institution": "UNIVERSITY OF RHODE ISLAND",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2025-08-01"
+},
+{
+"person": "Kunal  Mankodiya",
+"institution": "UNIVERSITY OF RHODE ISLAND",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2025-08-01"
+},
+{
+"person": "Lynda A. R. Stein",
+"institution": "UNIVERSITY OF RHODE ISLAND",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2025-08-01"
+},
+{
+"person": "WOUNJHANG  PARK",
+"institution": "UNIVERSITY OF COLORADO",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-05-01"
+},
+{
+"person": "Michael Everest Xie",
+"institution": "JOHNS HOPKINS UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2024-09-01"
+},
+{
+"person": "Taylor Blaine Wise",
+"institution": "YALE UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2022-09-15"
+},
+{
+"person": "Samuel David McDougle",
+"institution": "YALE UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2024-12-01"
+},
+{
+"person": "Caroline  Niziolek",
+"institution": "YALE UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2024-12-01"
+},
+{
+"person": "Benjamin  Parrell",
+"institution": "YALE UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2024-12-01"
+},
+{
+"person": "JORDAN A TAYLOR",
+"institution": "YALE UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2024-12-01"
+},
+{
+"person": "Callum F Ross",
+"institution": "UNIVERSITY OF CHICAGO",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-09-20"
+},
+{
+"person": "Britton Alan Sauerbrei",
+"institution": "CASE WESTERN RESERVE UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-06-01"
+},
+{
+"person": "Felix  Deku",
+"institution": "UNIVERSITY OF OREGON",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2024-08-01"
+},
+{
+"person": "Zhe Sage Chen",
+"institution": "NEW YORK UNIVERSITY SCHOOL OF MEDICINE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 5,
+"latest": "2024-09-05"
+},
+{
+"person": "Michael M Halassa",
+"institution": "NEW YORK UNIVERSITY SCHOOL OF MEDICINE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2024-09-05"
+},
+{
+"person": "Kauê Machado Costa",
+"institution": "UNIVERSITY OF ALABAMA AT BIRMINGHAM",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-03-15"
+},
+{
+"person": "Nuria  Vendrell Llopis",
+"institution": "UNIVERSITY OF ALABAMA AT BIRMINGHAM",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-03-15"
+},
+{
+"person": "Robert Crooks Froemke",
+"institution": "NEW YORK UNIVERSITY SCHOOL OF MEDICINE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 4,
+"latest": "2026-09-01"
+},
+{
+"person": "Mario A Svirsky",
+"institution": "NEW YORK UNIVERSITY SCHOOL OF MEDICINE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2012-12-02"
+},
+{
+"person": "Shawn  Willett",
+"institution": "UNIVERSITY OF PITTSBURGH AT PITTSBURGH",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 4,
+"latest": "2025-09-15"
+},
+{
+"person": "Vikram  Gadagkar",
+"institution": "GORDON RESEARCH CONFERENCES",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-06-04"
+},
+{
+"person": "Emily L Graczyk",
+"institution": "CASE WESTERN RESERVE UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2025-08-01"
+},
+{
+"person": "Seyedabdollah  Mirbozorgi",
+"institution": "UNIVERSITY OF ALABAMA AT BIRMINGHAM",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2025-09-01"
+},
+{
+"person": "Lucas  Williamson",
+"institution": "EMORY UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2025-08-01"
+},
+{
+"person": "Humza N Zubair",
+"institution": "UNIVERSITY OF CALIFORNIA LOS ANGELES",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2025-09-01"
+},
+{
+"person": "MARK J SCHNITZER",
+"institution": "STANFORD UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2021-09-25"
+},
+{
+"person": "IVAN  SOLTESZ",
+"institution": "STANFORD UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2021-09-25"
+},
+{
+"person": "Joshua Paul Aronson",
+"institution": "MASSACHUSETTS GENERAL HOSPITAL",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2022-07-20"
+},
+{
+"person": "Ilknur  Ay",
+"institution": "MASSACHUSETTS GENERAL HOSPITAL",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2022-07-20"
+},
+{
+"person": "GIORGIO  BONMASSAR",
+"institution": "MASSACHUSETTS GENERAL HOSPITAL",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2022-07-20"
+},
+{
+"person": "Noah  Steinberg",
+"institution": "GEORGETOWN UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2023-07-01"
+},
+{
+"person": "Matthew Frederick Glasser",
+"institution": "WASHINGTON UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-06-01"
+},
+{
+"person": "DAVID C VAN ESSEN",
+"institution": "WASHINGTON UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-06-01"
+},
+{
+"person": "Yajie  Liang",
+"institution": "UNIVERSITY OF MARYLAND BALTIMORE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2026-05-15"
+},
+{
+"person": "James D Weiland",
+"institution": "UNIVERSITY OF MICHIGAN AT ANN ARBOR",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2021-07-01"
+},
+{
+"person": "Robert F. Kirsch",
+"institution": "CASE WESTERN RESERVE UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "1999-07-01"
+},
+{
+"person": "KAREN G HIRSCH",
+"institution": "STANFORD UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2022-07-08"
+},
+{
+"person": "HOLLY K TABOR",
+"institution": "STANFORD UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2022-07-08"
+},
+{
+"person": "Kristina  Simonyan",
+"institution": "MASSACHUSETTS EYE AND EAR INFIRMARY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2021-09-01"
+},
+{
+"person": "Jonathan Chau-Yan Kao",
+"institution": "UNIVERSITY OF CALIFORNIA LOS ANGELES",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2021-05-01"
+},
+{
+"person": "Chen  Yang",
+"institution": "BOSTON UNIVERSITY (CHARLES RIVER CAMPUS)",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2025-07-05"
+},
+{
+"person": "Samuel Ross Nason-Tomaszewski",
+"institution": "EMORY UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2023-06-01"
+},
+{
+"person": "Adam Lewis Smoulder",
+"institution": "BOSTON UNIVERSITY MEDICAL CAMPUS",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2025-12-01"
+},
+{
+"person": "Tingyi  Liu",
+"institution": "UNIVERSITY OF MASSACHUSETTS AMHERST",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2023-08-01"
+},
+{
+"person": "Scott Warren Linderman",
+"institution": "STANFORD UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 4,
+"latest": "2022-07-15"
+},
+{
+"person": "William L. Gross",
+"institution": "MEDICAL COLLEGE OF WISCONSIN",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2023-05-05"
+},
+{
+"person": "Steve I Perlmutter",
+"institution": "UNIVERSITY OF WASHINGTON",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2021-08-15"
+},
+{
+"person": "Vasileios N Christopoulos",
+"institution": "UNIVERSITY OF CALIFORNIA RIVERSIDE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2024-09-01"
+},
+{
+"person": "Elena  Kokkoni",
+"institution": "UNIVERSITY OF CALIFORNIA RIVERSIDE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2024-09-01"
+},
+{
+"person": "Hairong  Qi",
+"institution": "UNIVERSITY OF TENNESSEE KNOXVILLE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2022-02-15"
+},
+{
+"person": "J Liberty S Hamilton",
+"institution": "UNIVERSITY OF TEXAS AT AUSTIN",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2020-12-01"
+},
+{
+"person": "Maya  Henry",
+"institution": "UNIVERSITY OF TEXAS AT AUSTIN",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2020-12-01"
+},
+{
+"person": "Robert Mark Richardson",
+"institution": "MASSACHUSETTS GENERAL HOSPITAL",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2023-06-15"
+},
+{
+"person": "Ahad  Behboodi",
+"institution": "UNIVERSITY OF NEBRASKA OMAHA",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2025-07-09"
+},
+{
+"person": "Chris  Baker",
+"institution": "NATIONAL INSTITUTE OF MENTAL HEALTH",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": null
+},
+{
+"person": "NATHANIEL P WILLIAMS",
+"institution": "UNIVERSITY OF PITTSBURGH AT PITTSBURGH",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2023-06-01"
+},
+{
+"person": "David Allenson Borton",
+"institution": "PROVIDENCE VA  MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2018-11-01"
+},
+{
+"person": "Aaron Paul Batista",
+"institution": "NORTHEASTERN UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2020-08-15"
+},
+{
+"person": "Dagmar  Sternad",
+"institution": "NORTHEASTERN UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2020-08-15"
+},
+{
+"person": "Joshua I Glaser",
+"institution": "NORTHWESTERN UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2020-12-01"
+},
+{
+"person": "Chandramouli  Chandrasekaran",
+"institution": "BOSTON UNIVERSITY MEDICAL CAMPUS",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2021-09-01"
+},
+{
+"person": "JENNIFER I LUEBKE",
+"institution": "BOSTON UNIVERSITY MEDICAL CAMPUS",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2021-09-01"
+},
+{
+"person": "Eric Kenji Lee",
+"institution": "BOSTON UNIVERSITY (CHARLES RIVER CAMPUS)",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2024-01-01"
+},
+{
+"person": "Shadi  Dayeh",
+"institution": "UNIVERSITY OF CALIFORNIA, SAN DIEGO",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2021-09-01"
+},
+{
+"person": "ABIDEMI BOLU AJIBOYE",
+"institution": "LOUIS STOKES CLEVELAND VA MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2025-10-01"
+},
+{
+"person": "Jing  Wang",
+"institution": "NEW YORK UNIVERSITY SCHOOL OF MEDICINE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2021-09-22"
+},
+{
+"person": "Allison Hess Dunning",
+"institution": "LOUIS STOKES CLEVELAND VA MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2022-11-01"
+},
+{
+"person": "Bevil  Conway",
+"institution": "NATIONAL EYE INSTITUTE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Nicolas Franciscus Ramsey",
+"institution": "JOHNS HOPKINS UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2020-09-15"
+},
+{
+"person": "Cohen LG",
+"institution": "NATIONAL INSTITUTE OF NEUROLOGICAL DISORDERS AND STROKE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": null
+},
+{
+"person": "Gilles  Pinault",
+"institution": "LOUIS STOKES CLEVELAND VA MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2015-01-01"
+},
+{
+"person": "RONALD J TRIOLO",
+"institution": "LOUIS STOKES CLEVELAND VA MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2015-01-01"
+},
+{
+"person": "Azadeh  Yazdan Shahmorad",
+"institution": "UNIVERSITY OF WASHINGTON",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 4,
+"latest": "2021-08-15"
+},
+{
+"person": "Robert F. Kirsch",
+"institution": "LOUIS STOKES CLEVELAND VA MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 3,
+"latest": "2022-07-01"
+},
+{
+"person": "Sara  Goering",
+"institution": "UNIVERSITY OF WASHINGTON",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2022-07-01"
+},
+{
+"person": "Thomas J Oxley",
+"institution": "CARNEGIE-MELLON UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2021-08-15"
+},
+{
+"person": "David Francis Putrino",
+"institution": "CARNEGIE-MELLON UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2021-08-15"
+},
+{
+"person": "Alan Joseph Emanuel",
+"institution": "EMORY UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2020-12-01"
+},
+{
+"person": "Ignacio  Saez",
+"institution": "ICAHN SCHOOL OF MEDICINE AT MOUNT SINAI",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2021-09-01"
+},
+{
+"person": "Manuel  Gomez-Ramirez",
+"institution": "UNIVERSITY OF ROCHESTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2021-07-01"
+},
+{
+"person": "Carlos  Zarate",
+"institution": "NATIONAL INSTITUTE OF MENTAL HEALTH",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Trevor Supan McPherson",
+"institution": "UNIVERSITY OF CALIFORNIA, SAN DIEGO",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2023-08-26"
+},
+{
+"person": "Hendrik  Santosa",
+"institution": "UNIVERSITY OF PITTSBURGH AT PITTSBURGH",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2023-08-15"
+},
+{
+"person": "Philip J Horner",
+"institution": "METHODIST HOSPITAL RESEARCH INSTITUTE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2025-03-01"
+},
+{
+"person": "David J Lin",
+"institution": "PROVIDENCE VA  MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2022-09-01"
+},
+{
+"person": "KATYA J HILL",
+"institution": "PRENTKE ROMICH COMPANY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2022-05-01"
+},
+{
+"person": "JANE E HUGGINS",
+"institution": "PRENTKE ROMICH COMPANY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2022-05-01"
+},
+{
+"person": "Shawn  Malcomson",
+"institution": "PRENTKE ROMICH COMPANY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2022-05-01"
+},
+{
+"person": "Brian  Litt",
+"institution": "UNIVERSITY OF PENNSYLVANIA",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2020-09-30"
+},
+{
+"person": "Maureen L. Mulvihill",
+"institution": "ACTUATED MEDICAL, INC.",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2022-09-05"
+},
+{
+"person": "Xiaopeng  Zhao",
+"institution": "UNIVERSITY OF TENNESSEE KNOXVILLE",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2022-02-15"
+},
+{
+"person": "Lucas Y. Tian",
+"institution": "ROCKEFELLER UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2023-09-16"
+},
+{
+"person": "Michael A Jensen",
+"institution": "MAYO CLINIC ROCHESTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2024-09-01"
+},
+{
+"person": "Xing  Chen",
+"institution": "UNIVERSITY OF PITTSBURGH AT PITTSBURGH",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2024-09-30"
+},
+{
+"person": "Peter David Zuk",
+"institution": "HARVARD MEDICAL SCHOOL",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2021-11-01"
+},
+{
+"person": "Spencer  Smith",
+"institution": "UNIVERSITY OF TEXAS AT AUSTIN",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": "2022-07-01"
+},
+{
+"person": "Christopher Kenji Brenden",
+"institution": "UNIVERSITY OF ILLINOIS AT URBANA-CHAMPAIGN",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2022-12-13"
+},
+{
+"person": "Kristofer E. Bouchard",
+"institution": "UNIVERSITY OF CALIF-LAWRENC BERKELEY LAB",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2020-08-01"
+},
+{
+"person": "Brandon Michael Ruszala",
+"institution": "UNIVERSITY OF ROCHESTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2022-07-01"
+},
+{
+"person": "TIRIN  MOORE",
+"institution": "STANFORD UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2020-09-30"
+},
+{
+"person": "Joni D Wallis",
+"institution": "STANFORD UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2020-09-30"
+},
+{
+"person": "Spencer  Kellis",
+"institution": "BLACKROCK MICROSYSTEMS",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2023-09-15"
+},
+{
+"person": "Francesco V Tenore",
+"institution": "JOHNS HOPKINS UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2023-06-01"
+},
+{
+"person": "Brenna  Argall",
+"institution": "REHABILITATION INSTITUTE OF CHICAGO D/B/A SHIRLEY RYAN ABILITYLAB",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2018-09-01"
+},
+{
+"person": "Hui  Fang",
+"institution": "DUKE UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2021-09-27"
+},
+{
+"person": "Jonathan  Viventi",
+"institution": "DUKE UNIVERSITY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2021-09-27"
+},
+{
+"person": "HODA  AMANI HAMEDANI",
+"institution": "LOUIS STOKES CLEVELAND VA MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2024-07-01"
+},
+{
+"person": "ABIDEMI BOLU AJIBOYE",
+"institution": "CLEVELAND CLINIC LERNER COM-CWRU",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2020-07-01"
+},
+{
+"person": "Dawn Marie Taylor",
+"institution": "CLEVELAND CLINIC LERNER COM-CWRU",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2020-07-01"
+},
+{
+"person": "MARC F SCHMIDT",
+"institution": "GORDON RESEARCH CONFERENCES",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2024-03-01"
+},
+{
+"person": "Deblina  Sarkar",
+"institution": "MASSACHUSETTS INSTITUTE OF TECHNOLOGY",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2022-09-01"
+},
+{
+"person": "Jodi ANN Brangaccio",
+"institution": "STRATTON VETERANS ADMIN MEDICAL CENTER",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": "2023-07-01"
+},
+{
+"person": "Xiao Fu",
+"institution": "University of Minnesota-Twin Cities",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Courtnie Paschall",
+"institution": "IN VIRTUALIS LLC",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 2,
+"latest": null
+},
+{
+"person": "Matthew Golub",
+"institution": "University of Washington",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Chang Nam",
+"institution": "North Carolina Agricultural & Technical State University",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Amir Alimohammad",
+"institution": "San Diego State University Foundation",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Guangyu Xu",
+"institution": "University of Massachusetts Amherst",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Tao Zhou",
+"institution": "Pennsylvania State Univ University Park",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Chang Nam",
+"institution": "Northern Illinois University",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Ido Davidesco",
+"institution": "Boston College",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Hui Fang",
+"institution": "Dartmouth College",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Corey Bohil",
+"institution": "Lawrence Technological University",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Charles Anderson",
+"institution": "Colorado State University",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Chang Nam",
+"institution": "North Carolina State University",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Vincent Leung",
+"institution": "Baylor University",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Arto Nurmikko",
+"institution": "Brown University",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Huiliang Wang",
+"institution": "University of Texas at Austin",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Hamed Rahmani",
+"institution": "New York University",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Siddharth Joshi",
+"institution": "University of Notre Dame",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Rajit Manohar",
+"institution": "Yale University",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Sahil Shah",
+"institution": "University of Maryland, College Park",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Chengzhi Shi",
+"institution": "Regents of the University of Michigan - Ann Arbor",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+},
+{
+"person": "Kirill Kiselyov",
+"institution": "University of Pittsburgh",
+"country": "US",
+"rule": "B",
+"papers": 0,
+"awards": 1,
+"latest": null
+}
+]

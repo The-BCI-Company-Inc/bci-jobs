@@ -1,0 +1,583 @@
+[
+{
+"id": "G001",
+"kind": "postdoc",
+"institution": "Northwestern University",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G002",
+"kind": "postdoc",
+"institution": "Hong Kong Polytechnic University",
+"country": "HK",
+"relevance": "strict"
+},
+{
+"id": "G003",
+"kind": "postdoc",
+"institution": "University of Michigan",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G004",
+"kind": "postdoc",
+"institution": "University of Hong Kong",
+"country": "HK",
+"relevance": "broad"
+},
+{
+"id": "G005",
+"kind": "postdoc",
+"institution": "University of Birmingham",
+"country": "GB",
+"relevance": "strict"
+},
+{
+"id": "G006",
+"kind": "postdoc",
+"institution": "Harvard University",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G007",
+"kind": "postdoc",
+"institution": "Texas A&M University",
+"country": "US",
+"relevance": "broad"
+},
+{
+"id": "G008",
+"kind": "postdoc",
+"institution": "University of Oxford",
+"country": "GB",
+"relevance": "broad"
+},
+{
+"id": "G009",
+"kind": "postdoc",
+"institution": "CNRS / NeuroPSI",
+"country": "FR",
+"relevance": "strict"
+},
+{
+"id": "G010",
+"kind": "postdoc",
+"institution": "Boston University",
+"country": "US",
+"relevance": "broad"
+},
+{
+"id": "G011",
+"kind": "phd",
+"institution": "University of Houston",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G012",
+"kind": "phd",
+"institution": "University of Glasgow",
+"country": "GB",
+"relevance": "strict"
+},
+{
+"id": "G013",
+"kind": "phd",
+"institution": "Ulster University",
+"country": "GB",
+"relevance": "strict"
+},
+{
+"id": "G014",
+"kind": "phd",
+"institution": "KAIST",
+"country": "KR",
+"relevance": "broad"
+},
+{
+"id": "G015",
+"kind": "phd",
+"institution": "University of Southampton",
+"country": "GB",
+"relevance": "strict"
+},
+{
+"id": "G016",
+"kind": "phd",
+"institution": "UC Santa Barbara",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G017",
+"kind": "postdoc",
+"institution": "Hanyang University",
+"country": "KR",
+"relevance": "strict"
+},
+{
+"id": "G018",
+"kind": "phd",
+"institution": "Hanyang University",
+"country": "KR",
+"relevance": "strict"
+},
+{
+"id": "G019",
+"kind": "postdoc",
+"institution": "UCSF",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G020",
+"kind": "postdoc",
+"institution": "Chinese Institute for Brain Research, Beijing",
+"country": "CN",
+"relevance": "strict"
+},
+{
+"id": "G021",
+"kind": "postdoc",
+"institution": "University of Granada",
+"country": "ES",
+"relevance": "strict"
+},
+{
+"id": "G022",
+"kind": "postdoc",
+"institution": "Rice University",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G023",
+"kind": "postdoc",
+"institution": "Cedars-Sinai",
+"country": "US",
+"relevance": "broad"
+},
+{
+"id": "G024",
+"kind": "postdoc",
+"institution": "UNC Chapel Hill / NC State",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G025",
+"kind": "phd",
+"institution": "HEPIA, HES-SO Geneva / University of Geneva",
+"country": "CH",
+"relevance": "strict"
+},
+{
+"id": "G026",
+"kind": "postdoc",
+"institution": "Leibniz Institute for Resilience Research (LIR), Mainz",
+"country": "DE",
+"relevance": "broad"
+},
+{
+"id": "G027",
+"kind": "postdoc",
+"institution": "University of Southern Denmark (SDU)",
+"country": "DK",
+"relevance": "broad"
+},
+{
+"id": "G028",
+"kind": "phd",
+"institution": "ESPCI Paris / Inserm (Physics for Medicine)",
+"country": "FR",
+"relevance": "strict"
+},
+{
+"id": "G029",
+"kind": "postdoc",
+"institution": "CEA / LETI / CLINATEC",
+"country": "FR",
+"relevance": "strict"
+},
+{
+"id": "G030",
+"kind": "postdoc",
+"institution": "CEA / CLINATEC",
+"country": "FR",
+"relevance": "strict"
+},
+{
+"id": "G031",
+"kind": "postdoc",
+"institution": "Radboud University (Donders)",
+"country": "NL",
+"relevance": "strict"
+},
+{
+"id": "G032",
+"kind": "faculty",
+"institution": "Institute of Psychology, Chinese Academy of Sciences",
+"country": "CN",
+"relevance": "strict"
+},
+{
+"id": "G033",
+"kind": "postdoc",
+"institution": "Institute of Psychology, Chinese Academy of Sciences",
+"country": "CN",
+"relevance": "strict"
+},
+{
+"id": "G034",
+"kind": "postdoc",
+"institution": "Shenzhen Institutes of Advanced Technology, CAS",
+"country": "CN",
+"relevance": "strict"
+},
+{
+"id": "G035",
+"kind": "postdoc",
+"institution": "CEBSIT, Chinese Academy of Sciences (Shanghai)",
+"country": "CN",
+"relevance": "broad"
+},
+{
+"id": "G036",
+"kind": "phd",
+"institution": "South China University of Technology",
+"country": "CN",
+"relevance": "strict"
+},
+{
+"id": "G037",
+"kind": "faculty",
+"institution": "Bengbu Medical University",
+"country": "CN",
+"relevance": "strict"
+},
+{
+"id": "G038",
+"kind": "postdoc",
+"institution": "Peking University",
+"country": "CN",
+"relevance": "broad"
+},
+{
+"id": "G039",
+"kind": "postdoc",
+"institution": "AIST (National Institute of Advanced Industrial Science and Technology), Tsukuba",
+"country": "JP",
+"relevance": "broad"
+},
+{
+"id": "G040",
+"kind": "postdoc",
+"institution": "ATR (Advanced Telecommunications Research Institute)",
+"country": "JP",
+"relevance": "broad"
+},
+{
+"id": "G041",
+"kind": "postdoc",
+"institution": "DGIST",
+"country": "KR",
+"relevance": "strict"
+},
+{
+"id": "G042",
+"kind": "postdoc",
+"institution": "KAIST",
+"country": "KR",
+"relevance": "strict"
+},
+{
+"id": "G043",
+"kind": "postdoc",
+"institution": "Seoul National University",
+"country": "KR",
+"relevance": "strict"
+},
+{
+"id": "G044",
+"kind": "postdoc",
+"institution": "Kyungpook National University",
+"country": "KR",
+"relevance": "broad"
+},
+{
+"id": "G045",
+"kind": "phd",
+"institution": "Universidad Miguel Hernandez de Elche",
+"country": "ES",
+"relevance": "strict"
+},
+{
+"id": "G046",
+"kind": "faculty",
+"institution": "Technical University of Munich",
+"country": "DE",
+"relevance": "strict"
+},
+{
+"id": "G047",
+"kind": "faculty",
+"institution": "Ben-Gurion University of the Negev",
+"country": "IL",
+"relevance": "broad"
+},
+{
+"id": "G048",
+"kind": "faculty",
+"institution": "University of Utah",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G049",
+"kind": "faculty",
+"institution": "Boston University",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G050",
+"kind": "faculty",
+"institution": "UNC Chapel Hill",
+"country": "US",
+"relevance": "broad"
+},
+{
+"id": "G051",
+"kind": "faculty",
+"institution": "Hong Kong Polytechnic University",
+"country": "HK",
+"relevance": "strict"
+},
+{
+"id": "G052",
+"kind": "faculty",
+"institution": "Hong Kong Polytechnic University",
+"country": "HK",
+"relevance": "broad"
+},
+{
+"id": "G053",
+"kind": "staff",
+"institution": "Stanford University",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G054",
+"kind": "staff",
+"institution": "Mass General Brigham / BrainGate",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G055",
+"kind": "phd",
+"institution": "University of Padua",
+"country": "IT",
+"relevance": "broad"
+},
+{
+"id": "G056",
+"kind": "phd",
+"institution": "Mississippi State University",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G057",
+"kind": "phd",
+"institution": "Bogazici University",
+"country": "TR",
+"relevance": "strict"
+},
+{
+"id": "G058",
+"kind": "phd",
+"institution": "University of Central Florida",
+"country": "US",
+"relevance": "broad"
+},
+{
+"id": "G059",
+"kind": "phd",
+"institution": "University of Rhode Island",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G060",
+"kind": "postdoc",
+"institution": "International Center for Primate Brain Research (CEBSIT, CAS), Shanghai",
+"country": "CN",
+"relevance": "broad"
+},
+{
+"id": "G061",
+"kind": "postdoc",
+"institution": "Graz University of Technology",
+"country": "AT",
+"relevance": "strict"
+},
+{
+"id": "G062",
+"kind": "postdoc",
+"institution": "University of Pittsburgh",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G063",
+"kind": "faculty",
+"institution": "Shenzhen University of Advanced Technology",
+"country": "CN",
+"relevance": "strict"
+},
+{
+"id": "G064",
+"kind": "postdoc",
+"institution": "University of Pittsburgh",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G065",
+"kind": "postdoc",
+"institution": "Hong Kong Polytechnic University",
+"country": "HK",
+"relevance": "strict"
+},
+{
+"id": "G066",
+"kind": "postdoc",
+"institution": "Shenzhen Institutes of Advanced Technology, CAS",
+"country": "CN",
+"relevance": "strict"
+},
+{
+"id": "G067",
+"kind": "postdoc",
+"institution": "University of Oklahoma",
+"country": "US",
+"relevance": "broad"
+},
+{
+"id": "G068",
+"kind": "postdoc",
+"institution": "University of Pittsburgh",
+"country": "US",
+"relevance": "broad"
+},
+{
+"id": "G069",
+"kind": "postdoc",
+"institution": "Charles University Prague",
+"country": "CZ",
+"relevance": "strict"
+},
+{
+"id": "G070",
+"kind": "postdoc",
+"institution": "Technion",
+"country": "IL",
+"relevance": "strict"
+},
+{
+"id": "G071",
+"kind": "postdoc",
+"institution": "UT Southwestern Medical Center",
+"country": "US",
+"relevance": "broad"
+},
+{
+"id": "G072",
+"kind": "postdoc",
+"institution": "University of Tuebingen",
+"country": "DE",
+"relevance": "broad"
+},
+{
+"id": "G073",
+"kind": "postdoc",
+"institution": "University of Goettingen",
+"country": "DE",
+"relevance": "broad"
+},
+{
+"id": "G074",
+"kind": "postdoc",
+"institution": "Inria / University of Strasbourg",
+"country": "FR",
+"relevance": "broad"
+},
+{
+"id": "G075",
+"kind": "staff",
+"institution": "University of Essex",
+"country": "GB",
+"relevance": "broad"
+},
+{
+"id": "G076",
+"kind": "postdoc",
+"institution": "Dartmouth College",
+"country": "US",
+"relevance": "broad"
+},
+{
+"id": "G077",
+"kind": "faculty",
+"institution": "University of Texas at Austin",
+"country": "US",
+"relevance": "broad"
+},
+{
+"id": "G078",
+"kind": "staff",
+"institution": "UC Davis",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G079",
+"kind": "staff",
+"institution": "UC San Francisco",
+"country": "US",
+"relevance": "broad"
+},
+{
+"id": "G080",
+"kind": "staff",
+"institution": "Carnegie Mellon University",
+"country": "US",
+"relevance": "strict"
+},
+{
+"id": "G081",
+"kind": "postdoc",
+"institution": "UC San Francisco / HHMI Janelia",
+"country": "US",
+"relevance": "broad"
+},
+{
+"id": "G082",
+"kind": "faculty",
+"institution": "Radboud University",
+"country": "NL",
+"relevance": "broad"
+},
+{
+"id": "G083",
+"kind": "faculty",
+"institution": "Chinese Institute for Brain Research Beijing",
+"country": "CN",
+"relevance": "broad"
+}
+]

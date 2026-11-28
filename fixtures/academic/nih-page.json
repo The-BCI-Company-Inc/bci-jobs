@@ -1,0 +1,33 @@
+{
+ "meta": {
+  "total": 19
+ },
+ "results": [
+  {
+   "organization": {
+    "org_name": "CITY COLLEGE OF NEW YORK"
+   },
+   "principal_investigators": [
+    {
+     "first_name": "MAROM",
+     "last_name": "BIKSON",
+     "full_name": "MAROM  BIKSON"
+    }
+   ],
+   "project_start_date": "2026-07-24T00:00:00"
+  },
+  {
+   "organization": {
+    "org_name": "UNIVERSITY OF CALIFORNIA AT DAVIS"
+   },
+   "principal_investigators": [
+    {
+     "first_name": "David",
+     "last_name": "Brandman",
+     "full_name": "David M. Brandman"
+    }
+   ],
+   "project_start_date": "2026-09-02T00:00:00"
+  }
+ ]
+}

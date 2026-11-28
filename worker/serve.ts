@@ -47,6 +47,7 @@ async function snapshotResponse(env: ServeEnvironment): Promise<Response> {
 const DATASET_ROUTES: Readonly<Record<string, { key: string; type: string }>> = {
   [DATASET_PATHS.roles]: { key: DATASET_KEYS.roles, type: "application/json" },
   [DATASET_PATHS.events]: { key: DATASET_KEYS.events, type: "application/x-ndjson" },
+  [DATASET_PATHS.labs]: { key: DATASET_KEYS.labs, type: "text/csv" },
 };
 
 function openDataHeaders(type: string): Record<string, string> {

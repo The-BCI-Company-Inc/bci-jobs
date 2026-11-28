@@ -130,14 +130,14 @@ Each step: the problem, what makes it done (commands in backticks), and the path
 
 The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academic/` (its `PLAN.md` steps 3 to 19, `judged.md`, `tables/NUMBERS.md`, canvas https://claude.ai/artifact/7nHfKHr6C4cuxURecHrUQw). AC<n> is the study's step n; its steps 1 and 2 (the numbers and the collection rules) are done there. Decisions by the owner: scheduled web search on a free Exa account (the key is a Worker secret, `EXA_API_KEY`, set by the lead), the lab door may send from weekly@bci.jobs, a free OpenAlex key under a bci.inc address (`OPENALEX_KEY`, set by the lead), and no model reads list posts (the study's step 18 is not built). Defaults stand: lab pages weekly, the door has an address and no link from the site, 3 posts an hour per address and 10 a day per domain, a role that does not look like BCI work is held and not listed, outreach drafted and never sent. An academic role is `kind: academic` in the table, filterable on the site, through the same door and the same conduct rules. Recorded fixtures stand in for live reads in every test.
 
-- [ ] 34. AC3. Shadow capture: every candidate channel is read once a day, and nothing is published
+- [x] 34. AC3. Shadow capture: every candidate channel is read once a day, and nothing is published
   - Problem: lead time was measured on 3 openings seen in two channels; a target needs a measure that grows by itself, and the earlier the daily read starts the sooner the audit has pairs. Reads: Job Bank feed (1 request), UC Recruit Atom (10), comp-neuro month page (1), eeglablist index (1), jobs.ac.uk sitemap (1), AcademicTransfer sitemap (1, crawl-delay 10), Workday tenants (10): about 25 requests a day, through the same conduct rules.
   - Done when: `pnpm exec vitest run tests/academic/shadow.test.ts`
   - Scope: `worker/shadow.ts`, `worker/migrations/`, `worker/schedule.ts`, `worker/index.ts`
-- [ ] 35. AC4. The lab registry is open data and refreshes weekly
+- [x] 35. AC4. The lab registry is open data and refreshes weekly
   - Problem: a lab admitted by papers or grants is the academic counterpart of an admitted company (595 labs at 321 institutions in the study: 380 by papers alone, 218 by NIH awards alone, 22 both). Without a weekly refresh it is a one-off. Sources: Europe PMC and NIH RePORTER and NSF Awards need no key; OpenAlex only with the key.
   - Done when: `pnpm exec vitest run tests/academic/registry.test.ts`
-  - Scope: `worker/registry.ts`, `worker/migrations/`, `data/labs.csv`, `src/core/registry.ts`
+  - Scope: `worker/registry.ts`, `worker/schedule.ts`, `worker/index.ts`, `data/labs.json`, `data/registry-sources.json`, `src/core/registry.ts`
 - [ ] 36. AC5. An academic role has its own fields, and the admission rule is written and tested
   - Problem: academic openings need kind (postdoc, PhD place, faculty, staff, research engineer, facility), deadline, lab, and how to apply. Admission: every research role at an admitted lab; at any other institution a role needs strict BCI words in its title or at least three in its text (the keyword rule alone is right on 25% of the comp-neuro threads it flags). The company side does not change.
   - Done when: `pnpm exec vitest run tests/academic/admission.test.ts`
@@ -182,7 +182,7 @@ The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academi
   - Problem: a launch with no academic roles is the empty board the study is meant to avoid.
   - Done when: `node workshop/check-launch-academic.ts`
   - Scope: `workshop/check-launch-academic.ts`
-- [ ] 47. AC16. Walked as a visitor and as a lab, desktop and phone
+- [x] 47. AC16. Walked as a visitor and as a lab, desktop and phone
   - Problem: green checks say the parts work, not that the whole is something a person would use.
   - Done when: `node workshop/check-walked-live.ts`
   - Scope: `docs/pictures/academic/`

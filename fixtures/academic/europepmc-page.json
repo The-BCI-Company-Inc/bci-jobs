@@ -1,0 +1,110 @@
+{
+ "hitCount": 488,
+ "nextCursorMark": "AoIIQOfLjSg1Njk2NTI1Ng==",
+ "resultList": {
+  "result": [
+   {
+    "title": "Low-amplitude intracortical microstimulation produces short-latency modulation throughout the cortical reach-to-grasp network.",
+    "abstractText": "<h4>Objective</h4>Intracortical microstimulation (ICMS) can be used to deliver information to the cortex from a bidirectional brain-machine interface (BMI), thereby improving control of neuroprosthetic devices. Primary somatosensory cortex (S1) is a common choice for delivering information, but S1-ICMS can transsynaptically affect neurons in distant cortical regions such as primary motor cortex (M",
+    "firstPublicationDate": "2026-11-12",
+    "authorList": {
+     "author": [
+      {
+       "fullName": "Ruszala BM",
+       "firstName": "Brandon M",
+       "lastName": "Ruszala",
+       "authorAffiliationDetailsList": {
+        "authorAffiliation": [
+         {
+          "affiliation": "Department of Biomedical Engineering, University of Rochester, 204 Robert B. Goergen Hall, P.O. Box 270168, Rochester, New York, 14627, United States."
+         }
+        ]
+       }
+      },
+      {
+       "fullName": "Schieber MH",
+       "firstName": "Marc H",
+       "lastName": "Schieber",
+       "authorAffiliationDetailsList": {
+        "authorAffiliation": [
+         {
+          "affiliation": "Department of Neurology, University of Rochester, 601 Elmwood Avenue, Box 673, Rochester, New York, 14642, United States."
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "title": "Language-related task-fMRI patterns and restorative online brain-computer interfaces in post-stroke aphasia: a protocol for a systematic review with voxel-based meta-analysis and narrative synthesis.",
+    "abstractText": "<h4>Background</h4>Post-stroke aphasia (PSA) can restrict everyday communication, social participation and access to rehabilitation. Functional magnetic resonance imaging (fMRI) during language tasks (task-fMRI) identifies group-level regional activation patterns across distributed language networks, whereas restorative online brain-computer interfaces (BCIs) adjust feedback or training progressio",
+    "firstPublicationDate": "2026-11-11",
+    "authorList": {
+     "author": [
+      {
+       "fullName": "Shu B",
+       "firstName": "Bin",
+       "lastName": "Shu",
+       "authorAffiliationDetailsList": {
+        "authorAffiliation": [
+         {
+          "affiliation": "Zhejiang Chinese Medical University, Hangzhou, China."
+         }
+        ]
+       }
+      },
+      {
+       "fullName": "Zeng M",
+       "firstName": "Ming",
+       "lastName": "Zeng",
+       "authorAffiliationDetailsList": {
+        "authorAffiliation": [
+         {
+          "affiliation": "Department of Rehabilitation Medicine, The Second Affiliated Hospital of Jiaxing University, Jiaxing, China."
+         },
+         {
+          "affiliation": "Department of Rehabilitation Medicine, Tongren Hospital, Shanghai Jiao Tong University School of Medicine, Shanghai, China."
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "title": "Spectral envelopes of facial movements predict intention, cortical representations, and neural prosthetic control.",
+    "abstractText": "Animals use coordinated facial movements to sample the environment, ingest nutrients, and communicate. Rodents produce rhythmic facial movements during spontaneous behavior and cognitive tasks. Measuring these movements precisely and linking them to neural activity remains challenging. We introduce face-rhythm, an unsupervised pipeline that combines markerless point-tracking, spectral analysis, an",
+    "firstPublicationDate": "2026-11-16",
+    "authorList": {
+     "author": [
+      {
+       "fullName": "Hakim R",
+       "firstName": "Richard",
+       "lastName": "Hakim",
+       "authorAffiliationDetailsList": {
+        "authorAffiliation": [
+         {
+          "affiliation": "Department of Neurobiology, Howard Hughes Medical Institute, Harvard Medical School, Boston, MA 02115, USA; Kempner Institute for the Study of Natural and Artificial Intelligence, Harvard University, Boston, MA 02134, USA; Department of Molecular and Cellular Biology, Harvard University, Cambridge, MA 02138, USA. Electronic address:"
+         }
+        ]
+       }
+      },
+      {
+       "fullName": "Sabatini BL",
+       "firstName": "Bernardo L",
+       "lastName": "Sabatini",
+       "authorAffiliationDetailsList": {
+        "authorAffiliation": [
+         {
+          "affiliation": "Department of Neurobiology, Howard Hughes Medical Institute, Harvard Medical School, Boston, MA 02115, USA; Kempner Institute for the Study of Natural and Artificial Intelligence, Harvard University, Boston, MA 02134, USA. Electronic address:"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

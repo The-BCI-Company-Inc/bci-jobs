@@ -1,5 +1,8 @@
 import catalogueFile from "../data/organisations.json";
 import shadowChannelsFile from "../data/shadow-channels.json";
+import labsFile from "../data/labs.json";
+import registrySourcesFile from "../data/registry-sources.json";
+import { parseLabs, parseRegistrySources } from "../src/core/registry.ts";
 import { parseChannels } from "../src/core/shadow.ts";
 import { parseCatalogue, parseDocumentedApis } from "../src/core/catalogue.ts";
 import { vendorOrigin } from "./adapters/vendor-hosts.ts";
@@ -13,7 +16,8 @@ import { isBucket, storeFromBucket } from "./object-store.ts";
 import { isEmailSender, isLimiter } from "./outgoing.ts";
 import { buildDatasets } from "./datasets.ts";
 import { runWatchdog } from "./watchdog.ts";
-import { DATASET_CRON, DIGEST_CRON, SHADOW_CRON, WATCHDOG_CRON } from "./schedule.ts";
+import { DATASET_CRON, DIGEST_CRON, REGISTRY_CRON, SHADOW_CRON, WATCHDOG_CRON } from "./schedule.ts";
+import { runRegistry } from "./registry.ts";
 import { runShadow, sha256Hex } from "./shadow.ts";
 import { makeClient, postRequest } from "./runtime.ts";
 import { recordVisit } from "./analytics.ts";
@@ -60,6 +64,13 @@ export default {
     if (controller.cron === SHADOW_CRON) {
       const { db, store } = serveEnvironment(env);
       context.waitUntil(runShadow({ db, store, channels: parseChannels(shadowChannelsFile), makeClient: () => makeClient(new Set()), hash: sha256Hex }, at));
+      return;
+    }
+    if (controller.cron === REGISTRY_CRON) {
+      const { db, store } = serveEnvironment(env);
+      const sources = parseRegistrySources(registrySourcesFile);
+      const hosts = new Set([sources.europePmc, sources.nih, sources.nsf].map((source) => new URL(source.url).host));
+      context.waitUntil(runRegistry({ db, store, sources, seed: parseLabs(labsFile), makeClient: () => makeClient(hosts) }, at));
       return;
     }
     if (controller.cron === WATCHDOG_CRON) {

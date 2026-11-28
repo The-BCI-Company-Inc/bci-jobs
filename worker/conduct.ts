@@ -131,7 +131,12 @@ export interface TransportResponse {
   text(): Promise<string>;
 }
 
-export type Transport = (url: string, headers: Readonly<Record<string, string>>) => Promise<TransportResponse>;
+export interface RequestInit {
+  readonly method: "POST";
+  readonly body: string;
+}
+
+export type Transport = (url: string, headers: Readonly<Record<string, string>>, init?: RequestInit) => Promise<TransportResponse>;
 
 export type Outcome =
   | { readonly kind: "ok"; readonly status: number; readonly body: string; readonly etag: string | null }
@@ -161,9 +166,9 @@ export class PoliteClient {
     this.transport = transport;
   }
 
-  private async request(url: string, extra: Readonly<Record<string, string>>, extraGapMilliseconds: number): Promise<TransportResponse> {
+  private async request(url: string, extra: Readonly<Record<string, string>>, extraGapMilliseconds: number, init?: RequestInit): Promise<TransportResponse> {
     await this.pacer.wait(new URL(url).host, extraGapMilliseconds);
-    return this.transport(url, { "User-Agent": USER_AGENT, Accept: "*/*", ...extra });
+    return this.transport(url, { "User-Agent": USER_AGENT, Accept: "*/*", ...extra }, init);
   }
 
   private robotsFor(origin: string): Promise<RobotsAnswer> {
@@ -184,6 +189,14 @@ export class PoliteClient {
   }
 
   async get(url: string, headers: Readonly<Record<string, string>> = {}): Promise<Outcome> {
+    return this.send(url, headers);
+  }
+
+  async post(url: string, json: string, headers: Readonly<Record<string, string>> = {}): Promise<Outcome> {
+    return this.send(url, { "Content-Type": "application/json", ...headers }, { method: "POST", body: json });
+  }
+
+  private async send(url: string, headers: Readonly<Record<string, string>>, init?: RequestInit): Promise<Outcome> {
     const target = new URL(url);
     const stoppedStatus = this.stoppedHosts.get(target.host);
     if (stoppedStatus !== undefined) {
@@ -200,7 +213,7 @@ export class PoliteClient {
     }
     let response: TransportResponse;
     try {
-      response = await this.request(url, headers, answer.rules.crawlDelaySeconds * 1000);
+      response = await this.request(url, headers, answer.rules.crawlDelaySeconds * 1000, init);
     } catch (error) {
       return { kind: "error", message: error instanceof Error ? error.message : String(error) };
     }

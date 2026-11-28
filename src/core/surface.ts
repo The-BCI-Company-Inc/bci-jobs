@@ -6,7 +6,7 @@ import { LIST_DESCRIPTION, LIST_TITLE, MAINTAINER_ADDRESS, MAINTAINER_NAME, SITE
 
 export const DATASET_LICENSE = "CC BY 4.0";
 export const DATASET_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
-export const DATASET_PATHS = { roles: "/data/roles.json", events: "/data/events.jsonl", license: "/data/LICENSE.txt" } as const;
+export const DATASET_PATHS = { roles: "/data/roles.json", events: "/data/events.jsonl", labs: "/data/labs.csv", license: "/data/LICENSE.txt" } as const;
 
 export function roleJsonPath(slug: string): string {
   return `/role/${slug}.json`;
@@ -102,6 +102,7 @@ export function llmsText(): string {
     "",
     `- [Roles, open and recently closed, with full text](${absoluteUrl(DATASET_PATHS.roles)}): rebuilt nightly`,
     `- [Events, one JSON line each](${absoluteUrl(DATASET_PATHS.events)}): when each role was first seen, changed, closed or reopened`,
+    `- [Labs](${absoluteUrl(DATASET_PATHS.labs)}): research groups in brain-computer interfaces, found from published papers and public grants, refreshed weekly`,
     `- [Licence](${absoluteUrl(DATASET_PATHS.license)}): ${DATASET_LICENSE}`,
     "",
     "## Notes",

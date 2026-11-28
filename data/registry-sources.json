@@ -1,0 +1,20 @@
+{
+ "europePmc": {
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+  "query": "(\"brain-computer interface\" OR \"brain-machine interface\" OR \"brain computer interface\" OR \"brain machine interface\" OR intracortical OR neuroprosthesis OR neuroprosthetic) AND FIRST_PDATE:[{since} TO {until}]",
+  "pageSize": 1000,
+  "maxPages": 10
+ },
+ "nih": {
+  "url": "https://api.reporter.nih.gov/v2/projects/search",
+  "query": "\"brain-computer interface\" \"brain-machine interface\" intracortical neuroprosthesis",
+  "pageSize": 500,
+  "maxPages": 6
+ },
+ "nsf": {
+  "url": "https://api.nsf.gov/services/v1/awards.json",
+  "query": "\"brain-computer interface\"",
+  "pageSize": 25,
+  "maxPages": 8
+ }
+}
