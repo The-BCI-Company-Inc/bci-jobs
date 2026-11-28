@@ -13,7 +13,7 @@ import {
   type Fields,
 } from "./door.ts";
 import { type Organisation, type RoleDocument, type TextBasis } from "./organisation.ts";
-import { NOT_STATED, type Block, type ListedRole, type ModalityBasis, type Role } from "./role.ts";
+import { NOT_STATED, POSITIONS, isPosition, type Block, type ListedRole, type ModalityBasis, type Position, type Role, type RoleKind } from "./role.ts";
 
 export const MAX_BLOCKS = 400;
 
@@ -72,8 +72,31 @@ function parseModalityBasis(fields: Fields, where: string): ModalityBasis {
   throw new DoorError(`${where}.modalityBasis`, 'expected "title", "organisation" or "none"');
 }
 
+function parseKind(fields: Fields, where: string): RoleKind {
+  const value = textOrNullField(fields, "kind", where) ?? "company";
+  if (value === "company" || value === "academic") {
+    return value;
+  }
+  throw new DoorError(`${where}.kind`, 'expected "company" or "academic"');
+}
+
+function parsePosition(fields: Fields, kind: RoleKind, where: string): Position | null {
+  const value = textOrNullField(fields, "position", where);
+  if (value === null) {
+    return null;
+  }
+  if (kind !== "academic") {
+    throw new DoorError(`${where}.position`, "only an academic role has a position");
+  }
+  if (!isPosition(value)) {
+    throw new DoorError(`${where}.position`, `expected one of ${POSITIONS.join(", ")}`);
+  }
+  return value;
+}
+
 export function parseRole(raw: unknown, where: string): Role {
   const fields = asFields(raw, where);
+  const kind = parseKind(fields, where);
   return {
     id: textField(fields, "id", where),
     slug: parseSlug(fields, where),
@@ -95,6 +118,9 @@ export function parseRole(raw: unknown, where: string): Role {
     applyUrl: parseApplyUrl(fields, where),
     description: parseDescription(fields, where),
     drawn: flagField(fields, "drawn", where),
+    kind,
+    position: parsePosition(fields, kind, where),
+    deadline: dateOrNullField(fields, "deadline", where),
   };
 }
 

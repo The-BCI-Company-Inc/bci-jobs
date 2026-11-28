@@ -90,7 +90,10 @@
       "foundAt": "ashbyhq.com",
       "applyUrl": "https://example.com/jobs/epia-neuro-junior-quality-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-002",
@@ -114,7 +117,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/max-connectivity-neurotech-implant-electronics-systems-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-003",
@@ -181,7 +187,10 @@
           "text": "A 12-week term starting in January."
         }
       ],
-      "drawn": true
+      "drawn": true,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-004",
@@ -205,7 +214,10 @@
       "foundAt": "ashbyhq.com",
       "applyUrl": "https://example.com/jobs/merge-labs-computational-imaging-and-signal-processing-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-005",
@@ -229,7 +241,10 @@
       "foundAt": "ashbyhq.com",
       "applyUrl": "https://example.com/jobs/merge-labs-scientist-histology",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-006",
@@ -253,7 +268,10 @@
       "foundAt": "greenhouse.io",
       "applyUrl": "https://example.com/jobs/neuralink-manufacturing-technician-surgery-consumables",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-007",
@@ -277,7 +295,10 @@
       "foundAt": null,
       "applyUrl": "https://example.com/jobs/carnegie-mellon-university-postdoctoral-researcher-intracortical-speech-decoding",
       "description": null,
-      "drawn": true
+      "drawn": true,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-008",
@@ -301,7 +322,10 @@
       "foundAt": "greenhouse.io",
       "applyUrl": "https://example.com/jobs/neuralink-study-director",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-009",
@@ -326,7 +350,10 @@
       "foundAt": "greenhouse.io",
       "applyUrl": "https://example.com/jobs/neuralink-associate-general-counsel-product",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-010",
@@ -350,7 +377,10 @@
       "foundAt": "personio.com",
       "applyUrl": "https://example.com/jobs/inbrain-neuroelectronics-senior-project-manager-sci-ci",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-011",
@@ -374,7 +404,10 @@
       "foundAt": "ashbyhq.com",
       "applyUrl": "https://example.com/jobs/merge-labs-research-associate-expression-cell-bio",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-012",
@@ -398,7 +431,10 @@
       "foundAt": "personio.com",
       "applyUrl": "https://example.com/jobs/inbrain-neuroelectronics-project-manager-testing-reliability",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-013",
@@ -422,7 +458,10 @@
       "foundAt": "personio.com",
       "applyUrl": "https://example.com/jobs/inbrain-neuroelectronics-test-automation-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-014",
@@ -446,7 +485,10 @@
       "foundAt": null,
       "applyUrl": "https://example.com/jobs/eth-zurich-phd-position-non-invasive-motor-decoding",
       "description": null,
-      "drawn": true
+      "drawn": true,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-015",
@@ -477,7 +519,10 @@
           "text": "The role suits someone finishing a degree in engineering, neuroscience or a close field, who is careful with detail and glad to learn on the job."
         }
       ],
-      "drawn": true
+      "drawn": true,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-016",
@@ -501,7 +546,10 @@
       "foundAt": "greenhouse.io",
       "applyUrl": "https://example.com/jobs/neuralink-equipment-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-017",
@@ -525,7 +573,10 @@
       "foundAt": "greenhouse.io",
       "applyUrl": "https://example.com/jobs/neuralink-mri-technologist",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-018",
@@ -549,7 +600,10 @@
       "foundAt": "greenhouse.io",
       "applyUrl": "https://example.com/jobs/neuralink-process-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-019",
@@ -573,7 +627,10 @@
       "foundAt": "personio.com",
       "applyUrl": "https://example.com/jobs/inbrain-neuroelectronics-key-account-manager",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-020",
@@ -597,7 +654,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/echo-neurotechnologies-product-manager",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-021",
@@ -621,7 +681,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/synchron-mechanical-implant-principal-packaging-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-022",
@@ -645,7 +708,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/echo-neurotechnologies-senior-r-d-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-023",
@@ -669,7 +735,10 @@
       "foundAt": "personio.com",
       "applyUrl": "https://example.com/jobs/inbrain-neuroelectronics-senior-data-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-024",
@@ -712,7 +781,10 @@
           ]
         }
       ],
-      "drawn": true
+      "drawn": true,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-025",
@@ -736,7 +808,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/synchron-asic-design-development-director",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-026",
@@ -760,7 +835,10 @@
       "foundAt": "ashbyhq.com",
       "applyUrl": "https://example.com/jobs/merge-labs-facilities-operations-associate",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-027",
@@ -784,7 +862,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/synchron-manufacturing-technician-lead-assembly",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-028",
@@ -808,7 +889,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/synchron-mechanical-engineer-adv-neural-interface",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-029",
@@ -832,7 +916,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/echo-neurotechnologies-founding-recruiter",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-030",
@@ -856,7 +943,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/synchron-mechanical-engineering-manager-advanced-medical-devices",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-031",
@@ -880,7 +970,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/synchron-microfabrication-engineering-manager",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-032",
@@ -904,7 +997,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/orbit-senior-software-engineer-generalist",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-033",
@@ -928,7 +1024,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/orbit-senior-iot-software-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-034",
@@ -952,7 +1051,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/orbit-senior-embedded-software-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-035",
@@ -976,7 +1078,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/orbit-senior-desktop-software-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-036",
@@ -1000,7 +1105,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/orbit-senior-cloud-backend-software-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-037",
@@ -1024,7 +1132,10 @@
       "foundAt": "ashbyhq.com",
       "applyUrl": "https://example.com/jobs/merge-labs-automation-and-agentic-science-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-038",
@@ -1048,7 +1159,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/subsense-electrical-engineer-hardware",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-039",
@@ -1072,7 +1186,10 @@
       "foundAt": "ashbyhq.com",
       "applyUrl": "https://example.com/jobs/merge-labs-research-associate-in-vitro-molecular-neurotechnology",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-040",
@@ -1096,7 +1213,10 @@
       "foundAt": "ashbyhq.com",
       "applyUrl": "https://example.com/jobs/merge-labs-research-associate-in-vivo-molecular-neurotechnology",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-041",
@@ -1120,7 +1240,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/synchron-senior-r-d-engineer-rf-implant-power",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-042",
@@ -1144,7 +1267,10 @@
       "foundAt": "greenhouse.io",
       "applyUrl": "https://example.com/jobs/neuralink-recruiting-coordinator-part-time",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-043",
@@ -1169,7 +1295,10 @@
       "foundAt": "greenhouse.io",
       "applyUrl": "https://example.com/jobs/neuralink-designer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-044",
@@ -1193,7 +1322,10 @@
       "foundAt": "greenhouse.io",
       "applyUrl": "https://example.com/jobs/neuralink-veterinary-technician",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-045",
@@ -1217,7 +1349,10 @@
       "foundAt": "greenhouse.io",
       "applyUrl": "https://example.com/jobs/neuralink-physical-design-and-verification-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-046",
@@ -1241,7 +1376,10 @@
       "foundAt": "greenhouse.io",
       "applyUrl": "https://example.com/jobs/neuralink-mechanical-design-engineer",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-047",
@@ -1265,7 +1403,10 @@
       "foundAt": "personio.com",
       "applyUrl": "https://example.com/jobs/inbrain-neuroelectronics-software-product-manager",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-048",
@@ -1287,7 +1428,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/kandu-neurolutions-territory-manager-seattle",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-049",
@@ -1311,7 +1455,10 @@
       "foundAt": "ashbyhq.com",
       "applyUrl": "https://example.com/jobs/merge-labs-scientist-non-viral-gene-delivery",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-050",
@@ -1335,7 +1482,10 @@
       "foundAt": "ashbyhq.com",
       "applyUrl": "https://example.com/jobs/merge-labs-research-associate-expression-biochemistry",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-051",
@@ -1359,7 +1509,10 @@
       "foundAt": "ashbyhq.com",
       "applyUrl": "https://example.com/jobs/epia-neuro-senior-technical-recruiter",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-052",
@@ -1383,7 +1536,10 @@
       "foundAt": "ashbyhq.com",
       "applyUrl": "https://example.com/jobs/epia-neuro-senior-data-scientist",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-053",
@@ -1407,7 +1563,10 @@
       "foundAt": "ashbyhq.com",
       "applyUrl": "https://example.com/jobs/epia-neuro-firmware-engineer-ii",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-054",
@@ -1431,7 +1590,10 @@
       "foundAt": "greenhouse.io",
       "applyUrl": "https://example.com/jobs/neuralink-manufacturing-material-coordinator",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-055",
@@ -1455,7 +1617,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/echo-neurotechnologies-director-clinical-operations",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-056",
@@ -1477,7 +1642,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/kandu-neurolutions-territory-manager-tampa",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-057",
@@ -1499,7 +1667,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/kandu-neurolutions-territory-manager-st-louis",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-058",
@@ -1521,7 +1692,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/kandu-neurolutions-territory-manager-san-francisco",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-059",
@@ -1543,7 +1717,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/kandu-neurolutions-territory-manager-san-diego",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-060",
@@ -1565,7 +1742,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/kandu-neurolutions-territory-manager-minneapolis",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-061",
@@ -1587,7 +1767,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/kandu-neurolutions-territory-manager-cleveland",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-062",
@@ -1609,7 +1792,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/kandu-neurolutions-territory-manager-boston",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-063",
@@ -1631,7 +1817,10 @@
       "foundAt": "neurotechx.org",
       "applyUrl": "https://example.com/jobs/kandu-neurolutions-field-clinical-specialist-pt-washington-dc-baltimore-md-client-success",
       "description": null,
-      "drawn": false
+      "drawn": false,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     },
     {
       "id": "fx-064",
@@ -1655,7 +1844,10 @@
       "foundAt": null,
       "applyUrl": "https://example.com/jobs/eth-zurich-research-engineer-neural-decoding",
       "description": null,
-      "drawn": true
+      "drawn": true,
+      "kind": "company",
+      "position": null,
+      "deadline": null
     }
   ]
 }

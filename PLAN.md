@@ -138,7 +138,7 @@ The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academi
   - Problem: a lab admitted by papers or grants is the academic counterpart of an admitted company (595 labs at 321 institutions in the study: 380 by papers alone, 218 by NIH awards alone, 22 both). Without a weekly refresh it is a one-off. Sources: Europe PMC and NIH RePORTER and NSF Awards need no key; OpenAlex only with the key.
   - Done when: `pnpm exec vitest run tests/academic/registry.test.ts`
   - Scope: `worker/registry.ts`, `worker/schedule.ts`, `worker/index.ts`, `data/labs.json`, `data/registry-sources.json`, `src/core/registry.ts`
-- [ ] 36. AC5. An academic role has its own fields, and the admission rule is written and tested
+- [x] 36. AC5. An academic role has its own fields, and the admission rule is written and tested
   - Problem: academic openings need kind (postdoc, PhD place, faculty, staff, research engineer, facility), deadline, lab, and how to apply. Admission: every research role at an admitted lab; at any other institution a role needs strict BCI words in its title or at least three in its text (the keyword rule alone is right on 25% of the comp-neuro threads it flags). The company side does not change.
   - Done when: `pnpm exec vitest run tests/academic/admission.test.ts`
   - Scope: `src/core/role.ts`, `src/core/relevance.ts`, `src/core/academic.ts`, `src/core/parse.ts`, `fixtures/academic/`

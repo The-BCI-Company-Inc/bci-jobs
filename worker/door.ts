@@ -101,7 +101,7 @@ export function roleFromPosting(posting: Posting, sight: Sight): Role {
   const modality = tags.modality !== NOT_STATED ? { label: tags.modality, basis: "title" as const } : organisation.modality !== null ? { label: organisation.modality, basis: "organisation" as const } : { label: NOT_STATED, basis: "none" as const };
   const today = now.slice(0, 10);
   const posted = posting.postedOn === null || posting.postedOn > today ? null : posting.postedOn;
-  const candidate = {
+  const candidate: Omit<Role, "updatedAt"> = {
     id: roleId(organisation, posting.sourceId),
     slug: existing?.slug ?? newSlug(organisation, title, posting.sourceId, sight.takenSlugs),
     title,
@@ -121,6 +121,9 @@ export function roleFromPosting(posting: Posting, sight: Sight): Role {
     applyUrl,
     description,
     drawn: false,
+    kind: "company",
+    position: null,
+    deadline: null,
   };
   const unchanged = existing !== undefined && shown(existing) === shown(candidate) && existing.closedOn === null;
   return { ...candidate, updatedAt: unchanged ? existing.updatedAt : now };

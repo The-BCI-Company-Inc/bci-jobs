@@ -62,6 +62,7 @@ export interface JobPosting {
   readonly title: string;
   readonly description: string;
   readonly datePosted: string;
+  readonly validThrough?: string;
   readonly hiringOrganization: { readonly "@type": "Organization"; readonly name: string };
   readonly directApply: false;
   readonly jobLocation?: readonly { readonly "@type": "Place"; readonly address: PostalAddress }[];
@@ -83,6 +84,7 @@ export function jobPosting(role: Role): JobPosting | null {
     title: role.title,
     description: descriptionHtml(role.description),
     datePosted: role.listedOn,
+    ...(role.deadline === null ? {} : { validThrough: role.deadline }),
     hiringOrganization: { "@type": "Organization", name: role.employer },
     directApply: false,
     ...(where.kind === "places"

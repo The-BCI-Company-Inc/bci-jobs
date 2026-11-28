@@ -27,6 +27,9 @@ function role(over: Partial<Role>): Role {
     applyUrl: "https://example.com/jobs/x",
     description: [],
     drawn: false,
+    kind: "company",
+    position: null,
+    deadline: null,
     ...over,
   };
 }

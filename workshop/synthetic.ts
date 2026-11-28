@@ -49,6 +49,9 @@ export function syntheticRoles(count: number): Role[] {
       applyUrl: `https://example.com/jobs/${slug}`,
       description: [],
       drawn: true,
+      kind: "company",
+      position: null,
+      deadline: null,
     };
   });
 }

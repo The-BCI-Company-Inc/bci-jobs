@@ -38,6 +38,9 @@ function role(over: Partial<Role> = {}): Role {
       { kind: "list", items: ["- first", "second | third"] },
     ],
     drawn: false,
+    kind: "company",
+    position: null,
+    deadline: null,
     ...over,
   };
 }

@@ -28,6 +28,9 @@ function role(over: Partial<Role>): Role {
       { kind: "list", items: ["Python", "C++"] },
     ],
     drawn: false,
+    kind: "company",
+    position: null,
+    deadline: null,
     ...over,
   };
 }

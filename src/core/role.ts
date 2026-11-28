@@ -3,6 +3,16 @@ export type Block =
   | { readonly kind: "paragraph"; readonly text: string }
   | { readonly kind: "list"; readonly items: readonly string[] };
 
+export type RoleKind = "company" | "academic";
+
+export const POSITIONS = ["Postdoc", "PhD place", "Faculty", "Research engineer", "Staff", "Facility"] as const;
+
+export type Position = (typeof POSITIONS)[number];
+
+export function isPosition(value: string): value is Position {
+  return POSITIONS.some((position) => position === value);
+}
+
 export interface Role {
   readonly id: string;
   readonly slug: string;
@@ -24,6 +34,9 @@ export interface Role {
   readonly applyUrl: string;
   readonly description: readonly Block[];
   readonly drawn: boolean;
+  readonly kind: RoleKind;
+  readonly position: Position | null;
+  readonly deadline: string | null;
 }
 
 export interface ListedRole {

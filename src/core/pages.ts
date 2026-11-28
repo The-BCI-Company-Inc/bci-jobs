@@ -64,6 +64,12 @@ export interface RoleFact {
 
 export function roleFacts(role: Role): readonly RoleFact[] {
   const facts: RoleFact[] = [];
+  if (role.position !== null) {
+    facts.push({ label: "Position", value: role.position });
+  }
+  if (role.deadline !== null) {
+    facts.push({ label: "Apply by", value: role.deadline });
+  }
   if (role.level !== NOT_STATED) {
     facts.push({ label: "Level", value: role.level });
   }
