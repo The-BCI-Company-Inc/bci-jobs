@@ -92,9 +92,9 @@ function context(internet: Internet, store: ObjectStore, catalogue: readonly Cat
     store,
     catalogue,
     makeClient: () => internet.client(),
-    requestBuild: (now) => {
+    requestBuild: async (now, key) => {
       builds.push(now);
-      return Promise.resolve();
+      await recordEvent(db, { at: now, kind: "build.requested", roleId: null, detail: { key } });
     },
     confirmLive: null,
   };
@@ -223,11 +223,11 @@ describe("two runs never read at once", () => {
 
 describe("the build request", () => {
   test("an accepted request is recorded with the build's id, and a refused or failed one is recorded as failed", async () => {
-    const ok = await requestBuild(HOOK, () => Promise.resolve({ status: 200, text: () => Promise.resolve(JSON.stringify({ result: { build_uuid: "abc" } })) }), "2026-11-28T06:00:00Z");
+    const ok = await requestBuild(HOOK, () => Promise.resolve({ status: 200, text: () => Promise.resolve(JSON.stringify({ result: { build_uuid: "abc" } })) }), "2026-11-28T06:00:00Z", "k");
     expect(ok).toMatchObject({ kind: "build.requested", detail: { build: "abc" } });
-    const refused = await requestBuild(HOOK, () => Promise.resolve({ status: 403, text: () => Promise.resolve("") }), "2026-11-28T06:00:00Z");
+    const refused = await requestBuild(HOOK, () => Promise.resolve({ status: 403, text: () => Promise.resolve("") }), "2026-11-28T06:00:00Z", "k");
     expect(refused).toMatchObject({ kind: "build.request-failed", detail: { status: 403 } });
-    const broken = await requestBuild(HOOK, () => Promise.reject(new Error("offline")), "2026-11-28T06:00:00Z");
+    const broken = await requestBuild(HOOK, () => Promise.reject(new Error("offline")), "2026-11-28T06:00:00Z", "k");
     expect(broken).toMatchObject({ kind: "build.request-failed", detail: { reason: "offline" } });
   });
 });

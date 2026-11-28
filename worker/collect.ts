@@ -1,6 +1,7 @@
 import { type CatalogueEntry } from "../src/core/catalogue.ts";
 import { adapterFor } from "./adapters/index.ts";
 import { type PoliteClient } from "./conduct.ts";
+import { buildDue } from "./build-gate.ts";
 import { changesOf, type Database } from "./database.ts";
 import { recordEvent } from "./events.ts";
 import { type ObjectStore } from "./object-store.ts";
@@ -18,7 +19,7 @@ export interface CollectContext {
   readonly store: ObjectStore;
   readonly catalogue: readonly CatalogueEntry[];
   readonly makeClient: () => PoliteClient;
-  readonly requestBuild: ((now: string) => Promise<void>) | null;
+  readonly requestBuild: ((now: string, key: string) => Promise<void>) | null;
   readonly confirmLive: ((now: string) => Promise<unknown>) | null;
 }
 
@@ -81,8 +82,11 @@ export async function collect(ctx: CollectContext, now: string): Promise<Collect
       client.events.map((entry) => ({ at: now, kind: entry.kind, roleId: null, detail: { host: entry.host, status: entry.status } })),
     );
     const published = await publishSnapshot(ctx.db, ctx.store, ctx.catalogue, now);
-    if (published.published && ctx.requestBuild !== null) {
-      await ctx.requestBuild(now);
+    if (ctx.requestBuild !== null) {
+      const decision = await buildDue(ctx.db, now);
+      if (decision.due) {
+        await ctx.requestBuild(now, decision.key);
+      }
     }
     if (ctx.confirmLive !== null) {
       await ctx.confirmLive(now);

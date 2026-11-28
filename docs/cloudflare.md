@@ -23,6 +23,31 @@ What this costs, named plainly:
 
 Done by an owner in the dashboard, once, at deploy time (acts on the account, not by an agent): connect this repository to the Worker for Workers Builds; leave the build command empty and set the deploy command to `pnpm exec wrangler deploy --env production` (the production `build.command` in `wrangler.jsonc` fetches the snapshot, runs the static checks, builds, and checks the built site, so a failing check stops the deploy); create one Deploy Hook for `main`; store its URL as the Worker secret `DEPLOY_HOOK_URL`. Deploy Hooks exist since 2026-04-01 (developers.cloudflare.com/workers/ci-cd/builds/deploy-hooks, read 2026-11-28).
 
+## Build minutes, and what a failed build does
+
+Workers Builds includes 6,000 build minutes a month on Workers Paid, then $0.005 a minute (figures given 2026-11-28). Three guards keep the use low (`worker/build-gate.ts`, each proved by a planted mistake):
+
+1. A build is requested only for a snapshot that differs from the published one in what is shown (confirmation times alone never count), and never twice for one snapshot.
+2. At least 15 minutes between requests (5 after a failed request), which is the promise made for a changed posting.
+3. At most 36 requests in any 24 hours.
+
+| Case | Build time | Builds a month | Minutes a month |
+| --- | --- | --- | --- |
+| Today (about 270 roles, measured here on an M5 Pro: 20 s for 237 pages) | 0.5 min assumed, with install | at most 1,080 (36 a day) | 540 at most |
+| Worst case, 2,000 roles (3 min 1 s measured here) plus 1 min for install and fetch on Cloudflare | 4 min | 1,080 | 4,320 |
+
+The worst case stays under the 4,500-minute line set for this guard. The Cloudflare build time is not measured until the first real build; this table is updated then, and if the projection passes 4,500 the lowest-cost lever is raising the gap between builds.
+
+If a build fails (any static check, the snapshot fetch, the built-site check, or the deploy), nothing is deployed and the last good deploy keeps serving. The pointer has moved, so the next request cannot be made for that snapshot (it is marked requested); the stale-collector alert (step G) fires when a published snapshot has not become live within 60 minutes, which is how a failing build is noticed. Fixing the cause and pushing a commit starts a build from the git connection.
+
+Dashboard click-path (the owner does these once; an agent never does):
+
+1. Workers & Pages, the Worker `bci-jobs`, Settings, Builds, Connect. Choose GitHub, install Cloudflare's GitHub app on the organisation (a permission grant for the owner to give), select the repository `The-BCI-Company-Inc/bci-jobs`, production branch `main`.
+2. Build command: empty. Deploy command: `pnpm exec wrangler deploy --env production`. Root directory: repository root.
+3. Settings, Builds, Deploy Hooks, Create: name `snapshot`, branch `main`. Copy the URL once.
+4. Store the URL as the Worker secret: `pnpm exec wrangler secret put DEPLOY_HOOK_URL --env production` (paste the URL).
+5. Set the second secret the same way: `MAIL_SECRET` (a long random value, for example `openssl rand -hex 32`).
+
 ## What was measured (T6, T8), and what was not
 
 | Measure | Result | Budget | How |
