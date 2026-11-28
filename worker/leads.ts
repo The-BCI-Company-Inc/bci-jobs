@@ -36,6 +36,8 @@ import { applyPlan, readOrganisationRoles, recordEvents } from "./store.ts";
 
 export const LEADS_ORGANISATION = "leads";
 export const LAB_PAGE_LIST = "labpages";
+export const SEARCH_LIST = "search";
+const READ_FOR_AN_OPENING: ReadonlySet<string> = new Set([LAB_PAGE_LIST, SEARCH_LIST]);
 export const MAX_MESSAGES_PER_RUN = 15;
 export const MAX_PAGES_PER_RUN = 10;
 export const NEWEST_MESSAGES = 150;
@@ -328,7 +330,7 @@ export async function resolveLeads(ctx: LeadsContext, events: NewEvent[]): Promi
       continue;
     }
     const page = readPage(answer.body, lead.link, lead.lab === null && lead.institution === null ? null : { lab: lead.lab, institution: lead.institution }, lead.postedOn);
-    const states = page === null || lead.list !== LAB_PAGE_LIST || statesAnOpening(page.text);
+    const states = page === null || !READ_FOR_AN_OPENING.has(lead.list) || statesAnOpening(page.text);
     const verdict = page === null || !states ? "none" : admission(ctx.labs, { institution: page.employer, title: page.title === "" ? lead.title : page.title, lab: null, text: page.text });
     if (page === null || verdict === "none") {
       await setState(ctx.db, lead.id, "rejected", page === null ? "the page names no institution" : states ? "does not pass the admission rule" : "the page states no opening", lead.attempts, lead.roleId, ctx.now);

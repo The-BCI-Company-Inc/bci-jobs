@@ -188,8 +188,9 @@ The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academi
   - Scope: `docs/pictures/academic/`, `workshop/check-walked-live.ts`
 - [ ] 48. AC17. Scheduled web search finds what no feed carries
   - Problem: web search found 67 of the 83 gold openings with 89% of its hits real, all announced only on a lab page, an HR page or a social post. A hit is a lead: the page is read through the same conduct rules and admitted by the same rule, never listed on its snippet. Needs `EXA_API_KEY`.
+  - Waiting on: the key as a Worker secret (`pnpm exec wrangler secret put EXA_API_KEY --env production`); the code is live and records `search.not-configured` until then.
   - Done when: `pnpm exec vitest run tests/academic/search.test.ts`
-  - Scope: `worker/search.ts`, `data/search-queries.json`, `worker/migrations/`
+  - Scope: `worker/search.ts`, `src/core/search.ts`, `worker/leads.ts`, `data/search-queries.json`, `fixtures/academic/`
 - [ ] 49. AC19. The funding signal is recorded for a year, so the question can be answered
   - Problem: hiring is expected to follow funding and papers; the study could pair 4 US openings with a funded PI and found no defensible lead. New award starts and posting dates per lab are kept as events; after a year the program prints the share of labs with a new award that post within 180 days against labs without one.
   - Done when: `pnpm exec vitest run tests/academic/funding-signal.test.ts`

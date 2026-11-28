@@ -1,0 +1,68 @@
+{
+ "requestId": "c3174df2b9cd5afbc64cdf79f3719b19",
+ "resolvedSearchType": "",
+ "results": [
+  {
+   "id": "A",
+   "title": "Postdoctoral Researcher in Brain-Computer Interfaces",
+   "url": "@LEEDS@/jobs/7001",
+   "publishedDate": "2026-11-20T00:00:00.000Z",
+   "highlights": [
+    "We are recruiting a postdoctoral researcher to decode speech from a brain-computer interface."
+   ],
+   "image": "@LEEDS@/i.png",
+   "favicon": "@LEEDS@/f.png"
+  },
+  {
+   "id": "B",
+   "title": "Join the Quinn lab",
+   "url": "@LAB@/join",
+   "publishedDate": "2026-11-10T00:00:00.000Z",
+   "highlights": [
+    "Open positions in the lab."
+   ]
+  },
+  {
+   "id": "C",
+   "title": "We are hiring a postdoc in BCI",
+   "url": "@SOCIAL@/posts/1",
+   "publishedDate": "2026-11-25T00:00:00.000Z",
+   "highlights": [
+    "hiring"
+   ]
+  },
+  {
+   "id": "D",
+   "title": "Postdoc positions in neuroscience (aggregator)",
+   "url": "@AGG@/position/x",
+   "publishedDate": "2026-11-25T00:00:00.000Z",
+   "highlights": [
+    "postdoc"
+   ]
+  },
+  {
+   "id": "E",
+   "title": "Call for PhD students (flyer)",
+   "url": "@LEEDS@/files/flyer.pdf",
+   "highlights": [
+    "PhD"
+   ]
+  },
+  {
+   "id": "F",
+   "title": "Brain-computer interface speech decoding: a review",
+   "url": "@LEEDS@/news/review",
+   "publishedDate": "2027-03-01T00:00:00.000Z",
+   "highlights": [
+    "A brain-computer interface for speech."
+   ]
+  }
+ ],
+ "searchTime": 1324.3,
+ "costDollars": {
+  "total": 0.007,
+  "search": {
+   "neural": 0.007
+  }
+ }
+}

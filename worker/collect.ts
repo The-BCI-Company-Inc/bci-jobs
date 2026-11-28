@@ -8,6 +8,7 @@ import { changesOf, type Database } from "./database.ts";
 import { recordEvent } from "./events.ts";
 import { endLabPosts } from "./lab-door.ts";
 import { runLabPages } from "./labpages.ts";
+import { runSearch } from "./search.ts";
 import { endLeadRoles, runLeads } from "./leads.ts";
 import { type ObjectStore } from "./object-store.ts";
 import { readOrganisation, type SourceReport } from "./read-source.ts";
@@ -28,6 +29,7 @@ export interface CollectContext {
   readonly confirmLive: ((now: string) => Promise<unknown>) | null;
   readonly labs: (() => Promise<readonly Lab[]>) | null;
   readonly leads?: boolean;
+  readonly searchKey?: string | null;
 }
 
 export interface CollectionRun {
@@ -88,6 +90,7 @@ export async function collect(ctx: CollectContext, now: string): Promise<Collect
     if (ctx.leads === true) {
       await runLeads({ db: ctx.db, client, labs, now });
       await runLabPages({ db: ctx.db, client, labs, now });
+      await runSearch({ db: ctx.db, client, labs, now, apiKey: ctx.searchKey ?? null });
     }
     await recordEvents(
       ctx.db,

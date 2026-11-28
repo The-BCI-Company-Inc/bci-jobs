@@ -1,0 +1,20 @@
+{
+  "url": "https://api.exa.ai/search",
+  "numResults": 20,
+  "lookbackDays": 100,
+  "queries": [
+    "postdoctoral position brain-computer interface lab announcement",
+    "PhD studentship brain-computer interface intracortical decoding, applications open, supervisor lab page",
+    "speech neuroprosthesis postdoctoral researcher position intracortical speech decoding lab recruiting",
+    "Doktorandenstelle OR Postdoc Stelle Brain-Computer-Interface Neurotechnologie ausgeschrieben",
+    "offre de thèse OR post-doctorat interface cerveau-machine neuroprothèse décodage recrutement",
+    "PhD-positie OR postdoc vacature brein-computer interface neurotechnologie",
+    "tenure-track assistant professor neural engineering brain-computer interface faculty search department announces",
+    "research engineer OR lab manager OR clinical research coordinator brain-computer interface clinical trial intracortical ECoG job opening",
+    "postdoc OR PhD position brain-computer interface neuroprosthesis lab news we are hiring",
+    "assegno di ricerca OR dottorato OR borsa interfaccia cervello-computer neuroprotesi decodifica bando",
+    "convocatoria contrato predoctoral OR postdoctoral interfaz cerebro-computadora neuroprótesis decodificación",
+    "vacancy research fellow brain-machine interface neural decoding university jobs apply by"
+  ],
+  "refused": ["linkedin.com", "x.com", "twitter.com", "bsky.app", "mastodon.social", "facebook.com", "instagram.com", "reddit.com", "youtube.com", "scholarnexus.ai", "applykite.com", "phdscanner.com", "jobtenir.com", "neurotalk.me", "jobs-in-photonics.com", "arbejd.com", "instalker.org", "indeed.com", "glassdoor.com", "researchgate.net", "x-mol.com"]
+}

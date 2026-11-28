@@ -21,6 +21,7 @@ import { loadLabs, runRegistry } from "./registry.ts";
 import { runShadow, sha256Hex } from "./shadow.ts";
 import { makeClient, postRequest } from "./runtime.ts";
 import { recordVisit } from "./analytics.ts";
+import { SEARCH } from "./search.ts";
 import { handleRequest, type ServeEnvironment } from "./serve.ts";
 
 function serveEnvironment(env: Env): ServeEnvironment {
@@ -39,7 +40,8 @@ function collectContext(env: Env): CollectContext {
   const hook = typeof env.DEPLOY_HOOK_URL === "string" && env.DEPLOY_HOOK_URL !== "" ? env.DEPLOY_HOOK_URL : null;
   const catalogue = parseCatalogue(catalogueFile);
   const documented = new Set(parseDocumentedApis(catalogueFile));
-  const documentedApiHosts = new Set(catalogue.filter((entry) => documented.has(entry.vendor)).map((entry) => new URL(vendorOrigin(entry.vendor, entry.token)).host));
+  const documentedApiHosts = new Set([...catalogue.filter((entry) => documented.has(entry.vendor)).map((entry) => new URL(vendorOrigin(entry.vendor, entry.token)).host), new URL(SEARCH.url).host]);
+  const exaKey: unknown = Reflect.get(env, "EXA_API_KEY");
   return {
     db,
     store,
@@ -47,6 +49,7 @@ function collectContext(env: Env): CollectContext {
     makeClient: () => makeClient(documentedApiHosts),
     labs: () => loadLabs(store, parseLabs(labsFile)),
     leads: true,
+    searchKey: typeof exaKey === "string" && exaKey !== "" ? exaKey : null,
     confirmLive: (now) => confirmLive({ db, assets: env.ASSETS, indexNow: env.ENVIRONMENT === "production" ? postRequest : null }, now),
     requestBuild: hook === null ? null : async (now, key) => recordEvent(db, await requestBuild(hook, postRequest, now, key)),
   };

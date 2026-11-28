@@ -141,7 +141,7 @@ export async function runLabPages(ctx: LabPagesContext): Promise<LabPagesReport>
     changed += result.changed ? 1 : 0;
     leads += result.lead ? 1 : 0;
   }
-  const resolved = leads === 0 ? { listed: 0, rejected: 0 } : await resolveLeads({ db: ctx.db, client: ctx.client, labs: ctx.labs, now: ctx.now }, events);
+  const resolved = await resolveLeads({ db: ctx.db, client: ctx.client, labs: ctx.labs, now: ctx.now }, events);
   await recordEvents(ctx.db, events);
   return { read: due.length, changed, leads, listed: resolved.listed };
 }
