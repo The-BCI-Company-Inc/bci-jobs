@@ -1,4 +1,4 @@
-import { subscribe, subscribeMode } from "../adapters/subscribe.ts";
+import { subscribe } from "../adapters/subscribe.ts";
 import { isEmailAddress, mailPanelHtml, type MailModel, type MailScope } from "../core/mail.ts";
 import { closestOf, find, isPhone } from "./dom.ts";
 
@@ -163,7 +163,7 @@ panel.addEventListener("submit", (event) => {
   void subscribe({ email, scope: model.scope, searchQuery: scope.query }).then((result) => {
     model = { ...model, phase: result.accepted ? "sent" : "error", email };
     draw();
-    devDoor.hidden = subscribeMode !== "local" || !result.accepted;
+    devDoor.hidden = !result.local || !result.accepted;
     const again = panel.querySelector("#mailAgain");
     if (again instanceof HTMLElement) {
       again.focus({ preventScroll: true });

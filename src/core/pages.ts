@@ -21,6 +21,12 @@ export const JOINED_META: PageMeta = {
   imageAlt: LIST_META.imageAlt,
 };
 
+export const MAIL_META: PageMeta = {
+  title: `Weekly email | ${SITE_NAME}`,
+  description: "Confirm or stop the weekly email of new brain computer interface roles.",
+  imageAlt: LIST_META.imageAlt,
+};
+
 export const NOT_FOUND_META: PageMeta = {
   title: `Page not found | ${SITE_NAME}`,
   description: "There is no page at this address. The list of open roles is on the home page.",

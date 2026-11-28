@@ -3,11 +3,13 @@ import { textOrNullField } from "../src/core/door.ts";
 import { type Database, rowFields } from "./database.ts";
 import { type ObjectStore } from "./object-store.ts";
 import { readPointer } from "./pointer.ts";
+import { CONFIRM_PATH, SUBSCRIBE_PATH, UNSUBSCRIBE_PATH, handleConfirm, handleSubscribe, handleUnsubscribe, type MailEnvironment } from "./subscribe.ts";
 
 export interface ServeEnvironment {
   readonly assets: { fetch(request: Request): Promise<Response> };
   readonly db: Database;
   readonly store: ObjectStore;
+  readonly mail: MailEnvironment | null;
 }
 
 export const SNAPSHOT_PATH = "/snapshot.json";
@@ -32,6 +34,10 @@ export async function handleRequest(request: Request, env: ServeEnvironment): Pr
   const url = new URL(request.url);
   if (url.pathname === SNAPSHOT_PATH) {
     return snapshotResponse(env);
+  }
+  const mailRoute = url.pathname === SUBSCRIBE_PATH ? handleSubscribe : url.pathname === CONFIRM_PATH ? handleConfirm : url.pathname === UNSUBSCRIBE_PATH ? handleUnsubscribe : null;
+  if (mailRoute !== null) {
+    return env.mail === null ? new Response("Email is not set up here.", { status: 503 }) : mailRoute(request, env.mail);
   }
   if (isRoleAddress(url.pathname) && (request.method === "GET" || request.method === "HEAD")) {
     const slug = url.pathname.split("/")[2] ?? "";

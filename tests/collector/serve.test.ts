@@ -241,7 +241,7 @@ describe("what visitors are served", () => {
   test("before anything is published there is no snapshot", async () => {
     const clean = await openLocalDatabase("serve-http");
     try {
-      const response = await handleRequest(new Request(`${ORIGIN}/snapshot.json`), { assets, db: clean.db, store });
+      const response = await handleRequest(new Request(`${ORIGIN}/snapshot.json`), { assets, db: clean.db, store, mail: null });
       expect(response.status).toBe(404);
     } finally {
       await clean.dispose();
@@ -252,7 +252,7 @@ describe("what visitors are served", () => {
     const internet = new Internet();
     internet.serve(listUrl(bamboo), { result: [{ id: "31", jobOpeningName: "Technician", location: { city: "Boston", state: "MA" } }, { id: "32", jobOpeningName: "Engineer", location: { city: "Boston", state: "MA" } }] });
     await collect(context(internet, store, [bamboo]), "2026-11-28T11:00:00Z");
-    const response = await handleRequest(new Request(`${ORIGIN}/snapshot.json`), { assets, db, store });
+    const response = await handleRequest(new Request(`${ORIGIN}/snapshot.json`), { assets, db, store, mail: null });
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(response.headers.get("x-snapshot-key")).toBe((await readPointer(db)).snapshotKey);
@@ -261,22 +261,22 @@ describe("what visitors are served", () => {
   });
 
   test("an open role's page is the asset, a closed role's page answers 410 with the same page, and a page that was never built still answers 410", async () => {
-    expect((await handleRequest(new Request(`${ORIGIN}/role/${slug}/`), { assets, db, store })).status).toBe(200);
+    expect((await handleRequest(new Request(`${ORIGIN}/role/${slug}/`), { assets, db, store, mail: null })).status).toBe(200);
     await db.prepare("UPDATE roles SET closed_on = '2026-11-28' WHERE slug = ?").bind(slug).run();
-    const gone = await handleRequest(new Request(`${ORIGIN}/role/${slug}/`), { assets, db, store });
+    const gone = await handleRequest(new Request(`${ORIGIN}/role/${slug}/`), { assets, db, store, mail: null });
     expect(gone.status).toBe(410);
     expect(await gone.text()).toContain("asset /role/");
     expect(gone.headers.get("x-robots-tag")).toBe("noindex");
     const unbuilt: typeof assets = { fetch: () => Promise.resolve(new Response("nope", { status: 404 })) };
-    const bare = await handleRequest(new Request(`${ORIGIN}/role/${slug}/`), { assets: unbuilt, db, store });
+    const bare = await handleRequest(new Request(`${ORIGIN}/role/${slug}/`), { assets: unbuilt, db, store, mail: null });
     expect(bare.status).toBe(410);
     expect(await bare.text()).toContain("This role has closed");
-    expect((await handleRequest(new Request(`${ORIGIN}/role/${slug}/`, { method: "HEAD" }), { assets, db, store })).status).toBe(410);
+    expect((await handleRequest(new Request(`${ORIGIN}/role/${slug}/`, { method: "HEAD" }), { assets, db, store, mail: null })).status).toBe(410);
   });
 
   test("an address that is not a role goes to the assets, and a role that is unknown is the assets' 404", async () => {
-    expect(await (await handleRequest(new Request(`${ORIGIN}/about/`), { assets, db, store })).text()).toBe("asset /about/");
-    expect((await handleRequest(new Request(`${ORIGIN}/role/no-such-role/`), { assets, db, store })).status).toBe(200);
+    expect(await (await handleRequest(new Request(`${ORIGIN}/about/`), { assets, db, store, mail: null })).text()).toBe("asset /about/");
+    expect((await handleRequest(new Request(`${ORIGIN}/role/no-such-role/`), { assets, db, store, mail: null })).status).toBe(200);
   });
 });
 

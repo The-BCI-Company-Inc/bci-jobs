@@ -77,7 +77,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Problem: the 5-minute Cron Trigger must run the collector and move what visitors see; roles.json, role pages with full text, a 410 for a closed role, a sitemap with true lastmod, and an IndexNow ping on change.
   - Done when: `pnpm exec vitest run tests/collector/serve.test.ts`
   - Scope: `worker/`, `src/pages/`, `docs/cloudflare.md`
-- [ ] 22. E. The weekly email on Cloudflare Email Sending
+- [x] 22. E. The weekly email on Cloudflare Email Sending
   - Problem: subscribe with a double opt-in link whose page has a confirm button, one-click unsubscribe, a rate limit, nothing stored before confirmation, a weekly digest built from the dataset by program; sender weekly@bci.jobs. The first send to real subscribers is an act in the owner's name: proved to test addresses only.
   - Waiting on: the sending domain onboarded on Cloudflare (owner).
   - Done when: `pnpm exec vitest run tests/collector/subscribe.test.ts tests/collector/digest.test.ts`

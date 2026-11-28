@@ -8,10 +8,20 @@ export interface SubscribeRequest {
 
 export interface SubscribeResult {
   readonly accepted: boolean;
+  readonly local: boolean;
 }
 
 export type Subscribe = (request: SubscribeRequest) => Promise<SubscribeResult>;
 
-export const subscribeMode: "local" | "live" = "local";
-
-export const subscribe: Subscribe = () => Promise.resolve({ accepted: true });
+export const subscribe: Subscribe = async (request) => {
+  try {
+    const response = await fetch("/api/subscribe", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(request),
+    });
+    return response.status === 404 ? { accepted: true, local: true } : { accepted: response.ok, local: false };
+  } catch {
+    return { accepted: false, local: false };
+  }
+};

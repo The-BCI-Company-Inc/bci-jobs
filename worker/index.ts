@@ -5,7 +5,10 @@ import { isDatabase } from "./database.ts";
 import { requestBuild } from "./deploy-hook.ts";
 import { recordEvent } from "./events.ts";
 import { confirmLive } from "./live.ts";
+import { sendDigests } from "./digest.ts";
 import { isBucket, storeFromBucket } from "./object-store.ts";
+import { isEmailSender, isLimiter } from "./outgoing.ts";
+import { DIGEST_CRON } from "./schedule.ts";
 import { makeClient, postRequest } from "./runtime.ts";
 import { handleRequest, type ServeEnvironment } from "./serve.ts";
 
@@ -13,7 +16,10 @@ function serveEnvironment(env: Env): ServeEnvironment {
   if (!isDatabase(env.DB) || !isBucket(env.SNAPSHOTS)) {
     throw new Error("The DB and SNAPSHOTS bindings are not what the Worker expects.");
   }
-  return { assets: env.ASSETS, db: env.DB, store: storeFromBucket(env.SNAPSHOTS) };
+  const mail = isEmailSender(env.EMAIL) && isLimiter(env.SUBSCRIBE_BY_ADDRESS) && isLimiter(env.SUBSCRIBE_BY_EMAIL) && typeof env.MAIL_SECRET === "string" && env.MAIL_SECRET !== ""
+    ? { db: env.DB, sender: env.EMAIL, secret: env.MAIL_SECRET, byAddress: env.SUBSCRIBE_BY_ADDRESS, byEmail: env.SUBSCRIBE_BY_EMAIL, assets: env.ASSETS, now: () => Date.now() }
+    : null;
+  return { assets: env.ASSETS, db: env.DB, store: storeFromBucket(env.SNAPSHOTS), mail };
 }
 
 function collectContext(env: Env): CollectContext {
@@ -34,6 +40,17 @@ export default {
     return handleRequest(request, serveEnvironment(env));
   },
   scheduled(controller: ScheduledController, env: Env, context: ExecutionContext): void {
-    context.waitUntil(collect(collectContext(env), new Date(controller.scheduledTime).toISOString()));
+    const at = new Date(controller.scheduledTime).toISOString();
+    if (controller.cron === DIGEST_CRON) {
+      const { mail } = serveEnvironment(env);
+      const digestFlag: string = env.DIGEST_ENABLED;
+      context.waitUntil(
+        mail === null
+          ? recordEvent(env.DB, { at, kind: "digest.not-configured", roleId: null, detail: {} })
+          : sendDigests({ db: mail.db, sender: mail.sender, secret: mail.secret, enabled: digestFlag === "true", now: at }),
+      );
+      return;
+    }
+    context.waitUntil(collect(collectContext(env), at));
   },
 };

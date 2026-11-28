@@ -22,8 +22,8 @@ async function tableNames(): Promise<string[]> {
 }
 
 describe("the local database the collector writes to", () => {
-  test("the migrations make the roles, events, pointer and sources tables", async () => {
-    expect(await tableNames()).toEqual(["events", "pointer", "roles", "sources"]);
+  test("the migrations make the roles, events, pointer, sources and subscribers tables", async () => {
+    expect(await tableNames()).toEqual(["events", "pointer", "roles", "sources", "subscribers"]);
   });
 
   test("a role's slug is unique, so two records cannot share an address", async () => {

@@ -1,0 +1,12 @@
+---
+import Layout from "../site/Layout.astro";
+import { MAIL_META } from "../core/pages.ts";
+---
+<Layout meta={MAIL_META} path="/mail/" imagePath="/og/index.png" indexable={false}>
+  <section class="view role" aria-label="Weekly email">
+    <div class="joined">
+      <h1>__HEADING__</h1>
+      <div>__BODY__</div>
+    </div>
+  </section>
+</Layout>
