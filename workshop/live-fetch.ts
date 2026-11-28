@@ -28,9 +28,9 @@ export function parseCurlAnswer(output: string): LiveAnswer {
   return { status, text: output.slice(split).replace(/^\r?\n\r?\n/, ""), header: (name) => headers.get(name.toLowerCase()) ?? null };
 }
 
-async function throughResolver(url: URL, headers: readonly string[]): Promise<LiveAnswer> {
+async function throughResolver(url: URL, headers: readonly string[], method = "GET"): Promise<LiveAnswer> {
   const address = await addressOf(url.hostname);
-  const result = run("curl", ["-sS", "-i", "--max-time", "60", ...headers.flatMap((header) => ["-H", header]), "--resolve", `${url.hostname}:443:${address}`, url.href]);
+  const result = run("curl", ["-sS", ...(method === "HEAD" ? ["-I"] : ["-i"]), "--max-time", "60", ...headers.flatMap((header) => ["-H", header]), "--resolve", `${url.hostname}:443:${address}`, url.href]);
   if (!result.ok) {
     throw new Error(`curl could not read ${url.href}: ${result.output.slice(0, 200)}`);
   }
@@ -50,12 +50,12 @@ export async function fetchLive(address: string, asBrowserPage = false): Promise
   }
 }
 
-export async function fetchWithoutFollowing(address: string): Promise<LiveAnswer> {
+export async function fetchWithoutFollowing(address: string, method = "GET"): Promise<LiveAnswer> {
   const url = new URL(address);
   try {
-    const response = await fetch(url, { redirect: "manual", headers: { "cache-control": "no-cache" } });
+    const response = await fetch(url, { method, redirect: "manual", headers: { "cache-control": "no-cache" } });
     return { status: response.status, text: "", header: (name) => response.headers.get(name) };
   } catch {
-    return throughResolver(url, ["cache-control: no-cache"]);
+    return throughResolver(url, ["cache-control: no-cache"], method);
   }
 }

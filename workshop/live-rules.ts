@@ -22,6 +22,7 @@ export interface LiveObservation {
   readonly closedPageStatus: number | null;
   readonly answers: readonly { readonly path: string; readonly status: number; readonly expected: number }[];
   readonly pages: readonly PageHeaders[];
+  readonly outbound: { readonly status: number; readonly location: string | null } | null;
   readonly www: { readonly status: number; readonly location: string | null } | null;
   readonly sitemapLocations: number;
   readonly budgetBytes: number;
@@ -72,6 +73,9 @@ export function liveFindings(seen: LiveObservation): string[] {
     if (!page.hasBeacon) {
       found.push(`${seen.origin}${page.path} carries no Web Analytics beacon (${BEACON_HOST}).`);
     }
+  }
+  if (seen.outbound !== null && (seen.outbound.status !== 302 || !(seen.outbound.location ?? "").includes("utm_source=bci.jobs"))) {
+    found.push(`An Apply address answered ${seen.outbound.status} with ${seen.outbound.location ?? "no address"}, not a 302 to the employer with utm_source=bci.jobs.`);
   }
   if (seen.www !== null && (seen.www.status !== 301 || seen.www.location !== `${seen.origin}/`)) {
     found.push(`www answered ${seen.www.status} with ${seen.www.location ?? "no address"}, not a 301 to ${seen.origin}/.`);

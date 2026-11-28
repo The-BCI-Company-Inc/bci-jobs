@@ -37,6 +37,7 @@ async function pageHeaders(path: string): Promise<PageHeaders> {
   return { path, cacheControl: page.header("cache-control"), contentSecurityPolicy: page.header("content-security-policy"), hasBeacon: page.text.includes(BEACON_HOST) };
 }
 const pages = await Promise.all(["/", ...(sample === undefined ? [] : [`/role/${sample.slug}/`])].map(pageHeaders));
+const outAnswer = sample === undefined ? null : await fetchWithoutFollowing(`${origin}/out/${sample.slug}`, "HEAD");
 const wwwAnswer = origin === SITE_ORIGIN ? await fetchWithoutFollowing(`${new URL(origin).protocol}//www.${new URL(origin).host}/`) : null;
 
 function parseRoleDocumentCount(text: string): number {
@@ -66,6 +67,7 @@ const findings = liveFindings({
   closedPageStatus: closedPage?.status ?? null,
   answers,
   pages,
+  outbound: outAnswer === null ? null : { status: outAnswer.status, location: outAnswer.header("location") },
   www: wwwAnswer === null ? null : { status: wwwAnswer.status, location: wwwAnswer.header("location") },
   sitemapLocations: (sitemap.text.match(/<loc>/g) ?? []).length,
   budgetBytes: ROLE_PAGE_GZIP_BYTES,

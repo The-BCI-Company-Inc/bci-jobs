@@ -15,6 +15,7 @@ const good: LiveObservation = {
   closedPageStatus: 410,
   answers: [{ path: "/", status: 200, expected: 200 }],
   pages: [{ path: "/", cacheControl: "public, max-age=0", contentSecurityPolicy: null, hasBeacon: true }],
+  outbound: { status: 302, location: "https://example.com/o?utm_source=bci.jobs" },
   www: { status: 301, location: "https://bci.jobs/" },
   sitemapLocations: 50,
   budgetBytes: 12288,
@@ -44,6 +45,12 @@ describe("what the live check refuses", () => {
     expect(liveFindings({ ...good, pages: [{ path: "/", cacheControl: "no-transform", contentSecurityPolicy: null, hasBeacon: true }] })[0]).toContain("no-transform");
     expect(liveFindings({ ...good, pages: [{ path: "/", cacheControl: null, contentSecurityPolicy: "default-src 'self'", hasBeacon: true }] })[0]).toContain("content policy");
     expect(liveFindings({ ...good, pages: [{ path: "/", cacheControl: null, contentSecurityPolicy: "script-src static.cloudflareinsights.com", hasBeacon: true }] })).toEqual([]);
+  });
+
+  test("an Apply address that does not redirect with the source is said", () => {
+    expect(liveFindings({ ...good, outbound: { status: 404, location: null } })[0]).toContain("answered 404");
+    expect(liveFindings({ ...good, outbound: { status: 302, location: "https://example.com/o" } })[0]).toContain("utm_source=bci.jobs");
+    expect(liveFindings({ ...good, outbound: null })).toEqual([]);
   });
 
   test("www that does not move to the apex, or does not answer, is said", () => {

@@ -6,7 +6,7 @@ Product spec and the owner's words: `bci-web/SPEC.md` in the BCI studio. Design:
 
 Each step: the problem, what makes it done (commands in backticks), and the paths it touches.
 
-- [ ] 1. Language, strictest settings, one command, three wires
+- [x] 1. Language, strictest settings, one command, three wires
   - Problem: agents copy the nearest example, so the first files must be right and every later file checked.
   - Done when: `pnpm check:static`
   - Scope: `tsconfig.json`, `src/core/tsconfig.json`, `eslint.config.mjs`, `workshop/`, `.githooks/`, `wrangler.jsonc`, `.claude/`
@@ -77,7 +77,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Problem: the 5-minute Cron Trigger must run the collector and move what visitors see; roles.json, role pages with full text, a 410 for a closed role, a sitemap with true lastmod, and an IndexNow ping on change.
   - Done when: `pnpm exec vitest run tests/collector/serve.test.ts`
   - Scope: `worker/`, `src/pages/`, `docs/cloudflare.md`
-- [ ] 22. E. The weekly email on Cloudflare Email Sending
+- [x] 22. E. The weekly email on Cloudflare Email Sending
   - Problem: subscribe with a double opt-in link whose page has a confirm button, one-click unsubscribe, a rate limit, nothing stored before confirmation, a weekly digest built from the dataset by program; sender weekly@bci.jobs. The first send to real subscribers is an act in the owner's name: proved to test addresses only.
   - Waiting on: the sending domain onboarded on Cloudflare (owner).
   - Done when: `pnpm exec vitest run tests/collector/subscribe.test.ts tests/collector/digest.test.ts`
@@ -99,19 +99,19 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Problem: green checks say the parts work, not that the whole is something a person would live in.
   - Done when: `node workshop/check-walked-live.ts`
   - Scope: `docs/pictures/live/`, `workshop/check-walked-live.ts`
-- [ ] 27. J. www.bci.jobs moves to bci.jobs
+- [x] 27. J. www.bci.jobs moves to bci.jobs
   - Problem: www.bci.jobs does not resolve, so a link or a typed address with www reaches nothing. A second, tiny Worker owns that host and answers a 301 to the same path on bci.jobs; any other host is refused, so it cannot be pointed elsewhere.
   - Done when: `pnpm exec vitest run tests/collector/www.test.ts` `node workshop/check-live.ts`
   - Scope: `worker/www.ts`, `worker/www-redirect.ts`, `wrangler.www.jsonc`, `workshop/release.ts`, `workshop/check-live.ts`
-- [ ] 28. K1. Cloudflare Web Analytics reaches every page
+- [x] 28. K1. Cloudflare Web Analytics reaches every page
   - Problem: visits should be counted without a cookie, an address stored, or a script of ours. Cloudflare injects its beacon into HTML when it may: no response of ours may say `Cache-Control: no-transform`, any content policy must allow `static.cloudflareinsights.com` and `cloudflareinsights.com`, and the page budget must still pass with the beacon added. If it is still not injected 15 minutes after enabling, the site token is fetched and the snippet added to the layout with the token as a public build variable.
   - Done when: `pnpm exec vitest run tests/collector/analytics.test.ts` `node workshop/check-live.ts`
   - Scope: `worker/serve.ts`, `src/site/Layout.astro`, `workshop/check-live.ts`
-- [ ] 29. K2. Our own anonymous daily counters, shown on /status
+- [x] 29. K2. Our own anonymous daily counters, shown on /status
   - Problem: Web Analytics cannot count what is not a page (data files, role json and markdown, llms.txt, sitemap, agents). Per day, per kind of path, per country and per class of client (browser, a known crawler by name, agent-like, other) the Worker adds one to a D1 counter: no address and no user-agent string is stored, only the class. Static files the Worker never sees are not counted by us; Web Analytics counts the pages.
   - Done when: `pnpm exec vitest run tests/collector/analytics.test.ts`
   - Scope: `worker/analytics.ts`, `worker/migrations/`, `worker/status.ts`
-- [ ] 30. K3. Apply clicks counted by role, once a day
+- [x] 30. K3. Apply clicks counted by role, once a day
   - Problem: the Apply button links to `/out/<role-slug>`, a 302 to the role's stored apply address with `utm_source=bci.jobs`, counted once per role per day. The redirect refuses any target that is not the role's stored apply address (an open redirect is the classic hole). robots.txt disallows `/out/`; the link is `rel=nofollow`.
   - Done when: `pnpm exec vitest run tests/collector/outbound.test.ts`
   - Scope: `worker/outbound.ts`, `src/site/RoleView.astro`, `src/pages/robots.txt.ts`
