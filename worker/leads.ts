@@ -224,6 +224,7 @@ export interface PageRead {
   readonly text: string;
   readonly descriptionHtml: string | null;
   readonly kind: Position | null;
+  readonly opens: boolean;
   readonly missing: readonly StatedField[];
 }
 
@@ -257,6 +258,7 @@ export function readPage(body: string, link: string, known: KnownPage | null = n
     text,
     descriptionHtml: posting?.descriptionHtml ?? null,
     kind: found.kind,
+    opens: posting !== null || statesAnOpening(text) || (known?.lab == null && offersPosition(pageTitle(body) ?? "", "")),
     missing: STATED_FIELDS.filter((field) => stated[field] === null),
   };
 }
@@ -330,7 +332,7 @@ export async function resolveLeads(ctx: LeadsContext, events: NewEvent[]): Promi
       continue;
     }
     const page = readPage(answer.body, lead.link, lead.lab === null && lead.institution === null ? null : { lab: lead.lab, institution: lead.institution }, lead.postedOn);
-    const states = page === null || !READ_FOR_AN_OPENING.has(lead.list) || statesAnOpening(page.text);
+    const states = page === null || !READ_FOR_AN_OPENING.has(lead.list) || page.opens;
     const verdict = page === null || !states ? "none" : admission(ctx.labs, { institution: page.employer, title: page.title === "" ? lead.title : page.title, lab: null, text: page.text });
     if (page === null || verdict === "none") {
       await setState(ctx.db, lead.id, "rejected", page === null ? "the page names no institution" : states ? "does not pass the admission rule" : "the page states no opening", lead.attempts, lead.roleId, ctx.now);

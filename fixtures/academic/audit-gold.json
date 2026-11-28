@@ -8,7 +8,10 @@
   "lab": "Slutzky",
   "strict": true,
   "firstPublic": "2026-11-04",
-  "channel": "bci-society-jobbank"
+  "channel": "bci-society-jobbank",
+  "addresses": [
+   "https://bcisociety.org/postdoctoral-position-available-in-the-slutzky-neuroprosthetics-laboratory-department-of-neurology-northwestern-university/"
+  ]
  },
  {
   "id": "G002",
@@ -19,7 +22,10 @@
   "lab": "Wang (Dept Language Science and Technology)",
   "strict": true,
   "firstPublic": "2026-11-11",
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": [
+   "https://jobs.polyu.edu.hk/job_detail.php?job=261111005"
+  ]
  },
  {
   "id": "G003",
@@ -30,7 +36,11 @@
   "lab": "Willsey",
   "strict": true,
   "firstPublic": "2026-11-14",
-  "channel": "social"
+  "channel": "social",
+  "addresses": [
+   "https://www.linkedin.com/posts/matthew-willsey-201097300_willsey-lab-bci-research-positions-activity-7527409654344200193-_oBL",
+   "https://www.willseylab.org/home/bci-research-positions"
+  ]
  },
  {
   "id": "G004",
@@ -41,7 +51,10 @@
   "lab": "School of Biomedical Engineering",
   "strict": false,
   "firstPublic": null,
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": [
+   "https://jobs.hku.hk/jobs/post-doctoral-fellow-hong-kong-central-western-1b2f6dbf-d17b-471b-aff4-6f1052839056"
+  ]
  },
  {
   "id": "G005",
@@ -52,7 +65,10 @@
   "lab": "Kornysheva (Skilled Action and Memory lab, CHBH)",
   "strict": true,
   "firstPublic": "2026-11-05",
-  "channel": "social"
+  "channel": "social",
+  "addresses": [
+   "https://www.linkedin.com/posts/katja-kornysheva_postdoc-neuroscience-bci-activity-7524097026809298945-mYOY"
+  ]
  },
  {
   "id": "G006",
@@ -63,7 +79,10 @@
   "lab": "BIONICs Lab (SEAS)",
   "strict": true,
   "firstPublic": "2026-11-05",
-  "channel": "aggregator:scholarnexus"
+  "channel": "aggregator:scholarnexus",
+  "addresses": [
+   "https://scholarnexus.ai/position/postdoctoral-fellow-neural-engineering-harvard-bionics-lab?id=0698e944-7ca8-4967-a528-916fdb88ea79"
+  ]
  },
  {
   "id": "G007",
@@ -74,7 +93,10 @@
   "lab": "Papageorgiou (EnMed)",
   "strict": false,
   "firstPublic": "2026-11-02",
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": [
+   "https://tamus.wd1.myworkdayjobs.com/en-US/TAMU_External/job/Postdoctoral-Research-Associate_R-098429-1"
+  ]
  },
  {
   "id": "G008",
@@ -85,7 +107,10 @@
   "lab": "Denison (Brain Engineering Lab)",
   "strict": false,
   "firstPublic": "2026-10-27",
-  "channel": "jobs-ac-uk"
+  "channel": "jobs-ac-uk",
+  "addresses": [
+   "https://www.jobs.ac.uk/job/DTK859/postdoctoral-research-assistant-in-bioelectronics-and-neuroengineering-for-pain"
+  ]
  },
  {
   "id": "G009",
@@ -96,7 +121,11 @@
   "lab": "Touch&Move (NeuroPSI)",
   "strict": true,
   "firstPublic": "2026-10-30",
-  "channel": "aggregator:jobtenir"
+  "channel": "aggregator:jobtenir",
+  "addresses": [
+   "https://neurotalk.me/opportunities/job-23168dc033c0e8cb9bef452c3f4cb9f4/",
+   "https://jobtenir.com/emploi/chercheuse-chercheur-post-doctorant-en-neurotechnologie-cnrs-gif-sur-yvette-fdb249"
+  ]
  },
  {
   "id": "G010",
@@ -107,7 +136,10 @@
   "lab": "Center for Brain Recovery",
   "strict": false,
   "firstPublic": "2026-09-01",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://www.bu.edu/cbr/files/2026/09/CBR_Postdoctoral_Researcher_Recruitment_Flyer.pdf"
+  ]
  },
  {
   "id": "G011",
@@ -118,7 +150,10 @@
   "lab": "Francis",
   "strict": true,
   "firstPublic": null,
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://joefrancislab.org/"
+  ]
  },
  {
   "id": "G012",
@@ -129,7 +164,10 @@
   "lab": "Vuckovic (BCI group)",
   "strict": true,
   "firstPublic": null,
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://www.gla.ac.uk/schools/engineering/research/biomedical/phd/"
+  ]
  },
  {
   "id": "G013",
@@ -140,7 +178,10 @@
   "lab": "Wong-Lin / Prasad",
   "strict": true,
   "firstPublic": "2026-10-12",
-  "channel": "social"
+  "channel": "social",
+  "addresses": [
+   "https://www.linkedin.com/feed/update/urn:li:activity:7515357409251553280"
+  ]
  },
  {
   "id": "G014",
@@ -151,7 +192,10 @@
   "lab": "Brain x Machine Intelligence Lab",
   "strict": false,
   "firstPublic": null,
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://aibrain.kaist.ac.kr/openings"
+  ]
  },
  {
   "id": "G015",
@@ -162,7 +206,10 @@
   "lab": "Zamani",
   "strict": true,
   "firstPublic": null,
-  "channel": "aggregator:phdscanner"
+  "channel": "aggregator:phdscanner",
+  "addresses": [
+   "https://www.phdscanner.com/opportunities/phd-vacancies-university-of-southampton-united-kingdom-closing-the-gap-neuromorphic-silicon-for-non-invasive-communication-bcis-f8f01c58-05c3-46a0-8b6b-0740ceb95699"
+  ]
  },
  {
   "id": "G016",
@@ -173,7 +220,11 @@
   "lab": "Bionic Vision Lab (Beyeler)",
   "strict": true,
   "firstPublic": "2026-08-26",
-  "channel": "other:bionic-vision.org"
+  "channel": "other:bionic-vision.org",
+  "addresses": [
+   "https://www.bionic-vision.org/jobs/phd-position-machine-learning-for-visual-neuroprostheses-bionicvisionlab-ucsantabarbara-santa-barbara-ca-usa-20261216",
+   "https://www.linkedin.com/posts/michael-beyeler-822969aa_join-us-bionic-vision-lab-activity-7521009651279319040-Sqc4"
+  ]
  },
  {
   "id": "G017",
@@ -184,7 +235,10 @@
   "lab": "CoNE (Im)",
   "strict": true,
   "firstPublic": "2026-10-01",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "http://cone.hanyang.ac.kr/bbs/content.php?co_id=Positions"
+  ]
  },
  {
   "id": "G018",
@@ -195,7 +249,10 @@
   "lab": "CoNE (Im)",
   "strict": true,
   "firstPublic": "2026-10-01",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "http://cone.hanyang.ac.kr/bbs/content.php?co_id=Positions"
+  ]
  },
  {
   "id": "G019",
@@ -206,7 +263,10 @@
   "lab": "Chang",
   "strict": true,
   "firstPublic": null,
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://changlab.ucsf.edu/opportunities"
+  ]
  },
  {
   "id": "G020",
@@ -217,7 +277,11 @@
   "lab": "Cai",
   "strict": true,
   "firstPublic": "2026-10-10",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://en.cibr.ac.cn/detail/cibrRecruitmentrecruitInfo/c1d9264369af4e538d5ce04453c6bf38",
+   "https://cibr.ac.cn/detail/cibrRecruitmentrecruitInfo/c1d9264369af4e538d5ce04453c6bf38"
+  ]
  },
  {
   "id": "G021",
@@ -228,7 +292,10 @@
   "lab": "(speech decoding group)",
   "strict": true,
   "firstPublic": null,
-  "channel": "aggregator:applykite"
+  "channel": "aggregator:applykite",
+  "addresses": [
+   "https://www.applykite.com/positions/postdoctoral-research-positions-in-speech-decoding-bci-and-neuroprostheses-at-the-university-of-granada-iemj5sv8pk"
+  ]
  },
  {
   "id": "G022",
@@ -239,7 +306,10 @@
   "lab": "Neural Interface Lab (Shahsavari? see page)",
   "strict": true,
   "firstPublic": null,
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://www.rice-npl.com/"
+  ]
  },
  {
   "id": "G023",
@@ -250,7 +320,10 @@
   "lab": "Gulati",
   "strict": false,
   "firstPublic": "2026-08-18",
-  "channel": "social"
+  "channel": "social",
+  "addresses": [
+   "https://bsky.ahri.cloud/profile/tanujgulati.bsky.social/post/3mtf3lxbxzk2k"
+  ]
  },
  {
   "id": "G024",
@@ -261,7 +334,10 @@
   "lab": "Yadav",
   "strict": true,
   "firstPublic": null,
-  "channel": "social"
+  "channel": "social",
+  "addresses": [
+   "https://www.instalker.org/amolpyadav"
+  ]
  },
  {
   "id": "G025",
@@ -272,7 +348,11 @@
   "lab": "Marchesotti",
   "strict": true,
   "firstPublic": "2026-09-25",
-  "channel": "social"
+  "channel": "social",
+  "addresses": [
+   "https://jobs-in-photonics.com/jobs/hes-doctoral-student-assistant-phd-position-fns-project-brain-computer-interfaces-for-speech-and-language-disorders/",
+   "https://www.linkedin.com/posts/silviamarchesotti_assistant-e-hes-doctorant-e-phd-position-activity-7509189085278842882-3Q5B"
+  ]
  },
  {
   "id": "G026",
@@ -283,7 +363,10 @@
   "lab": "Bergmann (Neurostimulation Group)",
   "strict": false,
   "firstPublic": "2026-11-25",
-  "channel": "other:leibniz-stellenportal"
+  "channel": "other:leibniz-stellenportal",
+  "addresses": [
+   "https://www.leibniz-gemeinschaft.de/karriere/stellenportal/detail/job/show/Job/postdoctoral-researcher-mfd-software-development-and-signal-analysis-for-real-time-closed-loop-eeg-triggered-neuromodulation"
+  ]
  },
  {
   "id": "G027",
@@ -294,7 +377,10 @@
   "lab": "Institute of Mechanical and Electrical Engineering",
   "strict": false,
   "firstPublic": "2026-07-02",
-  "channel": "aggregator:arbejd.com"
+  "channel": "aggregator:arbejd.com",
+  "addresses": [
+   "https://app.arbejd.com/selected-job/1/469500c3-cb5c-4ce0-9f10-2c127da5a953"
+  ]
  },
  {
   "id": "G028",
@@ -305,7 +391,10 @@
   "lab": "Deffieux",
   "strict": true,
   "firstPublic": "2026-11-01",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://www.physicsformedicine.espci.fr/files/2026/11/Offre_PhD_Multimodal_BMI-1.pdf"
+  ]
  },
  {
   "id": "G029",
@@ -316,7 +405,10 @@
   "lab": "CLINATEC",
   "strict": true,
   "firstPublic": null,
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": [
+   "https://instn.cea.fr/post-doctorat/decodeur-neuronal-auto-adaptatif-pour-une-interface-cerveau-moelle-epiniere-clinique/"
+  ]
  },
  {
   "id": "G030",
@@ -327,7 +419,10 @@
   "lab": "CLINATEC signal processing",
   "strict": true,
   "firstPublic": null,
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": [
+   "https://cea-recrute.talent-soft.com/offre-de-emploi/imprimer-fiche-emploi-post-doctorant-en-neuro-ingenierie-et-traitement-du-signal-biomedical-h-f_40724.aspx"
+  ]
  },
  {
   "id": "G031",
@@ -338,7 +433,10 @@
   "lab": "Tiesinga",
   "strict": true,
   "firstPublic": "2026-10-27",
-  "channel": "academictransfer"
+  "channel": "academictransfer",
+  "addresses": [
+   "https://www.ru.nl/en/working-at/job-opportunities/postdoc-position-in-neuroai-biologically-grounded-neural-networks-for-cognition"
+  ]
  },
  {
   "id": "G032",
@@ -349,7 +447,10 @@
   "lab": "BCI team with Tiantan Hospital",
   "strict": true,
   "firstPublic": "2026-09-29",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "http://www.psych.ac.cn/team/rczp/202609/t20260929_8287470.html"
+  ]
  },
  {
   "id": "G033",
@@ -360,7 +461,10 @@
   "lab": "BCI team with Tiantan Hospital",
   "strict": true,
   "firstPublic": "2026-09-29",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "http://www.psych.ac.cn/team/rczp/202609/t20260929_8287470.html"
+  ]
  },
  {
   "id": "G034",
@@ -371,7 +475,10 @@
   "lab": "BCI Center, Institute of Biomedical and Health Engineering",
   "strict": true,
   "firstPublic": "2026-07-03",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://ibhe.siat.ac.cn/siat/ibhe/yjdy/njjk/jrwm/2026071517112435864/index.html"
+  ]
  },
  {
   "id": "G035",
@@ -382,7 +489,10 @@
   "lab": "Xiao",
   "strict": false,
   "firstPublic": "2026-09-22",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "http://www.cebsit.cas.cn/zpxxi/yjzl/202609/t20260922_8285824.html"
+  ]
  },
  {
   "id": "G036",
@@ -393,7 +503,10 @@
   "lab": "Wu (MINI-LAB)",
   "strict": true,
   "firstPublic": "2026-04-30",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://www.x-mol.com/groups/scut-minilab/news/115305"
+  ]
  },
  {
   "id": "G037",
@@ -404,7 +517,10 @@
   "lab": "Longhu Laboratory (Duan)",
   "strict": true,
   "firstPublic": "2026-08-22",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://www.bbmu.edu.cn/info/1038/90693.htm"
+  ]
  },
  {
   "id": "G038",
@@ -415,7 +531,10 @@
   "lab": "Cheng (Future Technology; PKU-Transcend BCI Lab)",
   "strict": false,
   "firstPublic": "2026-04-22",
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": [
+   "https://postdocs.pku.edu.cn/zpxx/5a08f36091444a6cb0d65276399eecd9.htm"
+  ]
  },
  {
   "id": "G039",
@@ -426,7 +545,10 @@
   "lab": "Brain Information Technology group (Hayashi)",
   "strict": false,
   "firstPublic": "2026-10-13",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://unit.aist.go.jp/deihrd07/keiyaku_koubo/list_dith_1_tkb.html"
+  ]
  },
  {
   "id": "G040",
@@ -437,7 +559,10 @@
   "lab": "Dynamic Brain Imaging (Kawanabe)",
   "strict": false,
   "firstPublic": null,
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://bicr.atr.jp/dbi/en/open-positions/"
+  ]
  },
  {
   "id": "G041",
@@ -448,7 +573,10 @@
   "lab": "Neuro-Machine Interface Lab (Lee)",
   "strict": true,
   "firstPublic": "2026-10-14",
-  "channel": "other:jobs.ac.kr"
+  "channel": "other:jobs.ac.kr",
+  "addresses": [
+   "https://jobs.ac.kr/recruit-detail/1963036"
+  ]
  },
  {
   "id": "G042",
@@ -459,7 +587,10 @@
   "lab": "BINP (Lee)",
   "strict": true,
   "firstPublic": null,
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://binp.kaist.ac.kr/"
+  ]
  },
  {
   "id": "G043",
@@ -470,7 +601,10 @@
   "lab": "Bio and Neural Interfaces Lab (Park)",
   "strict": true,
   "firstPublic": null,
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://www.bnilab.com/positions"
+  ]
  },
  {
   "id": "G044",
@@ -481,7 +615,10 @@
   "lab": "NeuroAI Lab (Kim)",
   "strict": false,
   "firstPublic": null,
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://nai.knu.ac.kr/join-us"
+  ]
  },
  {
   "id": "G045",
@@ -492,7 +629,10 @@
   "lab": "Fernandez Jover (Bioengineering Institute)",
   "strict": true,
   "firstPublic": "2026-11-18",
-  "channel": "other:umh-official-bulletin"
+  "channel": "other:umh-official-bulletin",
+  "addresses": [
+   "https://boumh.umh.es/files/2026/11/RR_03091_2026.pdf"
+  ]
  },
  {
   "id": "G046",
@@ -503,7 +643,10 @@
   "lab": "School of Medicine and Health / MIRMI",
   "strict": true,
   "firstPublic": "2026-06-29",
-  "channel": "other:tum-include"
+  "channel": "other:tum-include",
+  "addresses": [
+   "http://include.mytum.de/jobs/professuren/NewsArticle_20260629_120822"
+  ]
  },
  {
   "id": "G047",
@@ -514,7 +657,10 @@
   "lab": "Dept of Biomedical Engineering / School of Brain Sciences and Cognition",
   "strict": false,
   "firstPublic": null,
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": [
+   "https://bgu-academic-recruitment.my.site.com/Recruiters/VF_BGUPositions?Id=02iR6000001omAYIAY"
+  ]
  },
  {
   "id": "G048",
@@ -525,7 +671,10 @@
   "lab": "College of Engineering / Interdepartmental Center for Neural Interfaces",
   "strict": true,
   "firstPublic": "2025-12-08",
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": [
+   "https://utah.peopleadmin.com/postings/199257"
+  ]
  },
  {
   "id": "G049",
@@ -536,7 +685,10 @@
   "lab": "Dept of Biomedical Engineering (cluster hire)",
   "strict": true,
   "firstPublic": "2026-10-15",
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": [
+   "https://jobs.silkroad.com/BU/Faculty/jobs/317413"
+  ]
  },
  {
   "id": "G050",
@@ -547,7 +699,10 @@
   "lab": "Data Science and Society / neuroengineering cluster",
   "strict": false,
   "firstPublic": "2026-09-08",
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": [
+   "https://unc.peopleadmin.com/postings/325069"
+  ]
  },
  {
   "id": "G051",
@@ -558,7 +713,10 @@
   "lab": "Dept of Biomedical Engineering",
   "strict": true,
   "firstPublic": "2026-07-24",
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": [
+   "https://jobs.polyu.edu.hk/job_detail.php?job=260724013"
+  ]
  },
  {
   "id": "G052",
@@ -569,7 +727,10 @@
   "lab": "Dept of Language Science and Technology",
   "strict": false,
   "firstPublic": "2026-08-18",
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": [
+   "https://jobs.polyu.edu.hk/job_detail.php?job=260818012"
+  ]
  },
  {
   "id": "G053",
@@ -580,7 +741,10 @@
   "lab": "Stanford BCI/neuroprosthetics trial team (SOM)",
   "strict": true,
   "firstPublic": "2026-06-01",
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": [
+   "https://stanford.referrals.selectminds.com/jobs/clinical-neurotechnology-research-assistant-30967"
+  ]
  },
  {
   "id": "G054",
@@ -591,7 +755,10 @@
   "lab": "BrainGate (Hochberg)",
   "strict": true,
   "firstPublic": null,
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://www.braingate.org/our-team/join-our-team/"
+  ]
  },
  {
   "id": "G055",
@@ -602,7 +769,10 @@
   "lab": "BRAIN Unit Lab (Porcaro)",
   "strict": false,
   "firstPublic": "2026-11-03",
-  "channel": "social"
+  "channel": "social",
+  "addresses": [
+   "https://www.linkedin.com/posts/camillo-porcaro-ph-d-a52b5a5_universit%C3%A0-di-padova-activity-7523401743045390337-NfRl"
+  ]
  },
  {
   "id": "G056",
@@ -613,7 +783,10 @@
   "lab": "Nexus Lab (Meyyappan)",
   "strict": true,
   "firstPublic": "2026-08-25",
-  "channel": "social"
+  "channel": "social",
+  "addresses": [
+   "https://www.linkedin.com/posts/smeyyappan_graduate-student-opportunities-spring-2027-activity-7498089427450118144-sG5v"
+  ]
  },
  {
   "id": "G057",
@@ -624,7 +797,10 @@
   "lab": "Institute of Biomedical Engineering (Tahirbegi)",
   "strict": true,
   "firstPublic": "2026-10-06",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://bme.bogazici.edu.tr/en/announcements/phd-researcher-position-artificial-intellige/8492"
+  ]
  },
  {
   "id": "G058",
@@ -635,7 +811,10 @@
   "lab": "LIMB (Rakhshan)",
   "strict": false,
   "firstPublic": "2026-10-13",
-  "channel": "social"
+  "channel": "social",
+  "addresses": [
+   "https://www.linkedin.com/feed/update/urn:li:activity:7515791313535983617"
+  ]
  },
  {
   "id": "G059",
@@ -646,7 +825,10 @@
   "lab": "NeuralPC Lab (Shahriari)",
   "strict": true,
   "firstPublic": null,
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://web.uri.edu/neuralpclab/open-positions/ph-d-position/"
+  ]
  },
  {
   "id": "G060",
@@ -657,7 +839,10 @@
   "lab": "C3 lab (Sajad)",
   "strict": false,
   "firstPublic": "2026-07-31",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://www.icpbr.ac.cn/careers/job/bsh/202607/t20260727_851354.html"
+  ]
  },
  {
   "id": "G061",
@@ -668,7 +853,10 @@
   "lab": "Mueller-Putz (Institute of Neural Engineering)",
   "strict": true,
   "firstPublic": "2026-07-01",
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": [
+   "https://www.tugraz.at/sites/mibla/mitteilungsblaetter/studienjahr-2025-2026/19-stueck-1-juli-2026"
+  ]
  },
  {
   "id": "G062",
@@ -679,7 +867,10 @@
   "lab": "Rehab Neural Engineering Labs (Collinger)",
   "strict": true,
   "firstPublic": null,
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://www.rnel.pitt.edu/post-doc-position-development-robust-brain-computer-interfaces"
+  ]
  },
  {
   "id": "G063",
@@ -690,7 +881,10 @@
   "lab": "Si (School of Biomedical Engineering)",
   "strict": true,
   "firstPublic": "2026-06-30",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://suat-sz.edu.cn/swyxgcxy/info/1045/1298.htm"
+  ]
  },
  {
   "id": "G064",
@@ -701,7 +895,10 @@
   "lab": "Kozai (B.I.O.N.I.C. Lab)",
   "strict": true,
   "firstPublic": "2026-06-24",
-  "channel": "social"
+  "channel": "social",
+  "addresses": [
+   "https://www.linkedin.com/posts/tkozai_neuroscience-neuralengineering-braincomputerinterface-activity-7475509281929297920-x2ic"
+  ]
  },
  {
   "id": "G065",
@@ -712,7 +909,10 @@
   "lab": "Sun (Dept of Biomedical Engineering)",
   "strict": true,
   "firstPublic": "2026-06-13",
-  "channel": "aggregator:scholarnexus"
+  "channel": "aggregator:scholarnexus",
+  "addresses": [
+   "https://scholarnexus.ai/position/postdoctoral-fellow-in-biomedical-engineering?id=3928ffe0-6662-4f7f-9f5f-d9154ae6bd64"
+  ]
  },
  {
   "id": "G066",
@@ -723,7 +923,10 @@
   "lab": "Neural Engineering Center (Hu)",
   "strict": true,
   "firstPublic": "2026-06-09",
-  "channel": "lab-page"
+  "channel": "lab-page",
+  "addresses": [
+   "https://www.siat.ac.cn/yjdw/bsh/bshzp/202606/t20260609_8219694.html"
+  ]
  },
  {
   "id": "G067",
@@ -734,7 +937,10 @@
   "lab": "Neuroengineering Lab (Mildren)",
   "strict": false,
   "firstPublic": "2026-10-19",
-  "channel": "other:ubc-balance-falls-news"
+  "channel": "other:ubc-balance-falls-news",
+  "addresses": [
+   "https://balancefalls.ubc.ca/news/october-10-2026/postdoc-opening-neuroengineering-lab"
+  ]
  },
  {
   "id": "G068",
@@ -745,7 +951,8 @@
   "lab": "Prat Ortega / RNEL",
   "strict": false,
   "firstPublic": "2026-06-01",
-  "channel": "comp-neuro"
+  "channel": "comp-neuro",
+  "addresses": []
  },
  {
   "id": "G069",
@@ -756,7 +963,8 @@
   "lab": "Antolik / CSNG",
   "strict": true,
   "firstPublic": "2026-07-21",
-  "channel": "comp-neuro"
+  "channel": "comp-neuro",
+  "addresses": []
  },
  {
   "id": "G070",
@@ -767,7 +975,8 @@
   "lab": "Recanatesi",
   "strict": true,
   "firstPublic": "2026-08-28",
-  "channel": "comp-neuro"
+  "channel": "comp-neuro",
+  "addresses": []
  },
  {
   "id": "G071",
@@ -778,7 +987,8 @@
   "lab": "Fu",
   "strict": false,
   "firstPublic": "2026-11-23",
-  "channel": "comp-neuro"
+  "channel": "comp-neuro",
+  "addresses": []
  },
  {
   "id": "G072",
@@ -789,7 +999,8 @@
   "lab": "Liebe",
   "strict": false,
   "firstPublic": "2026-11-27",
-  "channel": "comp-neuro"
+  "channel": "comp-neuro",
+  "addresses": []
  },
  {
   "id": "G073",
@@ -800,7 +1011,8 @@
   "lab": "Stoeber",
   "strict": false,
   "firstPublic": "2026-09-11",
-  "channel": "comp-neuro"
+  "channel": "comp-neuro",
+  "addresses": []
  },
  {
   "id": "G074",
@@ -811,7 +1023,8 @@
   "lab": "Gontier",
   "strict": false,
   "firstPublic": "2026-10-01",
-  "channel": "comp-neuro"
+  "channel": "comp-neuro",
+  "addresses": []
  },
  {
   "id": "G075",
@@ -822,7 +1035,8 @@
   "lab": null,
   "strict": false,
   "firstPublic": "2026-10-22",
-  "channel": "bci-society-jobbank"
+  "channel": "bci-society-jobbank",
+  "addresses": []
  },
  {
   "id": "G076",
@@ -833,7 +1047,8 @@
   "lab": null,
   "strict": false,
   "firstPublic": "2026-08-26",
-  "channel": "bci-society-jobbank"
+  "channel": "bci-society-jobbank",
+  "addresses": []
  },
  {
   "id": "G077",
@@ -844,7 +1059,8 @@
   "lab": null,
   "strict": false,
   "firstPublic": "2026-09-18",
-  "channel": "bci-society-jobbank"
+  "channel": "bci-society-jobbank",
+  "addresses": []
  },
  {
   "id": "G078",
@@ -855,7 +1071,8 @@
   "lab": "Neuroprosthetics Lab (Stavisky/Brandman)",
   "strict": true,
   "firstPublic": "2026-10-08",
-  "channel": "uc-recruit"
+  "channel": "uc-recruit",
+  "addresses": []
  },
  {
   "id": "G079",
@@ -866,7 +1083,8 @@
   "lab": null,
   "strict": false,
   "firstPublic": "2026-07-21",
-  "channel": "uc-recruit"
+  "channel": "uc-recruit",
+  "addresses": []
  },
  {
   "id": "G080",
@@ -877,7 +1095,8 @@
   "lab": "College of Engineering",
   "strict": true,
   "firstPublic": "2026-11-17",
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": []
  },
  {
   "id": "G081",
@@ -888,7 +1107,8 @@
   "lab": "Gonzalez",
   "strict": false,
   "firstPublic": "2026-11-13",
-  "channel": "hr-system"
+  "channel": "hr-system",
+  "addresses": []
  },
  {
   "id": "G082",
@@ -899,7 +1119,8 @@
   "lab": null,
   "strict": false,
   "firstPublic": "2026-11-16",
-  "channel": "academictransfer"
+  "channel": "academictransfer",
+  "addresses": []
  },
  {
   "id": "G083",
@@ -910,6 +1131,7 @@
   "lab": null,
   "strict": false,
   "firstPublic": "2026-09-24",
-  "channel": "nature-careers"
+  "channel": "nature-careers",
+  "addresses": []
  }
 ]

@@ -38,7 +38,7 @@ async function liveListing(): Promise<readonly Listed[]> {
   const document = parseRoleDocument(JSON.parse(response.text));
   return document.roles
     .filter((role) => role.kind === "academic" && isOpen(role))
-    .map((role) => ({ employer: role.employer, title: role.title, lab: role.lab, foundOn: (role.foundAt ?? role.listedOn).slice(0, 10) }));
+    .map((role) => ({ employer: role.employer, title: role.title, lab: role.lab, foundOn: (role.foundAt ?? role.listedOn).slice(0, 10), address: role.applyUrl }));
 }
 
 const capture = parseCapture(readCapture());

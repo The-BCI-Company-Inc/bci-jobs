@@ -249,7 +249,7 @@ describe("a day of the collector over the lists", () => {
     const internet = new Internet();
     internet.answers.set(monthAddress("2026-11-20T06:00:00Z"), month.body);
     const before = integerField(asFields(await db.prepare("SELECT COUNT(*) AS n FROM sources WHERE organisation_id LIKE 'leads-%'").first(), "row"), "n", "row");
-    const ended = leadRole({ id: "comp-neuro:OLD", title: "Postdoc BCI old", postedOn: "2026-10-01", link: `${origin(`www.${HOME}`)}/jobs/old` }, { title: "Postdoc BCI old", lab: null, employer: "University of Leeds", place: null, deadline: "2026-11-10", postedOn: null, text: "Brain-computer interface.", descriptionHtml: null, kind: null, missing: [] }, "old-lead", "2026-11-01T06:00:00Z");
+    const ended = leadRole({ id: "comp-neuro:OLD", title: "Postdoc BCI old", postedOn: "2026-10-01", link: `${origin(`www.${HOME}`)}/jobs/old` }, { title: "Postdoc BCI old", lab: null, employer: "University of Leeds", place: null, deadline: "2026-11-10", postedOn: null, text: "Brain-computer interface.", descriptionHtml: null, kind: null, opens: true, missing: [] }, "old-lead", "2026-11-01T06:00:00Z");
     await applyPlan(db, LEADS_ORGANISATION, { outcome: "applied", writes: [{ role: ended, misses: 0, missingSince: null, changeStamp: null }], events: [] });
     await collect({ db, store: memoryStore(), catalogue: [], makeClient: () => internet.client(), requestBuild: null, confirmLive: null, labs: null, leads: true }, "2026-11-20T06:00:00Z");
     const sources = integerField(asFields(await db.prepare("SELECT COUNT(*) AS n FROM sources WHERE organisation_id LIKE 'leads-%' AND checked_at LIKE '2026-11-20%'").first(), "row"), "n", "row");

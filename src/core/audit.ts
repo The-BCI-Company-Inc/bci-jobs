@@ -1,6 +1,6 @@
 import { DoorError, asFields, asList, flagField, textField, textOrNullField } from "./door.ts";
 import { daysBetween } from "./dates.ts";
-import { institutionsAgree, titleWords } from "./merge.ts";
+import { institutionsAgree, normalAddress, titleWords } from "./merge.ts";
 
 export interface Captured {
   readonly id: string;
@@ -10,6 +10,7 @@ export interface Captured {
   readonly lab: string | null;
   readonly strict: boolean;
   readonly firstPublic: string | null;
+  readonly addresses: readonly string[];
 }
 
 export interface Listed {
@@ -17,6 +18,7 @@ export interface Listed {
   readonly title: string;
   readonly lab: string | null;
   readonly foundOn: string;
+  readonly address?: string;
 }
 
 export function parseCapture(raw: unknown): readonly Captured[] {
@@ -31,6 +33,12 @@ export function parseCapture(raw: unknown): readonly Captured[] {
       lab: textOrNullField(fields, "lab", where),
       strict: flagField(fields, "strict", where),
       firstPublic: textOrNullField(fields, "firstPublic", where),
+      addresses: asList(fields["addresses"] ?? [], `${where}.addresses`).map((address, at) => {
+        if (typeof address !== "string") {
+          throw new DoorError(`${where}.addresses[${at}]`, "expected text");
+        }
+        return address;
+      }),
     };
   });
 }
@@ -56,6 +64,10 @@ function wordsOf(text: string): ReadonlySet<string> {
 }
 
 export function isTheOpening(captured: Captured, listed: Listed): boolean {
+  const own = listed.address === undefined ? null : normalAddress(listed.address);
+  if (own !== null && captured.addresses.some((address) => normalAddress(address) === own)) {
+    return true;
+  }
   if (!institutionsAgree(captured.institution, listed.employer)) {
     return false;
   }

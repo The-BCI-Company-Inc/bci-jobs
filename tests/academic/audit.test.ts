@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { absoluteUrl } from "../../src/core/address.ts";
 import captureFile from "../../fixtures/academic/audit-gold.json";
 import { audit, chapman, isTheOpening, parseCapture, type Captured, type Listed } from "../../src/core/audit.ts";
 
@@ -8,7 +9,9 @@ function copyOf(entry: Captured): Listed {
   return { employer: entry.institution, title: entry.title, lab: entry.lab, foundOn: entry.firstPublic ?? "2026-11-28" };
 }
 
-const postdoc: Captured = { id: "T1", kind: "postdoc", title: "Postdoctoral Fellow, speech decoding with an intracranial interface", institution: "Northwestern University", lab: "Slutzky", strict: true, firstPublic: "2026-11-04" };
+const PAGE = `${absoluteUrl("/").replace(/\/$/, "").split("//")[0]}//www.example.org/page`;
+
+const postdoc: Captured = { id: "T1", kind: "postdoc", title: "Postdoctoral Fellow, speech decoding with an intracranial interface", institution: "Northwestern University", lab: "Slutzky", strict: true, firstPublic: "2026-11-04", addresses: [`${PAGE}/slutzky`] };
 
 describe("the first capture", () => {
   test("is the study's 83 openings, 51 of them strict and 64 with the day they were first public", () => {
@@ -81,6 +84,12 @@ describe("what is the same opening", () => {
     const group: Captured = { ...postdoc, lab: "Vuckovic (BCI group)", title: "PhD projects in BCI" };
     expect(isTheOpening(group, { employer: "Northwestern University", title: "Open positions: Biomedical Engineering BCI group", lab: null, foundOn: "2026-11-10" })).toBe(true);
     expect(isTheOpening(group, { employer: "Northwestern University", title: "Open positions: Biomedical Engineering group", lab: null, foundOn: "2026-11-10" })).toBe(false);
+  });
+
+  test("the address of the opening is enough, whatever it is called, and a different address does not make a different institution the same", () => {
+    const elsewhere: Listed = { employer: "University of Michigan", title: "Anything", lab: null, foundOn: "2026-11-10", address: `${PAGE}/slutzky/` };
+    expect(isTheOpening(postdoc, elsewhere)).toBe(true);
+    expect(isTheOpening(postdoc, { ...elsewhere, address: `${PAGE}/other` })).toBe(false);
   });
 
   test("a lab given only as a department is not mistaken for a principal investigator", () => {

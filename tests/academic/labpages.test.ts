@@ -206,6 +206,21 @@ describe("a week of the collector over lab pages", () => {
     expect(await leadState(vanishing?.url ?? "")).toBe("rejected");
   }, 60000);
 
+  test("a page that is a posting itself is listed without saying it is hiring, and the same words on a lab's page are not enough", async () => {
+    const internet = new Internet();
+    const posted = { url: `${origin("posting.labs.example")}/job/1`, lab: null, institution: "University of Leeds" };
+    const labPage = { url: `${origin("labpage.labs.example")}/job/1`, lab: "Quinn Lab", institution: "University of Leeds" };
+    const text = "<p>Decoding speech for a brain-computer interface; a brain-computer interface for people with paralysis; intracortical brain-computer interface arrays.</p>";
+    internet.answers.set(posted.url, `<html><head><title>Postdoctoral Researcher in Brain-Computer Interfaces</title></head><body>${text}</body></html>`);
+    internet.answers.set(labPage.url, `<html><head><title>Postdoctoral Researcher in Brain-Computer Interfaces</title></head><body>${text}</body></html>`);
+    const marked = { url: `${origin("marked.labs.example")}/job/2`, lab: "Quinn Lab", institution: "University of Leeds" };
+    internet.answers.set(marked.url, `<html><head><title>Associate II</title><script type="application/ld+json">${JSON.stringify({ "@type": "JobPosting", title: "Associate II", description: text, datePosted: "2027-03-30", hiringOrganization: { name: "University of Leeds" } })}</script></head><body></body></html>`);
+    await run(internet, "2027-04-01T06:00:00Z", [posted, labPage, marked]);
+    expect(await leadState(posted.url)).toBe("listed");
+    expect(await leadState(labPage.url)).toBe("rejected");
+    expect(await leadState(marked.url)).toBe("listed");
+  }, 60000);
+
   test("no more than twenty pages are read in a run, the oldest first, and the rest wait for the next", async () => {
     const internet = new Internet();
     const many = Array.from({ length: 25 }, (_, index) => ({ url: `${origin(`lab${index}.many.example`)}/jobs`, lab: null, institution: "University of Leeds" }));

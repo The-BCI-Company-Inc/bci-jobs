@@ -1,5 +1,8 @@
+import labPagesFile from "../data/lab-pages.json" with { type: "json" };
 import captureFile from "../fixtures/academic/audit-gold.json" with { type: "json" };
 import { isTheOpening, parseCapture } from "../src/core/audit.ts";
+import { parseLabPages } from "../src/core/lab-pages.ts";
+import { normalAddress } from "../src/core/merge.ts";
 import { parseRoleDocument } from "../src/core/parse.ts";
 import { isOpen, type Position, type Role } from "../src/core/role.ts";
 import { SITE_ORIGIN } from "../src/core/site.ts";
@@ -17,6 +20,7 @@ if (snapshot.status !== 200) {
   process.exit(1);
 }
 const capture = parseCapture(captureFile);
+const studyPages = new Set(parseLabPages(labPagesFile).map((page) => normalAddress(page.url)));
 const academic = parseRoleDocument(JSON.parse(snapshot.text))
   .roles.filter((role) => role.kind === "academic" && isOpen(role))
   .sort((left, right) => (left.listedOn < right.listedOn ? 1 : left.listedOn > right.listedOn ? -1 : left.id.localeCompare(right.id)));
@@ -40,9 +44,9 @@ async function judge(role: Role): Promise<Verdict> {
   if (role.deadline !== null && role.deadline < today) {
     problems.push(`its closing date ${role.deadline} has passed`);
   }
-  const inCapture = capture.some((entry) => isTheOpening(entry, { employer: role.employer, title: role.title, lab: role.lab, foundOn: today }));
-  if (!inCapture && !SOURCES_THAT_NAME_THE_OPENING.test(role.id)) {
-    problems.push("it is neither in the capture nor from a source that names the opening itself");
+  const inCapture = capture.some((entry) => isTheOpening(entry, { employer: role.employer, title: role.title, lab: role.lab, foundOn: today, address: role.applyUrl }));
+  if (!inCapture && !studyPages.has(normalAddress(role.applyUrl)) && !SOURCES_THAT_NAME_THE_OPENING.test(role.id)) {
+    problems.push("it is not in the capture, not a page the study read and not from a source that names the opening itself");
   }
   return { role, problems };
 }

@@ -4,6 +4,7 @@ import { asFields, textField, textOrNullField } from "../src/core/door.ts";
 import { parseLabPages, type LabPage } from "../src/core/lab-pages.ts";
 import { leadWords, pageTitle, plainOfPage } from "../src/core/leads.ts";
 import { type Lab } from "../src/core/registry.ts";
+import { postingIn } from "./adapters/jsonld.ts";
 import { type PoliteClient } from "./conduct.ts";
 import { type NewEvent } from "./events.ts";
 import { LAB_PAGE_LIST, MAX_ATTEMPTS, closeRole, resolveLeads } from "./leads.ts";
@@ -112,7 +113,8 @@ async function checkPage(ctx: LabPagesContext, page: DuePage, events: NewEvent[]
     }
     return { changed: false, lead: false };
   }
-  const text = plainOfPage(answer.body);
+  const posting = postingIn(answer.body);
+  const text = `${plainOfPage(answer.body)} ${posting?.descriptionHtml === null || posting?.descriptionHtml === undefined ? "" : plainOfPage(posting.descriptionHtml)}`.trim();
   const hash = await sha256Hex(text);
   const changed = page.hash !== hash;
   await ctx.db
