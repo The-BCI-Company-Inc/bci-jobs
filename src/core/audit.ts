@@ -43,7 +43,12 @@ const NOT_A_NAME = new Set(["school", "department", "dept", "center", "centre", 
 function namesIn(lab: string | null): readonly string[] {
   const text = lab ?? "";
   const candidates = [text.split(/[\s(,/]+/)[0] ?? "", /\(\s*([^\s)]+)/.exec(text)?.[1] ?? ""];
-  return candidates.filter((word) => /^[A-Z\u00C0-\u00DD][a-z\u00DF-\u024F'-]{2,}$/.test(word) && !NOT_A_NAME.has(word.toLowerCase())).map((word) => word.toLowerCase());
+  return candidates.filter((word) => /^[A-Z\u00C0-\u00DD][A-Za-z\u00DF-\u024F'-]{2,}$/.test(word) && word !== word.toUpperCase() && !NOT_A_NAME.has(word.toLowerCase())).map((word) => word.toLowerCase());
+}
+
+function bracketedWords(lab: string | null): readonly string[] {
+  const inside = /\(([^)]+)\)/.exec(lab ?? "")?.[1] ?? "";
+  return inside.toLowerCase().split(/[^a-z0-9]+/).filter((word) => word.length >= 3);
 }
 
 function wordsOf(text: string): ReadonlySet<string> {
@@ -56,6 +61,10 @@ export function isTheOpening(captured: Captured, listed: Listed): boolean {
   }
   const words = wordsOf(`${listed.title} ${listed.lab ?? ""}`);
   if (namesIn(captured.lab).some((name) => words.has(name))) {
+    return true;
+  }
+  const bracketed = bracketedWords(captured.lab);
+  if (bracketed.length >= 2 && bracketed.every((word) => words.has(word))) {
     return true;
   }
   const a = titleWords(captured.title);

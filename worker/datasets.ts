@@ -6,7 +6,7 @@ import { type ObjectStore } from "./object-store.ts";
 import { buildDocument } from "./snapshot.ts";
 
 export const DATASET_KEYS = { roles: "datasets/roles.json", events: "datasets/events.jsonl", labs: "datasets/labs.csv" } as const;
-export const PUBLIC_EVENT_PREFIXES = ["role.", "source.", "gate.", "snapshot.", "publish.", "posting."] as const;
+export const PUBLIC_EVENT_PREFIXES = ["role.", "source.", "gate.", "snapshot.", "publish.", "posting.", "award."] as const;
 export const MAX_EVENT_LINES = 500000;
 
 export interface DatasetRun {

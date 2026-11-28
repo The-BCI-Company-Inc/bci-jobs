@@ -208,6 +208,9 @@ describe("the weekly refresh", () => {
       expect(store.keys().sort()).toEqual(["datasets/labs.csv", REGISTRY_STATE_KEY]);
       const events = await listEvents(clean.db, 5);
       expect(events[0]).toMatchObject({ kind: "registry.refreshed", detail: { labs: few.length + 4, failed: "" } });
+      const starts = (await listEvents(clean.db, 50)).filter((event) => event.kind === "award.started");
+      expect(starts).toHaveLength(4);
+      expect(JSON.stringify(starts[0]?.detail)).toMatch(/^\{"person":"[^"]+","institution":"[^"]+","started":"\d{4}-\d{2}-\d{2}"\}$/);
     } finally {
       await clean.dispose();
     }

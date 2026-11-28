@@ -193,5 +193,6 @@ The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academi
   - Scope: `worker/search.ts`, `src/core/search.ts`, `worker/leads.ts`, `data/search-queries.json`, `fixtures/academic/`
 - [ ] 49. AC19. The funding signal is recorded for a year, so the question can be answered
   - Problem: hiring is expected to follow funding and papers; the study could pair 4 US openings with a funded PI and found no defensible lead. New award starts and posting dates per lab are kept as events; after a year the program prints the share of labs with a new award that post within 180 days against labs without one.
+  - Waiting on: the first weekly registry run (Wednesday 2026-12-02 05:00 UTC) to be seen recording `award.started`, and a year of them.
   - Done when: `pnpm exec vitest run tests/academic/funding-signal.test.ts`
-  - Scope: `worker/registry.ts`, `workshop/funding-signal.ts`
+  - Scope: `worker/registry.ts`, `worker/datasets.ts`, `src/core/funding-signal.ts`, `workshop/funding-signal.ts`

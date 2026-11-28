@@ -75,6 +75,14 @@ describe("what is the same opening", () => {
     expect(isTheOpening(rehab, { employer: "Northwestern University", title: "Open positions: Collinger Lab", lab: null, foundOn: "2026-11-10" })).toBe(true);
   });
 
+  test("a lab known by a name that is not a surname is the same when the listing carries the name, and a bracket of several words must all be there", () => {
+    const named: Captured = { ...postdoc, lab: "BrainGate (Hochberg)", title: "Clinical neurotechnology research assistant" };
+    expect(isTheOpening(named, { employer: "Northwestern University", title: "Open positions: BrainGate", lab: "BrainGate", foundOn: "2026-11-10" })).toBe(true);
+    const group: Captured = { ...postdoc, lab: "Vuckovic (BCI group)", title: "PhD projects in BCI" };
+    expect(isTheOpening(group, { employer: "Northwestern University", title: "Open positions: Biomedical Engineering BCI group", lab: null, foundOn: "2026-11-10" })).toBe(true);
+    expect(isTheOpening(group, { employer: "Northwestern University", title: "Open positions: Biomedical Engineering group", lab: null, foundOn: "2026-11-10" })).toBe(false);
+  });
+
   test("a lab given only as a department is not mistaken for a principal investigator", () => {
     const department: Captured = { ...postdoc, lab: "School of Biomedical Engineering", title: "Neural engineering postdoc" };
     expect(isTheOpening(department, { employer: "Northwestern University", title: "School newsletter editor", lab: null, foundOn: "2026-11-10" })).toBe(false);

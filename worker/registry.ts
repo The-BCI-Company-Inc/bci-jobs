@@ -1,5 +1,6 @@
 import { type Lab, type Registry, type RegistrySources, type RegistryState, type AwardRecord, type PaperRecord, foldPapers, labsCsv, mergeAwards, parseNihAwards, parseNsfAwards, parseEuropePmcPage, parseRegistryState } from "../src/core/registry.ts";
 import { recordEvent } from "./events.ts";
+import { recordEvents } from "./store.ts";
 import { type ObjectStore } from "./object-store.ts";
 import { type PoliteClient } from "./conduct.ts";
 import { type Database } from "./database.ts";
@@ -128,6 +129,8 @@ export async function runRegistry(ctx: RegistryContext, now: string): Promise<Re
   };
   await ctx.store.put(REGISTRY_STATE_KEY, JSON.stringify(next));
   await ctx.store.put(DATASET_KEYS.labs, labsCsv(labs));
+  const started = awards.flatMap((award) => (award.started === null ? [] : [{ at: now, kind: "award.started", roleId: null, detail: { person: award.person, institution: award.institution, started: award.started } }]));
+  await recordEvents(ctx.db, started);
   const run = { papers: papers.papers.length, awards: awards.length, labs: labs.length, added: labs.length - state.labs.length, failed };
   await recordEvent(ctx.db, { at: now, kind: "registry.refreshed", roleId: null, detail: { ...run, failed: failed.join(",") } });
   return run;
