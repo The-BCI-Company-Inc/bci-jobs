@@ -39,10 +39,11 @@ export function roleMeta(role: Role): PageMeta {
   const lead = open
     ? `${role.employer}, ${where}. Listed ${formatShortDate(role.listedOn)}.`
     : `${role.employer}, ${where}. No longer open: closed ${formatShortDate(role.closedOn ?? role.listedOn)}.`;
+  const named = role.title.toLowerCase().includes(role.employer.toLowerCase()) ? role.title : `${role.title} at ${role.employer}`;
   return {
-    title: `${role.title} at ${role.employer} | ${SITE_NAME}`,
+    title: `${named} | ${SITE_NAME}`,
     description: lead,
-    imageAlt: `${role.title} at ${role.employer}, ${where}, in black type on a white background, with ${SITE_NAME} below.`,
+    imageAlt: `${named}, ${where}, in black type on a white background, with ${SITE_NAME} below.`,
   };
 }
 
@@ -70,7 +71,7 @@ export function roleFacts(role: Role): readonly RoleFact[] {
   if (role.deadline !== null) {
     facts.push({ label: "Apply by", value: role.deadline });
   }
-  if (role.level !== NOT_STATED) {
+  if (role.level !== NOT_STATED && role.level !== role.position) {
     facts.push({ label: "Level", value: role.level });
   }
   if (role.pay !== null) {

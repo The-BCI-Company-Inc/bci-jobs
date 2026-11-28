@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import labsFile from "../../data/labs.json";
 import { admission, positionOf, strictWordCount } from "../../src/core/academic.ts";
 import { jobPosting } from "../../src/core/job-posting.ts";
-import { roleFacts } from "../../src/core/pages.ts";
+import { roleFacts, roleMeta } from "../../src/core/pages.ts";
 import { parseRole } from "../../src/core/parse.ts";
 import { parseLabs } from "../../src/core/registry.ts";
 import { mentionsNeuro } from "../../src/core/relevance.ts";
@@ -43,6 +43,8 @@ describe("the position a title names", () => {
     ["Assistant Professor of Neurosurgery", "Faculty"],
     ["Research Software Engineer, neural decoding", "Research engineer"],
     ["Laboratory Manager", "Staff"],
+    ["Junior Specialist-Neuroprosthetics Lab", "Staff"],
+    ["Assistant Professional Researcher – Ferguson lab", "Staff"],
     ["Research Associate", "Staff"],
     ["Core Facility Manager", "Facility"],
   ] as const)("%s is %s", (title, position) => {
@@ -113,5 +115,12 @@ describe("an academic role as a record", () => {
     expect(roleFacts(role).map((fact) => [fact.label, fact.value])).toEqual([["Position", "Postdoc"], ["Apply by", "2026-12-15"]]);
     expect(jobPosting(role)?.validThrough).toBe("2026-12-15");
     expect(jobPosting(parseRole(roleFields({}), "role"))).not.toHaveProperty("validThrough");
+  });
+
+  test("a level that repeats the position is stated once, and a title that already names the employer is not followed by it", () => {
+    const role = parseRole(roleFields({ kind: "academic", position: "Postdoc", level: "Postdoc", title: "Postdoc in the Gao lab, Tsinghua University" }), "role");
+    expect(roleFacts(role).map((fact) => fact.label)).toEqual(["Position"]);
+    expect(roleMeta(role).title).toBe("Postdoc in the Gao lab, Tsinghua University | BCI.JOBS");
+    expect(roleMeta(parseRole(roleFields({ title: "Postdoctoral researcher" }), "role")).title).toBe("Postdoctoral researcher at Tsinghua University | BCI.JOBS");
   });
 });

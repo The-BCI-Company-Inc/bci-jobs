@@ -7,7 +7,7 @@ const POSITION_RULES: readonly (readonly [Position, RegExp])[] = [
   ["Faculty", /\b((?:assistant|associate|full|tenure[\s-]track|tenured)\s+professor|professor|lecturer|reader|faculty|chair|principal investigator|group leader|tenure[\s-]track)\b/i],
   ["Research engineer", /\b(research (?:software )?engineer|research software|software engineer|data scientist|scientific programmer|research programmer|electronics engineer|hardware engineer|signal processing engineer)\b/i],
   ["Facility", /\b(core facility|facility manager|facility director|imaging facility|neurosurgery core|operating room|surgical core|vivarium|animal facility)\b/i],
-  ["Staff", /\b(research (?:assistant|associate|coordinator|technician)|lab(?:oratory)? (?:manager|technician|coordinator)|technician|coordinator|research specialist|clinical research|project manager|administrator)\b/i],
+  ["Staff", /\b(specialist|professional researcher|project scientist|research scientist|research (?:assistant|associate|coordinator|technician)|lab(?:oratory)? (?:manager|technician|coordinator)|technician|coordinator|research specialist|clinical research|project manager|administrator)\b/i],
 ];
 
 export function positionOf(title: string): Position | null {

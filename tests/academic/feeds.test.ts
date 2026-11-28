@@ -11,6 +11,7 @@ import { employerAndPlace } from "../../worker/adapters/jobbank.ts";
 import { collect, type CollectContext } from "../../worker/collect.ts";
 import { PoliteClient, type Clock, type TransportResponse } from "../../worker/conduct.ts";
 import { type Database } from "../../worker/database.ts";
+import { roleFromPosting } from "../../worker/door.ts";
 import { listEvents } from "../../worker/events.ts";
 import { buildDocument } from "../../worker/snapshot.ts";
 import { readOrganisationRoles } from "../../worker/store.ts";
@@ -91,6 +92,19 @@ describe("the UC Recruit feed, as it really was", () => {
       ["JPF06205", `${home}/JPF06205`, "2028-03-23"],
       ["JPF06272", `${home}/JPF06272`, "2028-04-19"],
     ]);
+  });
+});
+
+describe("a closing date that is really a final date", () => {
+  const posting = adapterFor("ucrecruit")?.parseList(ucsf.body, "ucsf")[0];
+
+  test("a date within a year is shown as the date to apply by; one further away is left empty", () => {
+    if (posting === undefined) {
+      throw new Error("the recorded feed has no entry");
+    }
+    const sight = { organisation: campus, now: "2026-11-01T06:00:00Z", existing: undefined, takenSlugs: new Set<string>() };
+    expect(roleFromPosting({ ...posting, deadline: "2027-03-03" }, sight).deadline).toBe("2027-03-03");
+    expect(roleFromPosting({ ...posting, deadline: "2028-05-05" }, sight).deadline).toBeNull();
   });
 });
 

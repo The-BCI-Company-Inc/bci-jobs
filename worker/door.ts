@@ -3,6 +3,7 @@ import { type CatalogueEntry } from "../src/core/catalogue.ts";
 import { DoorError } from "../src/core/door.ts";
 import { plainText, toBlocks } from "../src/core/html-door.ts";
 import { positionOf } from "../src/core/academic.ts";
+import { daysBetween } from "../src/core/dates.ts";
 import { NOT_STATED, type Role } from "../src/core/role.ts";
 import { tagTitle } from "../src/core/tags.ts";
 import { vendorApplyDomains } from "./adapters/vendor-hosts.ts";
@@ -11,6 +12,7 @@ import { type Posting } from "./adapters/types.ts";
 export const MAX_TITLE_CHARACTERS = 200;
 export const MAX_PLACE_CHARACTERS = 120;
 export const MAX_SLUG_CHARACTERS = 80;
+export const MAX_DEADLINE_DAYS = 400;
 
 const EVERGREEN_TITLE = /\b(talent (pool|community|network)|general application|future opportunities|join our|don.?t see your role)\b/i;
 const SOURCE_ID_SHAPE = /^[A-Za-z0-9._-]{1,80}$/;
@@ -129,7 +131,7 @@ export function roleFromPosting(posting: Posting, sight: Sight): Role {
     drawn: false,
     kind: organisation.kind,
     position: organisation.kind === "academic" ? positionOf(title) : null,
-    deadline: posting.deadline,
+    deadline: posting.deadline !== null && daysBetween(now.slice(0, 10), posting.deadline) > MAX_DEADLINE_DAYS ? null : posting.deadline,
   };
   const unchanged = existing !== undefined && shown(existing) === shown(candidate) && existing.closedOn === null;
   return { ...candidate, updatedAt: unchanged ? existing.updatedAt : now };
