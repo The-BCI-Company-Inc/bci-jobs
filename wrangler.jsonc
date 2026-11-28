@@ -39,7 +39,7 @@
       ],
       "secrets": { "required": ["DEPLOY_HOOK_URL", "MAIL_SECRET", "OWNER_EMAIL"] },
       "vars": { "ENVIRONMENT": "production", "DIGEST_ENABLED": "false" },
-      "build": { "command": "node workshop/bootstrap-site.ts || (pnpm snapshot:fetch && pnpm check:static && pnpm build:production && node workshop/check-dist.ts)" }
+      "build": { "command": "node workshop/bootstrap-site.ts || (pnpm snapshot:fetch && pnpm check:build && pnpm build:production && node workshop/check-dist.ts)" }
     }
   }
 }

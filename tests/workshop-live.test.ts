@@ -70,3 +70,13 @@ describe("a page read through the resolver when the laptop cannot find the host"
     expect(answer.text).toBe("hello\n\nworld");
   });
 });
+
+describe("the checks a production build runs", () => {
+  test("are the fast static ones: no lint and no tests, so a slow build container can never block a publish", () => {
+    const result = run("node", ["workshop/check.ts", "--for-build"]);
+    expect(result.ok).toBe(true);
+    expect(result.output).toContain("parts, names and wiring");
+    expect(result.output).not.toContain("lint (");
+    expect(result.output).not.toMatch(/\btests\b/);
+  });
+});

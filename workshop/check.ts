@@ -5,6 +5,7 @@ interface Step {
   readonly command: string;
   readonly args: readonly string[];
   readonly build: boolean;
+  readonly slow?: boolean;
 }
 
 const steps: readonly Step[] = [
@@ -12,20 +13,21 @@ const steps: readonly Step[] = [
   { name: "types", command: "pnpm", args: ["exec", "tsc", "--noEmit"], build: false },
   { name: "cloudflare types from wrangler.jsonc", command: "pnpm", args: ["exec", "wrangler", "types", "--strict-vars=false"], build: false },
   { name: "types (worker)", command: "pnpm", args: ["exec", "tsc", "-p", "worker", "--noEmit"], build: false },
-  { name: "lint (rules the repository refuses)", command: "pnpm", args: ["exec", "eslint", ".", "--max-warnings", "0"], build: false },
+  { name: "lint (rules the repository refuses)", slow: true, command: "pnpm", args: ["exec", "eslint", ".", "--max-warnings", "0"], build: false },
   { name: "generated files match their source", command: "node", args: ["workshop/generate.ts", "--check"], build: false },
   { name: "parts, names and wiring", command: "node", args: ["workshop/check-repository.ts"], build: false },
-  { name: "tests", command: "pnpm", args: ["exec", "vitest", "run"], build: false },
+  { name: "tests", slow: true, command: "pnpm", args: ["exec", "vitest", "run"], build: false },
   { name: "astro check (pages)", command: "pnpm", args: ["exec", "astro", "check"], build: true },
   { name: "build", command: "pnpm", args: ["exec", "astro", "build"], build: true },
   { name: "built site (size, images, html, hosts, sitemap)", command: "node", args: ["workshop/check-dist.ts"], build: true },
 ];
 
-const staticOnly = process.argv.includes("--static");
+const staticOnly = process.argv.includes("--static") || process.argv.includes("--for-build");
+const forBuild = process.argv.includes("--for-build");
 const failures: string[] = [];
 
 for (const step of steps) {
-  if (staticOnly && step.build) {
+  if ((staticOnly && step.build) || (forBuild && step.slow === true)) {
     continue;
   }
   const started = Date.now();
