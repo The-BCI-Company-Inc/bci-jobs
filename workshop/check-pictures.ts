@@ -6,16 +6,21 @@ const screens = [
   "list-filtered",
   "email-panel",
   "list-page2-bottom",
-  "role-long-top",
-  "role-long-full",
-  "role-none",
   "joined",
   "phone-list",
   "phone-filters",
   "phone-email-sheet",
-  "phone-role-long",
 ];
-const mineOnly = ["mine-role-short", "mine-role-closed", "mine-phone-role-closed"];
+const mineOnly = [
+  "mine-role-long-top",
+  "mine-role-long-full",
+  "mine-role-short",
+  "mine-role-none",
+  "mine-role-closed",
+  "mine-role-sticky-bar",
+  "mine-phone-role-long",
+  "mine-phone-role-closed",
+];
 
 const expected = [...screens.flatMap((screen) => [`mine-${screen}`, `prototype-${screen}`]), ...mineOnly];
 const missing = expected.filter((name) => pngDimensions(readBytes(`docs/pictures/${name}.png`) ?? new Uint8Array()) === undefined);

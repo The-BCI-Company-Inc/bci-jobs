@@ -106,7 +106,7 @@ a{color:inherit}
 @media (hover:hover) and (pointer:fine){.pgb:not(:disabled):not([aria-current]):hover{background:var(--sel)}}
 .pager-m{display:none}
 .role{width:min(680px,100%);margin:0 auto}
-.role-top{display:flex;justify-content:space-between;align-items:center;padding:12px 0 18px;font-size:13px}
+.role-top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;height:52px;margin-bottom:8px;background:var(--bg);font-size:13px}
 .back{text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
 .pos{display:flex;align-items:center;gap:4px;color:var(--mut);font-variant-numeric:tabular-nums}
 .step{width:32px;height:32px;border-radius:8px;background:none;border:0;color:var(--mut);font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform 160ms var(--ease-out)}
@@ -117,12 +117,6 @@ a{color:inherit}
 .role-title h1{margin:0;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 .role-title .pl{margin-top:8px;font-size:15px;color:var(--mut)}
 .drawn{margin:14px auto 0;font-size:12px;color:var(--mut);text-align:center}
-.kv{margin-top:26px;border-top:1px solid var(--line)}
-.kv div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
-.kv dt,.kv dd{margin:0}
-.kv dt{color:var(--mut)}
-.kv dd{text-align:right}
-.kv dd.mut{color:var(--mut)}
 .apply{margin-top:26px}
 .apply .btn{width:100%;height:48px;font-size:15px}
 .apply p{margin:10px 0 0;text-align:center;font-size:12px;color:var(--mut)}
@@ -132,7 +126,6 @@ a{color:inherit}
 .desc ul{margin:6px 0 0;padding:0;list-style:none}
 .desc li{margin-top:6px;padding-left:18px;text-indent:-18px}
 .desc li::before{content:"\2022";display:inline-block;width:18px;text-indent:0;text-align:left}
-.apply.closing{margin-top:34px}
 .joined{text-align:center;padding:96px 0 0}
 .joined h1{margin:0;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
 .joined p{margin:10px 0 0;font-size:15px;color:var(--mut)}

@@ -69,3 +69,9 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Waiting on: the data system's health record, a dead-man's switch account, and the owner's choice of channel.
   - Done when: `node workshop/check-observability.ts`
   - Scope: `src/pages/status.astro`, `workshop/`
+- [ ] 14. Role page: header facts and section layout
+  - Problem: the role page's header facts (what the role is, when it was listed and confirmed, where it was found), its section layout and the place of Apply and the sticky bar's small Apply are not decided; board 11 is being redrawn on a real posting.
+  - Built today: the route, the data wiring, the closed state, the sticky back, position and previous/next bar, a centred title block (employer in small capitals, role 28 px semibold, place 15 px grey), one Apply, and the description as sanitized text in a plain 680 px column. No facts table.
+  - Waiting on: the decided layout from the lead, after board 11.
+  - Done when: `pnpm exec vitest run tests/role-page.test.ts`
+  - Scope: `src/site/RoleView.astro`, `src/site/styles/site.css`, `src/browser/role-page.ts`

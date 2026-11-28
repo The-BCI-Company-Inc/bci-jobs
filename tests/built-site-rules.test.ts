@@ -52,6 +52,16 @@ describe("every page says what it is", () => {
     expect(htmlViolations("index.html", goodPage('<script type="application/ld+json">{"@type": "JobPosting"}</script>'))[0]?.message).toContain("JobPosting");
   });
 
+  test("a second Apply button is refused", () => {
+    const page = goodPage("", '<h1>Role</h1><a data-apply href="https://example.com/a">Apply</a><a data-apply href="https://example.com/a">Apply</a>');
+    expect(htmlViolations("index.html", page)[0]?.message).toContain("2 Apply buttons");
+  });
+
+  test("a closed role that offers Apply is refused", () => {
+    const page = goodPage("", '<h1>Role</h1><p>This role closed on Nov 24 and is no longer open.</p><a data-apply href="https://example.com/a">Apply</a>');
+    expect(htmlViolations("index.html", page)[0]?.message).toContain("closed role");
+  });
+
   test("addresses are read from the file's place", () => {
     expect(addressOfPage("role/x/index.html")).toBe("/role/x/");
     expect(addressOfPage("index.html")).toBe("/");

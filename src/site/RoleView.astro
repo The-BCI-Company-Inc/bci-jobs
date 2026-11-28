@@ -1,9 +1,9 @@
 ---
-import { formatInstant, formatLongDate, formatShortDate } from "../core/dates.ts";
+import { formatShortDate } from "../core/dates.ts";
 import { parseDescription } from "../core/describe.ts";
 import { placeText } from "../core/places.ts";
 import { rowHtml } from "../core/markup.ts";
-import { NOT_STATED, isOpen, listedRole, type Role } from "../core/role.ts";
+import { isOpen, listedRole, type Role } from "../core/role.ts";
 
 interface Props {
   readonly role: Role;
@@ -15,14 +15,6 @@ const open = isOpen(role);
 const eyebrow = role.lab === null ? role.employer : `${role.employer} · ${role.lab}`;
 const blocks = role.description === null ? [] : parseDescription(role.description.text);
 const similarRows = alike.map((other) => rowHtml(listedRole(other), false, "")).join("");
-const facts: readonly (readonly [string, string, boolean])[] = [
-  ["Function", role.fn, false],
-  ["Level", role.level, role.level === NOT_STATED],
-  ["Modality", role.modality, role.modality === NOT_STATED],
-  ["Listed", formatLongDate(role.listedOn), false],
-  open ? ["Last confirmed open", formatInstant(role.confirmedOpenAt), false] : ["Closed", formatLongDate(role.closedOn ?? role.listedOn), false],
-  ["Found at", role.foundAt ?? "–", true],
-];
 ---
 <section class="view role" id="viewRole" aria-label="Role" data-role-id={role.id}>
   <div class="role-top">
@@ -40,11 +32,6 @@ const facts: readonly (readonly [string, string, boolean])[] = [
   </div>
   {role.drawn ? <p class="drawn">Drawn example, not a real posting.</p> : null}
   {open ? null : <p class="notice">This role closed on {formatShortDate(role.closedOn ?? role.listedOn)} and is no longer open.</p>}
-  <dl class="kv">
-    {facts.map(([name, value, muted]) => (
-      <div><dt>{name}</dt><dd class={muted ? "mut" : undefined}>{value}</dd></div>
-    ))}
-  </dl>
   {open ? (
     <div class="apply">
       <a class="btn btn-primary" data-apply href={role.applyUrl} target="_blank" rel="noopener noreferrer">Apply at {role.employer} ↗</a>
@@ -57,12 +44,6 @@ const facts: readonly (readonly [string, string, boolean])[] = [
       {blocks.map((block) =>
         block.kind === "heading" ? <h2>{block.text}</h2> : block.kind === "paragraph" ? <p>{block.text}</p> : <ul>{block.items.map((item) => <li>{item}</li>)}</ul>,
       )}
-    </div>
-  ) : null}
-  {open && blocks.length > 0 ? (
-    <div class="apply closing">
-      <a class="btn btn-primary" href={role.applyUrl} target="_blank" rel="noopener noreferrer">Apply at {role.employer} ↗</a>
-      <p>Opens {role.employer}’s own page. BCI.JOBS does not take applications.</p>
     </div>
   ) : null}
   {open ? null : (

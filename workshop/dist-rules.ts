@@ -71,6 +71,13 @@ export function htmlViolations(page: string, html: string): Violation[] {
   if (/"@type"\s*:\s*"JobPosting"/.test(html) && !html.includes('class="desc"')) {
     fail("JobPosting markup is only for a role page that shows the employer's full description.");
   }
+  const applies = (html.match(/data-apply/g) ?? []).length;
+  if (applies > 1) {
+    fail(`Has ${applies} Apply buttons; a role page has one, and a closed role has none.`);
+  }
+  if (html.includes("This role closed on") && applies > 0) {
+    fail("A closed role shows the date it closed in place of Apply; it must not offer Apply.");
+  }
   return found;
 }
 
