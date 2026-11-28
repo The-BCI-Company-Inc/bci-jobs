@@ -1,5 +1,6 @@
 ---
 import Layout from "../../site/Layout.astro";
+import JobPostingScript from "../../site/JobPostingScript.astro";
 import RoleView from "../../site/RoleView.astro";
 import { loadRoles } from "../../data/source.ts";
 import { roleAddress } from "../../core/address.ts";
@@ -20,6 +21,7 @@ interface Props {
 const { role, alike, openCount } = Astro.props;
 ---
 <Layout meta={roleMeta(role)} path={roleAddress(role.slug)} imagePath={`/og/role/${role.slug}.png`} indexable={isOpen(role)}>
+  <JobPostingScript slot="head" role={role} />
   <RoleView role={role} alike={alike} openCount={openCount} />
   <script>
     import "../../browser/role-page.ts";

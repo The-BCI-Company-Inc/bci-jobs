@@ -349,6 +349,15 @@ describe("what visitors are served", () => {
     expect((await handleRequest(new Request(`${ORIGIN}/role/${slug}/`, { method: "HEAD" }), { assets, db, store, mail: null })).status).toBe(410);
   });
 
+  test("a closed role's page, if it is still the built one, is served without its job markup", async () => {
+    const withMarkup = { fetch: (): Promise<Response> => Promise.resolve(new Response('<h1>Role</h1><script type="application/ld+json">{"@type":"JobPosting"}</script><p>Text</p>', { status: 200 })) };
+    const gone = await handleRequest(new Request(`${ORIGIN}/role/${slug}/`), { assets: withMarkup, db, store, mail: null });
+    expect(gone.status).toBe(410);
+    const text = await gone.text();
+    expect(text).toContain("<p>Text</p>");
+    expect(text).not.toContain("JobPosting");
+  });
+
   test("an address that is not a role goes to the assets, and a role that is unknown is the assets' 404", async () => {
     expect(await (await handleRequest(new Request(`${ORIGIN}/about/`), { assets, db, store, mail: null })).text()).toBe("asset /about/");
     expect((await handleRequest(new Request(`${ORIGIN}/role/no-such-role/`), { assets, db, store, mail: null })).status).toBe(200);

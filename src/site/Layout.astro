@@ -45,6 +45,7 @@ const image = absoluteUrl(imagePath);
     <meta name="twitter:image" content={image} />
     <link rel="preload" href={latinFont} as="font" type="font/woff2" crossorigin />
     {preloadRoles ? <link rel="preload" href="/roles.json" as="fetch" crossorigin /> : null}
+    <slot name="head" />
   </head>
   <body>
     <div id="app">

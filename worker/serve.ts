@@ -23,6 +23,12 @@ export const WORKER_FIRST_PATHS = ["/snapshot.json", "/status", "/api/subscribe"
 export const SNAPSHOT_KEY_HEADER = "x-snapshot-key";
 const GONE_PAGE = "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"><title>This role has closed</title><body><p>This role has closed.</p><p><a href=\"/\">See open roles</a></p></body></html>";
 
+const JOB_MARKUP = /<script type="application\/ld\+json">[\s\S]*?<\/script>/g;
+
+function withoutJobMarkup(html: string): string {
+  return html.replace(JOB_MARKUP, "");
+}
+
 async function closedOn(db: Database, slug: string): Promise<string | null> {
   const row = await db.prepare("SELECT closed_on FROM roles WHERE slug = ?").bind(slug).first();
   return row === null ? null : textOrNullField(rowFields(row, `role ${slug}`), "closed_on", `role ${slug}`);
@@ -84,7 +90,8 @@ async function route(request: Request, env: ServeEnvironment): Promise<Response>
     if ((await closedOn(env.db, slug)) !== null) {
       const page = await env.assets.fetch(request);
       const headers = new Headers({ "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300", "x-robots-tag": "noindex" });
-      return new Response(page.status === 200 && request.method === "GET" ? page.body : request.method === "GET" ? GONE_PAGE : null, { status: 410, headers });
+      const body = page.status === 200 && request.method === "GET" ? withoutJobMarkup(await page.text()) : request.method === "GET" ? GONE_PAGE : null;
+      return new Response(body, { status: 410, headers });
     }
   }
   return env.assets.fetch(request);

@@ -1,0 +1,11 @@
+---
+import { jobPostingJson } from "../core/job-posting.ts";
+import { type Role } from "../core/role.ts";
+
+interface Props {
+  readonly role: Role;
+}
+
+const json = jobPostingJson(Astro.props.role);
+---
+{json === null ? null : <script type="application/ld+json" set:html={json}></script>}

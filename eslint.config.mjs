@@ -25,7 +25,7 @@ const refuseComments = {
   },
 };
 
-const hostPattern = String.raw`^https?:\/\/(?!(www\.)?bci\.(inc|jobs)(\/|$)|www\.(w3|sitemaps)\.org\/|creativecommons\.org\/|example\.com\/)`;
+const hostPattern = String.raw`^https?:\/\/(?!(www\.)?bci\.(inc|jobs)(\/|$)|www\.(w3|sitemaps)\.org\/|schema\.org(\/|$)|creativecommons\.org\/|example\.com\/)`;
 
 const noThirdPartyHost = {
   selector: `Literal[value=/${hostPattern}/]`,

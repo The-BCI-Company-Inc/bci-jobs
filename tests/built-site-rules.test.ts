@@ -48,10 +48,32 @@ describe("every page says what it is", () => {
     expect(htmlViolations("role/neuralink-test-engineer/index.html", page)).toEqual([]);
   });
 
-  test("job markup is refused, even on a page that shows the full description", () => {
-    const markup = '<script type="application/ld+json">{"@type": "JobPosting"}</script>';
-    expect(htmlViolations("index.html", goodPage(markup))[0]?.message).toContain("no JobPosting markup");
-    expect(htmlViolations("index.html", goodPage(markup, '<h1>Role</h1><div class="desc"><p>Full text.</p></div>'))[0]?.message).toContain("JobPosting");
+  describe("job markup", () => {
+    const posting = (over: Record<string, unknown> = {}): string =>
+      `<script type="application/ld+json">${JSON.stringify({ "@type": "JobPosting", title: "Neural Engineer", description: "<h3>About</h3><p>We build &amp; ship.</p><ul><li>Python</li></ul>", datePosted: "2026-11-20", directApply: false, ...over }).replace(/</g, "\\u003c")}</script>`;
+    const body = '<h1>Neural Engineer</h1><div class="desc"><h2>About</h2><p>We build &amp; ship.</p><ul><li>Python</li></ul></div>';
+    const rolePage = (markup: string, content = body): string => goodPage(markup, content).replace("https://bci.jobs/", "https://bci.jobs/role/neural-engineer/");
+    const file = "role/neural-engineer/index.html";
+
+    test("a role page whose markup repeats its title and text passes", () => {
+      expect(htmlViolations(file, rolePage(posting()))).toEqual([]);
+    });
+
+    test("markup anywhere but a single role's page is refused", () => {
+      expect(htmlViolations("index.html", goodPage(posting()))[0]?.message).toContain("only on a single role's page");
+    });
+
+    test("a title that is not the page's, text a visitor cannot read, a salary, an expiry and a direct apply claim are each refused", () => {
+      expect(htmlViolations(file, rolePage(posting({ title: "Senior Neural Engineer" })))[0]?.message).toContain("is not the page's title");
+      expect(htmlViolations(file, rolePage(posting({ description: "<p>Hidden pitch.</p>" })))[0]?.message).toContain("not text on the page");
+      expect(htmlViolations(file, rolePage(posting({ baseSalary: { value: 1 } })))[0]?.message).toContain("baseSalary");
+      expect(htmlViolations(file, rolePage(posting({ validThrough: "2027-01-01" })))[0]?.message).toContain("validThrough");
+      expect(htmlViolations(file, rolePage(posting({ directApply: true })))[0]?.message).toContain("directApply false");
+    });
+
+    test("a closed role with markup is refused", () => {
+      expect(htmlViolations(file, rolePage(posting(), `${body}<p>This role closed on Nov 24 and is no longer open.</p>`))[0]?.message).toContain("closed role carries job markup");
+    });
   });
 
   test("a second Apply button is refused", () => {

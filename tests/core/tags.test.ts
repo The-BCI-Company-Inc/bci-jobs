@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { countryOf, tagTitle } from "../../src/core/tags.ts";
+import { tagTitle } from "../../src/core/tags.ts";
 
 describe("tags come from a title by conservative rules", () => {
   const cases: readonly (readonly [string, string, string, string])[] = [
@@ -47,22 +47,5 @@ describe("tags come from a title by conservative rules", () => {
 
   test("a project manager is a role, not a level", () => {
     expect(tagTitle("Project Manager").level).toBe("Not stated");
-  });
-});
-
-describe("a country is read from a place only when the place says it", () => {
-  test.each([
-    ["Austin, TX", "United States"],
-    ["South San Francisco, CA", "United States"],
-    ["Zurich, Switzerland", "Switzerland"],
-    ["Barcelona, Spain", "Spain"],
-    ["London, UK", "United Kingdom"],
-    ["United States", "United States"],
-  ])("%s", (place, country) => {
-    expect(countryOf(place)).toBe(country);
-  });
-
-  test.each(["Barcelona", "Remote", "Alameda HQ", "Springfield, Or"])("%s stays unknown", (place) => {
-    expect(countryOf(place)).toBeNull();
   });
 });

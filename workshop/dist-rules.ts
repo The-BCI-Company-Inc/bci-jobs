@@ -1,3 +1,4 @@
+import { asFields } from "../src/core/door.ts";
 import { gzipSync } from "node:zlib";
 import { isRoleAddress } from "../src/core/address.ts";
 import { SITE_ORIGIN } from "../src/core/site.ts";
@@ -24,6 +25,63 @@ function metaContent(html: string, key: "name" | "property", value: string): str
     }
   }
   return undefined;
+}
+
+const ENTITIES: Readonly<Record<string, string>> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
+
+function decoded(text: string): string {
+  return text.replace(/&(?:amp|lt|gt|quot|#39);/g, (entity) => ENTITIES[entity] ?? entity);
+}
+
+function plainText(html: string): string {
+  return decoded(html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+}
+
+function structuredDataViolations(address: string, html: string): string[] {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => match[1] ?? "");
+  if (blocks.length === 0) {
+    return [];
+  }
+  if (!isRoleAddress(address)) {
+    return ["Carries structured data, which belongs only on a single role's page."];
+  }
+  if (blocks.length > 1) {
+    return [`Carries ${blocks.length} structured data blocks; a role page has one.`];
+  }
+  if (html.includes("This role closed on")) {
+    return ["A closed role carries job markup; it must carry none."];
+  }
+  const found: string[] = [];
+  const posting: unknown = JSON.parse(blocks[0] ?? "null");
+  const fields = asFields(posting, "structured data");
+  if (fields["@type"] !== "JobPosting") {
+    return [`Structured data is a ${String(fields["@type"])}, not a JobPosting.`];
+  }
+  for (const forbidden of ["baseSalary", "validThrough"]) {
+    if (forbidden in fields) {
+      found.push(`The job markup carries ${forbidden}, which this site never states.`);
+    }
+  }
+  if (fields["directApply"] !== false) {
+    found.push("The job markup must say directApply false, because the application happens at the employer's own page.");
+  }
+  const heading = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? "";
+  if (fields["title"] !== plainText(heading)) {
+    found.push(`The job markup title ${JSON.stringify(fields["title"])} is not the page's title ${JSON.stringify(plainText(heading))}.`);
+  }
+  const page = plainText(html.replace(/<head>[\s\S]*?<\/head>/, ""));
+  const description = typeof fields["description"] === "string" ? fields["description"] : "";
+  for (const piece of description.matchAll(/<(?:h3|p|li)>([\s\S]*?)<\/(?:h3|p|li)>/g)) {
+    const text = plainText(piece[1] ?? "");
+    if (!page.includes(text)) {
+      found.push(`The job markup says "${text.slice(0, 60)}" which is not text on the page; markup must repeat only what a visitor can read.`);
+      break;
+    }
+  }
+  if (description.trim() === "") {
+    found.push("The job markup has no description.");
+  }
+  return found;
 }
 
 export function htmlViolations(page: string, html: string): Violation[] {
@@ -68,8 +126,8 @@ export function htmlViolations(page: string, html: string): Violation[] {
   if (metaContent(html, "property", "og:image:width") !== "1200" || metaContent(html, "property", "og:image:height") !== "630") {
     fail("og:image:width and og:image:height must be 1200 and 630.");
   }
-  if (/"@type"\s*:\s*"JobPosting"/.test(html)) {
-    fail("This site carries no JobPosting markup. Remove it.");
+  for (const message of structuredDataViolations(address, html)) {
+    fail(message);
   }
   const applies = (html.match(/data-apply/g) ?? []).length;
   if (applies > 1) {

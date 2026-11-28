@@ -1,5 +1,5 @@
 import { daysBetween } from "./dates.ts";
-import { countryOf, placeKeys } from "./places.ts";
+import { countriesOf, placeKeys } from "./places.ts";
 import { NOT_STATED, type ListedRole } from "./role.ts";
 
 export type FacetId = "mod" | "fn" | "lvl" | "emp" | "place" | "posted";
@@ -187,7 +187,7 @@ export function facetOptions(index: readonly IndexedRole[], facet: FacetId): Fac
       const keys = index.flatMap((item) => item.placeKeys);
       const countries = [...new Set(keys.filter((key) => key.startsWith("c:")))];
       const places = [...new Set(keys.filter((key) => key.startsWith("p:")))].sort((a, b) => a.localeCompare(b));
-      const countryCounts = countBy(index.flatMap((item) => item.role.places.map((place) => countryOf(place))).filter((country) => country !== ""));
+      const countryCounts = countBy(index.flatMap((item) => item.role.places.flatMap((place) => countriesOf(place))));
       const topCountries = byCountThenName(countryCounts).slice(0, 3).map((country) => `c:${country}`);
       return { base: ["r:Remote", ...topCountries], all: ["r:Remote", ...countries.sort(), ...places] };
     }
