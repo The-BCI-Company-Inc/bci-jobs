@@ -1,7 +1,8 @@
 node_modules
 dist
 .astro
-.vercel
+.wrangler
+.dev.vars
 *.tsbuildinfo
 .scratch
 .vitest

@@ -43,7 +43,7 @@ const hooksPath = fileExists(".git") ? run("git", ["config", "core.hooksPath"]).
 found.push(
   ...wiringViolations({
     preCommit: fileExists(".githooks/pre-commit") ? readText(".githooks/pre-commit") : undefined,
-    workflow: fileExists(".github/workflows/check.yml") ? readText(".github/workflows/check.yml") : undefined,
+    wranglerConfig: fileExists("wrangler.jsonc") ? readText("wrangler.jsonc") : undefined,
     claudeSettings: fileExists(".claude/settings.json") ? readText(".claude/settings.json") : undefined,
     hooksPath,
     inCi: readEnvironment("CI") !== undefined || hooksPath === undefined,

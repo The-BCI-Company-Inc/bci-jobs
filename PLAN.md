@@ -9,7 +9,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
 - [x] 1. Language, strictest settings, one command, three wires
   - Problem: agents copy the nearest example, so the first files must be right and every later file checked.
   - Done when: `pnpm check:static`
-  - Scope: `tsconfig.json`, `src/core/tsconfig.json`, `eslint.config.mjs`, `workshop/`, `.githooks/`, `.github/workflows/`, `.claude/`
+  - Scope: `tsconfig.json`, `src/core/tsconfig.json`, `eslint.config.mjs`, `workshop/`, `.githooks/`, `wrangler.jsonc`, `.claude/`
 - [x] 2. Repository rules as checks, each proved by a planted mistake
   - Problem: a rule written as a sentence loses to the nearest example.
   - Refused today: comments, casts, `any`, non-null assertions, inline rule disabling, raw `fetch`, `child_process` and `process.env` outside their one module, files read outside their one module, tests that read source text, a third-party host, a cookie or browser storage, machine names, accounts and email addresses, a hand edit to a generated file.
@@ -36,33 +36,34 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Problem: green checks say the parts work, not that the whole is something a person would live in.
   - Done when: `node workshop/check-pictures.ts`
   - Scope: `docs/pictures/`
-- [ ] 8. The real subscribe adapter (waiting on platform choice)
+- [ ] 8. The weekly email and Subscribe, on Cloudflare
   - Problem: Subscribe returns success locally and sends nothing; sending is an act in the owner's name.
-  - Waiting on platform choice: whether the whole stack runs on Cloudflare (hosting, a 5-minute collector, D1, email sending). Nothing is built on Resend, Vercel or GitHub Actions until it is chosen. Then the owner's accounts and DNS approval.
-  - What it needs: Resend audience and sending from `weekly@bci.jobs`; double opt-in as a signed link whose page has a confirm button (a mail scanner opening the link must not confirm); one-click unsubscribe (`List-Unsubscribe` and `List-Unsubscribe-Post` headers plus a page); no address stored before it is confirmed; a rate limit; the weekly digest built from the dataset by program; the "Open the link in the email" door removed from every page when `subscribeMode` becomes `live`. Source: `bci-web/study/research-ship.md` section 4.
+  - Waiting on: the owner (Cloudflare account and Workers Paid, a sending address on bci.jobs).
+  - What it needs: Cloudflare Email Sending from a Worker (public beta since 2026-04-16; 3,000 a month included on Workers Paid, then $0.35 per 1,000); subscribers in D1; double opt-in as a signed link whose page has a confirm button (a mail scanner opening the link must not confirm); one-click unsubscribe (`List-Unsubscribe` and `List-Unsubscribe-Post` headers plus a page); no address stored before it is confirmed; a rate limit; the weekly digest built from the dataset by program; the "Open the link in the email" door removed from every page when `subscribeMode` becomes `live`. Source: `bci-web/study/research-ship.md` section 4 and `bci-web/study/system/decision-cloudflare.md`.
   - Done when: `pnpm exec vitest run tests/adapters/subscribe.test.ts`
-  - Scope: `src/adapters/subscribe.ts`, `api/`
+  - Scope: `src/adapters/subscribe.ts`, `worker/`
 - [ ] 10. Agent surface: markdown and JSON per role and for the list
   - Problem: agents should read the board without scraping it.
   - Waiting on: the data system's choice of surface (`/.well-known/search`, markdown negotiation, per-role JSON).
   - Today: all open roles as one file, `/roles.json`.
   - Done when: `pnpm exec vitest run tests/agent-surface.test.ts`
   - Scope: `src/pages/`
-- [ ] 11. Swap the fixtures for the data system's source
-  - Problem: the fixtures are 60 read rows plus drawn ones; real roles, real apply addresses and real confirmation times come from the collector.
-  - Waiting on: the data model and pipeline from `bci-web/study/system/`.
+- [ ] 11. Swap the fixtures for D1 and R2, behind the same door
+  - Problem: the fixtures are 60 read rows plus drawn ones; real roles, real apply addresses and real confirmation times come from the collector, which writes them to D1; the site reads the published snapshot from R2.
+  - Waiting on: the data model and pipeline from `bci-web/study/system/` (the local tables in `worker/migrations/` are a minimal start, not the model).
   - Done when: `pnpm exec vitest run tests/data-source.test.ts`
-  - Scope: `src/data/source.ts`, `src/core/role.ts`, `src/core/parse.ts`, `fixtures/`
-- [ ] 12. Deploy and attach the domain (waiting on platform choice)
+  - Scope: `src/data/source.ts`, `src/core/role.ts`, `src/core/parse.ts`, `fixtures/`, `worker/`
+- [ ] 12. Deploy to Cloudflare and attach the domain
   - Problem: the domain serves nothing today.
-  - Waiting on platform choice (Cloudflare or not); then the owner's project, domain attach and repository remote. Nothing is built on Vercel until it is chosen.
+  - Waiting on: the owner (Cloudflare account and Workers Paid; adding bci.jobs to Cloudflare and changing its nameservers at Vercel, where it is registered). `wrangler.jsonc` and the build are ready; production runs `pnpm check` then `pnpm build:production`, which refuses drawn roles.
   - Done when: `node workshop/check-live.ts`
-  - Scope: `vercel.json`, DNS
-- [ ] 13. Observability without analytics (waiting on platform choice)
+  - Scope: `wrangler.jsonc`, DNS
+- [ ] 13. Observability without analytics, on Cloudflare
   - Problem: owners must hear of a failed source, send or deploy before a visitor does, with no cookie and no collector on the page.
-  - Waiting on platform choice (what a Cloudflare cron collector can report from), the data system's health record, and the owner's choice of channel.
+  - Waiting on: the owner (Cloudflare account, the address alerts go to); the data system's health record.
+  - What it needs: the status page, and a second Cron Trigger that checks the first run's timestamp and emails the owner; no outside account.
   - Done when: `node workshop/check-observability.ts`
-  - Scope: `src/pages/status.astro`, `workshop/`
+  - Scope: `src/pages/status.astro`, `worker/`
 - [x] 14. Role page: layout B (strip and side labels) built; real header facts and live check pending
   - Problem: the role page's layout was chosen on board 11 (B, strip and side labels); what its cells hold for a real posting waits on the data system.
   - Decided and built: top bar with only the back link; centred title block (employer in small capitals, role 28 px semibold, place 15 px grey); a strip of Level, Pay and Function with hairlines (a cell whose fact is unknown is left out and the rest share the width; pay only when the posting states one); one Apply centred 24 px under the strip (44 px high, 48 px full width on a phone); 40 px below it the description as rows with the heading in a 150 px side column when the text has headings (760 px column; on a phone headings sit above their text), one plain 680 px block when it has none, nothing when there is no description; "More roles like this" cards; no footnote and no listed or confirmed line; a drawn description carries `drawn: true` and the production build refuses any role with it.

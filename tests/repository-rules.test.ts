@@ -99,7 +99,7 @@ describe("generated files are never hand edited", () => {
 });
 
 describe("the three wires are checked", () => {
-  const good = { preCommit: "exec pnpm check", workflow: "- run: pnpm check", claudeSettings: "before-edit after-edit", hooksPath: ".githooks", inCi: false };
+  const good = { preCommit: "exec pnpm check", wranglerConfig: '"command": "pnpm check && pnpm build:production"', claudeSettings: "before-edit after-edit", hooksPath: ".githooks", inCi: false };
 
   test("a fully wired repository passes", () => {
     expect(wiringViolations(good)).toEqual([]);
@@ -107,7 +107,7 @@ describe("the three wires are checked", () => {
 
   test("each missing wire is refused with the file to fix", () => {
     expect(wiringViolations({ ...good, preCommit: undefined })[0]?.file).toBe(".githooks/pre-commit");
-    expect(wiringViolations({ ...good, workflow: "- run: pnpm test" })[0]?.file).toBe(".github/workflows/check.yml");
+    expect(wiringViolations({ ...good, wranglerConfig: '"command": "pnpm build"' })[0]?.file).toBe("wrangler.jsonc");
     expect(wiringViolations({ ...good, claudeSettings: "{}" })[0]?.file).toBe(".claude/settings.json");
     expect(wiringViolations({ ...good, hooksPath: "" })[0]?.message).toContain("core.hooksPath");
   });

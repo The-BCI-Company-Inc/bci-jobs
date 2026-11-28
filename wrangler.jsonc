@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "bci-jobs-local",
+  "compatibility_date": "2026-11-28",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "build": { "command": "pnpm build" },
+  "env": {
+    "production": {
+      "name": "bci-jobs",
+      "workers_dev": false,
+      "routes": [{ "pattern": "bci.jobs", "custom_domain": true }],
+      "vars": { "ENVIRONMENT": "production" },
+      "build": { "command": "pnpm check && pnpm build:production" }
+    }
+  }
+}

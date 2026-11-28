@@ -84,8 +84,8 @@ describe("the production build refuses what is drawn", () => {
   });
 
   test("loading the fixtures as production fails, anywhere else it works", () => {
-    expect(() => loadRoles((name) => (name === "VERCEL_ENV" ? "production" : undefined))).toThrow("production build refuses");
-    expect(loadRoles((name) => (name === "VERCEL_ENV" ? "preview" : undefined))).toHaveLength(64);
+    expect(() => loadRoles((name) => (name === "ENVIRONMENT" ? "production" : undefined))).toThrow("production build refuses");
+    expect(loadRoles((name) => (name === "ENVIRONMENT" ? "preview" : undefined))).toHaveLength(64);
     expect(loadRoles(() => undefined)).toHaveLength(64);
   });
 });

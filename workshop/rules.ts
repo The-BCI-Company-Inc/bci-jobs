@@ -85,7 +85,7 @@ export function identityViolations(file: string, text: string, forbiddenHashes: 
 
 export function wiringViolations(inputs: {
   readonly preCommit: string | undefined;
-  readonly workflow: string | undefined;
+  readonly wranglerConfig: string | undefined;
   readonly claudeSettings: string | undefined;
   readonly hooksPath: string | undefined;
   readonly inCi: boolean;
@@ -94,8 +94,8 @@ export function wiringViolations(inputs: {
   if (!inputs.preCommit?.includes("pnpm check")) {
     found.push({ file: ".githooks/pre-commit", message: "The commit hook must run `pnpm check`." });
   }
-  if (!inputs.workflow?.includes("pnpm check")) {
-    found.push({ file: ".github/workflows/check.yml", message: "The workflow must run `pnpm check` on every push." });
+  if (!inputs.wranglerConfig?.includes("pnpm check")) {
+    found.push({ file: "wrangler.jsonc", message: "The production build command in wrangler.jsonc must run `pnpm check`, so a deploy cannot skip the checks." });
   }
   if (inputs.claudeSettings === undefined || !inputs.claudeSettings.includes("before-edit") || !inputs.claudeSettings.includes("after-edit")) {
     found.push({ file: ".claude/settings.json", message: "The edit hooks (before-edit and after-edit) must be wired in .claude/settings.json." });

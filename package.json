@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:production": "ENVIRONMENT=production astro build",
     "check": "node workshop/check.ts",
     "check:static": "node workshop/check.ts --static",
     "plan": "node workshop/plan-state.ts",
@@ -31,6 +32,7 @@
     "satori": "^0.63.2",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.168.0"
   }
 }

@@ -2,7 +2,7 @@
 
 The whole-field brain-computer-interface jobs board and open dataset, "Maintained by BCI.INC". A static Astro site: the list, one page per role, a link image per address, a sitemap, and one JSON file of all open roles that the browser loads once and filters itself.
 
-Where things are: `PARTS.md` (what each folder holds and may import, generated from `parts.json`), `PLAN.md` (the build checklist; `pnpm plan` prints its state). Commands: `pnpm check` runs everything (it is also the commit hook, the edit hook and the CI job), `pnpm dev` serves the site, `pnpm generate` rewrites generated files.
+Where things are: `PARTS.md` (what each folder holds and may import, generated from `parts.json`), `PLAN.md` (the build checklist; `pnpm plan` prints its state). Commands: `pnpm check` runs everything (it is also the commit hook, the edit hook and the first step of the production build in `wrangler.jsonc`), `pnpm dev` serves the site, `pnpm generate` rewrites generated files.
 
 ## What no check holds yet
 
@@ -15,4 +15,4 @@ Each line here is a gap. When a check can hold it, write the check and delete th
 - Sending is an act in the owner's name. `src/adapters/subscribe.ts` returns success locally and sends nothing. Do not add a send call, a stored address or a third-party request.
 - Every visible change is looked at in a browser of your own at 1280 px and 390 px, beside the prototype, before it is handed back. Green checks say the parts work, not that the whole is right.
 - The role page is layout B from board 11: back-only bar, title block, a Level, Pay and Function strip, one Apply, description rows. Do not add a footnote, listed or confirmed lines, a second Apply or a small Apply in the bar, and do not bring back position or previous and next. `pay` is an optional field added only so the strip exists; the data system owns the real model.
-- A fixture's drawn text is marked `drawn: true` and never labelled on the page; the production build (`VERCEL_ENV=production`) refuses any role that carries it. The two drawn descriptions are on roles marked drawn; keep real employer text out of the fixtures.
+- A fixture's drawn text is marked `drawn: true` and never labelled on the page; the production build (`ENVIRONMENT=production`, set by `pnpm build:production`, which `wrangler.jsonc`'s production build runs after `pnpm check`) refuses any role that carries it. The two drawn descriptions are on roles marked drawn; keep real employer text out of the fixtures.

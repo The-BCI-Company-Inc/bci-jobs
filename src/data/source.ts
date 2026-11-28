@@ -7,7 +7,7 @@ import { readRepositoryText } from "./files.ts";
 export function loadRoles(environment: (name: string) => string | undefined = readEnvironment): readonly Role[] {
   const raw: unknown = JSON.parse(readRepositoryText("fixtures/roles.json"));
   const roles = parseRoleFile(raw);
-  if (environment("VERCEL_ENV") === "production") {
+  if (environment("ENVIRONMENT") === "production") {
     refuseDrawn(roles);
   }
   return roles;
