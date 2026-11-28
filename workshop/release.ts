@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { SITE_ORIGIN } from "../src/core/site.ts";
+import { fetchLive } from "./live-fetch.ts";
 import { run } from "./run.ts";
 import { readText, removeDirectory, repositoryRoot, writeText } from "./repository.ts";
 
@@ -57,7 +58,7 @@ if (!buckets.includes(BUCKET)) {
 }
 wrangler("apply migrations", ["d1", "migrations", "apply", DATABASE, "--remote", "--env", "production"]);
 
-const snapshot = await fetch(`${SITE_ORIGIN}/snapshot.json`).catch(() => undefined);
+const snapshot = await fetchLive(`${SITE_ORIGIN}/snapshot.json`).catch(() => undefined);
 const snapshotExists = snapshot?.status === 200;
 if (BOOTSTRAP && snapshotExists) {
   console.error("A snapshot is already published, so this is not a first deploy. Run without --bootstrap.");

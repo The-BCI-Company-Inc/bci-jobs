@@ -150,7 +150,7 @@ export default tseslint.config(
     rules: { "no-restricted-imports": importRules({ allowChildProcess: true, allowFiles: true, refuseFilesInTests: false }) },
   },
   {
-    files: ["worker/adapters/vendor-hosts.ts", "worker/outside-hosts.ts"],
+    files: ["worker/adapters/vendor-hosts.ts", "worker/outside-hosts.ts", "workshop/live-fetch.ts"],
     rules: { "no-restricted-syntax": ["error", noCookie, noProcessEnvironment] },
   },
   {
@@ -158,7 +158,7 @@ export default tseslint.config(
     rules: { "no-restricted-syntax": syntaxRules({ allowEnvironment: true }) },
   },
   {
-    files: ["src/browser/load-roles.ts", "worker/index.ts", "worker/runtime.ts", "workshop/fetch-snapshot.ts", "workshop/check-feeds-from-worker.ts", "workshop/check-live.ts", "workshop/release.ts", "src/adapters/subscribe.ts"],
+    files: ["src/browser/load-roles.ts", "worker/index.ts", "worker/runtime.ts", "workshop/live-fetch.ts", "workshop/check-feeds-from-worker.ts", "src/adapters/subscribe.ts"],
     rules: {
       "no-restricted-globals": ["error", ...restrictedGlobals(true)],
       "no-restricted-properties": ["error", ...restrictedProperties(true)],

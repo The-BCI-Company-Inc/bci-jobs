@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { LIVE_P95_SECONDS, MIN_TRIALS_FOR_P95, liveFindings, p95, type LiveObservation } from "../workshop/live-rules.ts";
+import { parseCurlAnswer } from "../workshop/live-fetch.ts";
 import { run } from "../workshop/run.ts";
 
 const good: LiveObservation = {
@@ -57,5 +58,15 @@ describe("the first deploy's placeholder", () => {
   test("replaces what was in the site folder, so a stale build can never ship beside it", () => {
     const listing = run("sh", ["-c", 'd=$(mktemp -d); touch "$d/stale.html"; node workshop/bootstrap-site.ts "$d" >/dev/null; ls "$d"; rm -rf "$d"'], { BOOTSTRAP: "1" }).output;
     expect(listing.split("\n").filter((name) => name !== "")).toEqual(["404.html", "index.html"]);
+  });
+});
+
+describe("a page read through the resolver when the laptop cannot find the host", () => {
+  test("the status, a header in any case and the body are taken from what curl prints", () => {
+    const answer = parseCurlAnswer("HTTP/2 200 \r\nContent-Type: text/plain\r\nX-Snapshot-Key: snapshots/a.json\r\n\r\nhello\n\nworld");
+    expect(answer.status).toBe(200);
+    expect(answer.header("x-snapshot-key")).toBe("snapshots/a.json");
+    expect(answer.header("missing")).toBeNull();
+    expect(answer.text).toBe("hello\n\nworld");
   });
 });

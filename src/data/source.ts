@@ -7,9 +7,9 @@ import { readRepositoryText, repositoryFileExists } from "./files.ts";
 export const SNAPSHOT_FILE = "data/roles.snapshot.json";
 export const SNAPSHOT_KEY_FILE = "data/roles.snapshot.key";
 
-export function loadRoles(environment: (name: string) => string | undefined = readEnvironment): readonly Role[] {
+export function loadRoles(environment: (name: string) => string | undefined = readEnvironment, hasSnapshot: () => boolean = () => repositoryFileExists(SNAPSHOT_FILE)): readonly Role[] {
   const production = environment("ENVIRONMENT") === "production";
-  const file = production && repositoryFileExists(SNAPSHOT_FILE) ? SNAPSHOT_FILE : "fixtures/roles.json";
+  const file = production && hasSnapshot() ? SNAPSHOT_FILE : "fixtures/roles.json";
   const raw: unknown = JSON.parse(readRepositoryText(file));
   const roles = parseRoleFile(raw);
   if (production) {

@@ -5,14 +5,15 @@ import { isOpen } from "../src/core/role.ts";
 import { SITE_ORIGIN } from "../src/core/site.ts";
 import { ROLE_PAGE_GZIP_BYTES } from "./budget.ts";
 import { integerField } from "../worker/database.ts";
+import { fetchLive } from "./live-fetch.ts";
 import { liveFindings, p95 } from "./live-rules.ts";
 
 const originIndex = process.argv.indexOf("--origin");
 const origin = originIndex >= 0 ? (process.argv[originIndex + 1] ?? SITE_ORIGIN) : SITE_ORIGIN;
 
 async function get(path: string): Promise<{ status: number; text: string; key: string | null }> {
-  const response = await fetch(`${origin}${path}`, { headers: { "cache-control": "no-cache" } });
-  return { status: response.status, text: await response.text(), key: response.headers.get("x-snapshot-key") };
+  const response = await fetchLive(`${origin}${path}`);
+  return { status: response.status, text: response.text, key: response.header("x-snapshot-key") };
 }
 
 const snapshot = await get("/snapshot.json");
