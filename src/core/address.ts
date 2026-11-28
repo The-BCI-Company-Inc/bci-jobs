@@ -15,6 +15,17 @@ export function roleAddress(slug: string): string {
   return `/role/${slug}/`;
 }
 
+export const OUT_PREFIX = "/out/";
+const outAddressShape = /^\/out\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
+
+export function outAddress(slug: string): string {
+  return `${OUT_PREFIX}${slug}`;
+}
+
+export function slugOfOutAddress(path: string): string | null {
+  return outAddressShape.exec(path)?.[1] ?? null;
+}
+
 export function absoluteUrl(path: string): string {
   return `${SITE_ORIGIN}${path}`;
 }

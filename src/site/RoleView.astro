@@ -1,5 +1,5 @@
 ---
-import { roleAddress } from "../core/address.ts";
+import { outAddress, roleAddress } from "../core/address.ts";
 import { formatShortDate } from "../core/dates.ts";
 import { describedRows } from "../core/describe.ts";
 import { roleFacts } from "../core/pages.ts";
@@ -42,7 +42,7 @@ const facts = roleFacts(role);
   ) : null}
   {open ? (
     <div class="apply">
-      <a class="btn btn-primary" data-apply href={role.applyUrl} target="_blank" rel="noopener noreferrer">Apply at {role.employer} ↗</a>
+      <a class="btn btn-primary" data-apply href={outAddress(role.slug)} target="_blank" rel="nofollow noopener noreferrer">Apply at {role.employer} ↗</a>
     </div>
   ) : null}
   {rows !== null ? (

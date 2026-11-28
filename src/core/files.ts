@@ -1,4 +1,4 @@
-import { absoluteUrl, roleAddress } from "./address.ts";
+import { OUT_PREFIX, absoluteUrl, roleAddress } from "./address.ts";
 import { isOpen, listedRole, type Role } from "./role.ts";
 import { SITE_ORIGIN } from "./site.ts";
 
@@ -25,5 +25,5 @@ export function sitemapXml(allRoles: readonly Role[]): string {
 }
 
 export function robotsText(): string {
-  return `User-agent: *\nAllow: /\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`;
+  return `User-agent: *\nAllow: /\nDisallow: ${OUT_PREFIX}\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`;
 }

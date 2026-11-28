@@ -55,12 +55,19 @@ describe("every page says what it is", () => {
   });
 
   test("a second Apply button is refused", () => {
-    const page = goodPage("", '<h1>Role</h1><a data-apply href="https://example.com/a">Apply</a><a data-apply href="https://example.com/a">Apply</a>');
+    const page = goodPage("", '<h1>Role</h1><a data-apply href="/out/a" rel="nofollow noopener">Apply</a><a data-apply href="/out/a" rel="nofollow noopener">Apply</a>');
     expect(htmlViolations("index.html", page)[0]?.message).toContain("2 Apply buttons");
   });
 
+  test("an Apply button that goes straight to the employer, or without nofollow, is refused", () => {
+    const direct = goodPage("", '<h1>Role</h1><a data-apply href="https://example.com/a" rel="nofollow">Apply</a>');
+    expect(htmlViolations("index.html", direct)[0]?.message).toContain("must go to /out/<slug>");
+    const followed = goodPage("", '<h1>Role</h1><a data-apply href="/out/a" rel="noopener">Apply</a>');
+    expect(htmlViolations("index.html", followed)[0]?.message).toContain("must go to /out/<slug>");
+  });
+
   test("a closed role that offers Apply is refused", () => {
-    const page = goodPage("", '<h1>Role</h1><p>This role closed on Nov 24 and is no longer open.</p><a data-apply href="https://example.com/a">Apply</a>');
+    const page = goodPage("", '<h1>Role</h1><p>This role closed on Nov 24 and is no longer open.</p><a data-apply href="/out/a" rel="nofollow noopener">Apply</a>');
     expect(htmlViolations("index.html", page)[0]?.message).toContain("closed role");
   });
 

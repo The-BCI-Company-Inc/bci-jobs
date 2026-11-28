@@ -75,6 +75,12 @@ export function htmlViolations(page: string, html: string): Violation[] {
   if (applies > 1) {
     fail(`Has ${applies} Apply buttons; a role page has one, and a closed role has none.`);
   }
+  for (const match of html.matchAll(/<a\b[^>]*\bdata-apply\b[^>]*>/g)) {
+    const href = /\bhref="([^"]*)"/.exec(match[0])?.[1] ?? "";
+    if (!/^\/out\/[a-z0-9-]+$/.test(href) || !/rel="[^"]*\bnofollow\b/.test(match[0])) {
+      fail(`The Apply button goes to "${href}"; it must go to /out/<slug> with rel nofollow, so each click is counted and the target is the stored apply address.`);
+    }
+  }
   if (html.includes("This role closed on") && applies > 0) {
     fail("A closed role shows the date it closed in place of Apply; it must not offer Apply.");
   }
