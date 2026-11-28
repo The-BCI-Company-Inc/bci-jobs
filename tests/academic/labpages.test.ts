@@ -221,6 +221,21 @@ describe("a week of the collector over lab pages", () => {
     expect(await leadState(marked.url)).toBe("listed");
   }, 60000);
 
+  test("the role shows the page's own words in their headings and paragraphs, without its menu, header and footer", async () => {
+    const internet = new Internet();
+    const [shown] = pagesOf(origin("shown.labs.example"));
+    const page = `<html><head><title>Lab</title></head><body><header>Skip to main content</header><nav><ul><li>Home</li><li>News</li></ul></nav><main><h1>Join the lab</h1><p>We are hiring a postdoctoral researcher for an intracortical brain-computer interface; brain-computer interface; brain-computer interface.</p><h2>Who we are looking for</h2><ul><li>A PhD in engineering</li></ul></main><footer>Copyright holder, report abuse</footer></body></html>`;
+    internet.answers.set(shown?.url ?? "", page);
+    await run(internet, "2027-05-01T06:00:00Z", [shown ?? { url: "", lab: null, institution: null }]);
+    const role = (await readOrganisationRoles(db, LEADS_ORGANISATION)).find((stored) => stored.role.applyUrl === shown?.url)?.role;
+    expect(role?.description.map((block) => block.kind)).toEqual(["heading", "paragraph", "heading", "list"]);
+    const text = JSON.stringify(role?.description);
+    expect(text).toContain("Who we are looking for");
+    expect(text).not.toContain("Skip to main");
+    expect(text).not.toContain("News");
+    expect(text).not.toContain("report abuse");
+  }, 60000);
+
   test("no more than twenty pages are read in a run, the oldest first, and the rest wait for the next", async () => {
     const internet = new Internet();
     const many = Array.from({ length: 25 }, (_, index) => ({ url: `${origin(`lab${index}.many.example`)}/jobs`, lab: null, institution: "University of Leeds" }));

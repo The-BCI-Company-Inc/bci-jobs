@@ -12,6 +12,7 @@ import {
   leadWords,
   linksOf,
   offersPosition,
+  mainHtmlOf,
   pageTitle,
   parseHyperkittyMonth,
   parseLeadLists,
@@ -244,7 +245,8 @@ export function readPage(body: string, link: string, known: KnownPage | null = n
   if (employer === null) {
     return null;
   }
-  const text = posting?.descriptionHtml === null || posting?.descriptionHtml === undefined ? plainOfPage(body) : plainOfPage(posting.descriptionHtml);
+  const description = posting?.descriptionHtml ?? mainHtmlOf(body);
+  const text = plainOfPage(description);
   const title = posting?.title ?? (known?.lab === null || known?.lab === undefined ? (pageTitle(body) ?? "") : `Open positions: ${known.lab}`);
   const found = extractFields(title, text, posting?.postedOn ?? postedOn);
   const stated = { kind: found.kind, place: posting?.place ?? found.place, deadline: posting?.deadline ?? found.deadline };
@@ -256,7 +258,7 @@ export function readPage(body: string, link: string, known: KnownPage | null = n
     deadline: stated.deadline,
     postedOn: posting?.postedOn ?? null,
     text,
-    descriptionHtml: posting?.descriptionHtml ?? null,
+    descriptionHtml: description,
     kind: found.kind,
     opens: posting !== null || statesAnOpening(text) || (known?.lab == null && offersPosition(pageTitle(body) ?? "", "")),
     missing: STATED_FIELDS.filter((field) => stated[field] === null),
@@ -344,7 +346,7 @@ export async function resolveLeads(ctx: LeadsContext, events: NewEvent[]): Promi
       continue;
     }
     const heading = page.title === "" ? lead.title : page.title;
-    const slug = (lead.roleId === null ? null : await slugOf(ctx.db, lead.roleId)) ?? (await freeSlug(ctx.db, page.employer, heading, lead.id.split(":").join("-")));
+    const slug = (lead.roleId === null ? null : await slugOf(ctx.db, lead.roleId)) ?? (await freeSlug(ctx.db, page.employer, heading, lead.id.split(":").at(-1) ?? lead.id));
     const role = leadRole(lead, page, slug, ctx.now);
     await applyPlan(ctx.db, LEADS_ORGANISATION, { outcome: "applied", writes: [{ role, misses: 0, missingSince: null, changeStamp: null }], events: [{ at: ctx.now, kind: "lead.listed", roleId: role.id, detail: { lead: lead.id, admitted: verdict, text: plainOf(role.description).length, missing: page.missing.join(",") } }] });
     await setState(ctx.db, lead.id, "listed", null, lead.attempts, role.id, ctx.now);

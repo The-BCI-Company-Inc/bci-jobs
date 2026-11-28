@@ -155,6 +155,12 @@ export function plainOfPage(html: string): string {
   return plainText(html.replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
 }
 
+export function mainHtmlOf(html: string): string {
+  const cleaned = html.replace(/<(script|style|noscript|nav|header|footer|aside|form|svg|iframe|button|select)\b[\s\S]*?<\/\1>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ");
+  const found = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(cleaned) ?? /<article\b[^>]*>([\s\S]*?)<\/article>/i.exec(cleaned);
+  return found?.[1] ?? /<body\b[^>]*>([\s\S]*)<\/body>/i.exec(cleaned)?.[1] ?? cleaned;
+}
+
 export function pageTitle(html: string): string | null {
   const found = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
   const text = found === null ? "" : squeeze(found[1] ?? "");
