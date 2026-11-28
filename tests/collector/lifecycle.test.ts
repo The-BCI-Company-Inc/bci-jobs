@@ -5,7 +5,7 @@ import { type Posting } from "../../worker/adapters/types.ts";
 import { RELEASE_AFTER_MILLISECONDS } from "../../worker/gate.ts";
 import { planSource, type SourcePlan, type StoredRole } from "../../worker/lifecycle.ts";
 
-const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, vendor: "greenhouse", token: "acme" };
+const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" };
 const SCHEME = "https";
 const ELSEWHERE = `${SCHEME}://elsewhere.invalid`;
 

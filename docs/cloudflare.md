@@ -40,10 +40,10 @@ Workers Builds includes 6,000 build minutes a month on Workers Paid, then $0.005
 
 | Case | Build time | Builds a month | Minutes a month |
 | --- | --- | --- | --- |
-| Today (about 270 roles, measured here on an M5 Pro: 20 s for 237 pages) | 0.5 min assumed, with install | at most 1,080 (36 a day) | 540 at most |
-| Worst case, 2,000 roles (3 min 1 s measured here) plus 1 min for install and fetch on Cloudflare | 4 min | 1,080 | 4,320 |
+| Measured on Cloudflare (2026-11-28, 365 roles, 369 pages): push to deployed, with the build running only fetch, the fast static checks, the build and the built-site check | about 1 min 40 s (deployment created 98 s after the push) | at most 1,080 (36 a day) | about 1,800 at most |
+| Worst case, 2,000 roles (3 min 1 s measured on an M5 Pro) plus 1 min for install and fetch on Cloudflare | 4 min | 1,080 | 4,320 |
 
-The worst case stays under the 4,500-minute line set for this guard. The Cloudflare build time is not measured until the first real build; this table is updated then, and if the projection passes 4,500 the lowest-cost lever is raising the gap between builds.
+The first hook builds failed, and cost 2 min 34 s and 3 min 13 s each: the production build ran the whole test suite, and two lint-running tests passed their 5 s limit on the slower container. The production build now runs `pnpm check:build` (types, generated files and wiring: no lint, no tests, which run before every commit), and tests have a 60 s limit. The worst case stays under the 4,500-minute line set for this guard; if the measured time grows past it, the lowest-cost lever is raising the gap between builds.
 
 If a build fails (any static check, the snapshot fetch, the built-site check, or the deploy), nothing is deployed and the last good deploy keeps serving. The pointer has moved, so the next request cannot be made for that snapshot (it is marked requested); the stale-collector alert (step G) fires when a published snapshot has not become live within 60 minutes, which is how a failing build is noticed. Fixing the cause and pushing a commit starts a build from the git connection.
 
@@ -68,7 +68,7 @@ A role has text unless its detail request failed or is waiting for the per-run l
 
 ## Modality
 
-A role's modality is the one its title states (intracortical, ECoG, EEG, ultrasound, endovascular); when the title states none, it is the organisation's own (`modality` in `data/organisations.json`, set only where the organisation's technology is single and public), and the role record says which (`modalityBasis`: `title`, `organisation` or `none`). An organisation whose technology is several, or that nobody here has confirmed, has no modality, so its roles stay "Not stated" rather than guessed.
+A role's modality is the one its title states (intracortical, ECoG, EEG, ultrasound, endovascular); when the title states none, it is the organisation's own (`modality` in `data/organisations.json`, set only where the organisation's own site or another primary source names one technology, with that page and the day it was read beside it in `modalitySource`; the table refuses a modality without its page), and the role record says which (`modalityBasis`: `title`, `organisation` or `none`). An organisation whose technology is several, is not named by a primary source, or fits none of the labels has no modality, so its roles stay "Not stated" rather than guessed. Checked and left unset on 2026-11-28: Echo Neurotechnologies (its site names no technology), Neuroelectrics (scalp EEG and scalp stimulation both), INBRAIN (a cortical film, no source says surface or penetrating), CoMind (optical blood-flow sensing) and Subsense (nanoparticles read optically).
 
 ## Release, rollback and the live check
 

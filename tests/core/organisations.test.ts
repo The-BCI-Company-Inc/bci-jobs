@@ -52,10 +52,14 @@ describe("the organisation table says who is read", () => {
     expect(() => parseCatalogue(file({ ...entry, kind: "club" }))).toThrow("kind");
   });
 
-  test("an organisation may name its modality, and only one the facet knows", () => {
-    expect(parseCatalogue(file(entry))[0]?.modality).toBeNull();
-    expect(parseCatalogue(file({ ...entry, modality: "EEG" }))[0]?.modality).toBe("EEG");
-    expect(() => parseCatalogue(file({ ...entry, modality: "Telepathy" }))).toThrow("modality");
+  test("an organisation may name its modality only with the page it was read from, and only one the facet knows", () => {
+    const source = { url: "https://example.com/technology", readOn: "2026-11-28" };
+    expect(parseCatalogue(file(entry))[0]).toMatchObject({ modality: null, modalitySource: null });
+    expect(parseCatalogue(file({ ...entry, modality: "EEG", modalitySource: source }))[0]).toMatchObject({ modality: "EEG", modalitySource: source });
+    expect(() => parseCatalogue(file({ ...entry, modality: "Telepathy", modalitySource: source }))).toThrow("modality");
+    expect(() => parseCatalogue(file({ ...entry, modality: "EEG" }))).toThrow("needs the page");
+    expect(() => parseCatalogue(file({ ...entry, modality: "EEG", modalitySource: { ...source, url: "not-an-address" } }))).toThrow("https");
+    expect(() => parseCatalogue(file({ ...entry, modalitySource: source }))).toThrow("without a modality");
   });
 
   test("vendors read through a documented public API are named in the table, and only vendors we know", () => {

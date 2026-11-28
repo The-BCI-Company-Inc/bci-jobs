@@ -5,7 +5,7 @@ import { vendorOrigin } from "../../worker/adapters/vendor-hosts.ts";
 import { type Posting } from "../../worker/adapters/types.ts";
 import { MAX_TITLE_CHARACTERS, roleFromPosting, type Sight } from "../../worker/door.ts";
 
-const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: "example.com", admission: "company", kind: "company", modality: null, vendor: "greenhouse", token: "acme" };
+const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: "example.com", admission: "company", kind: "company", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" };
 const NOW = "2026-11-28T06:00:00Z";
 const SCHEME = "https";
 const ELSEWHERE = `${SCHEME}://elsewhere.invalid`;
@@ -97,7 +97,7 @@ describe("a posting becomes a role only through the door", () => {
   });
 
   test("modality comes from the title when it says one, else from the organisation, else it is not stated, and the role says which", () => {
-    const withModality = { ...organisation, modality: "EEG" };
+    const withModality = { ...organisation, modality: "EEG", modalitySource: { url: "https://example.com/t", readOn: "2026-11-28" } };
     expect(roleFromPosting(posting({ title: "Intracortical Array Engineer" }), sight({ organisation: withModality }))).toMatchObject({ modality: "Intracortical", modalityBasis: "title" });
     expect(roleFromPosting(posting({ title: "Office Manager" }), sight({ organisation: withModality }))).toMatchObject({ modality: "EEG", modalityBasis: "organisation" });
     expect(roleFromPosting(posting({ title: "Office Manager" }), sight())).toMatchObject({ modality: "Not stated", modalityBasis: "none" });

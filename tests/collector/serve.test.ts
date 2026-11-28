@@ -18,8 +18,8 @@ import { openLocalDatabase, type LocalDatabase } from "../../workshop/local-data
 const SCHEME = "https";
 const HOOK = `${SCHEME}://example.com/hook`;
 
-const acme: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, vendor: "greenhouse", token: "acme" };
-const bamboo: CatalogueEntry = { id: "birch", name: "Birch Medical", country: "United States", segment: "Devices", site: null, admission: "company", kind: "company", modality: null, vendor: "bamboohr", token: "birch" };
+const acme: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" };
+const bamboo: CatalogueEntry = { id: "birch", name: "Birch Medical", country: "United States", segment: "Devices", site: null, admission: "company", kind: "company", modality: null, modalitySource: null, vendor: "bamboohr", token: "birch" };
 
 interface Answer {
   readonly status: number;

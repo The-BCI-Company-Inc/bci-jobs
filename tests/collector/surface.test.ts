@@ -89,7 +89,7 @@ describe("what an agent is told", () => {
 
 let local: LocalDatabase;
 let db: Database;
-const catalogue: CatalogueEntry[] = [{ id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, vendor: "greenhouse", token: "acme" }];
+const catalogue: CatalogueEntry[] = [{ id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" }];
 
 function memoryStore(): ObjectStore & { readonly keys: () => string[] } {
   const objects = new Map<string, string>();

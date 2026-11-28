@@ -13,7 +13,7 @@ import { publishSnapshot } from "../../worker/snapshot.ts";
 import { applyPlan, readOrganisationRoles, readTakenSlugs } from "../../worker/store.ts";
 import { openLocalDatabase, type LocalDatabase } from "../../workshop/local-database.ts";
 
-const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, vendor: "greenhouse", token: "acme" };
+const organisation: CatalogueEntry = { id: "acme", name: "Acme Neuro", country: "United States", segment: "Implants", site: null, admission: "company", kind: "company", modality: null, modalitySource: null, vendor: "greenhouse", token: "acme" };
 const catalogue = [organisation];
 
 function posting(index: number, change: Partial<Posting> = {}): Posting {
