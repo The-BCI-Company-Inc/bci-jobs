@@ -249,7 +249,7 @@ describe("a day of the collector over the lists", () => {
     const internet = new Internet();
     internet.answers.set(monthAddress("2026-11-20T06:00:00Z"), month.body);
     const before = integerField(asFields(await db.prepare("SELECT COUNT(*) AS n FROM sources WHERE organisation_id LIKE 'leads-%'").first(), "row"), "n", "row");
-    const ended = leadRole({ id: "comp-neuro:OLD", title: "Postdoc BCI old", postedOn: "2026-10-01", link: `${origin(`www.${HOME}`)}/jobs/old` }, { title: "Postdoc BCI old", lab: null, employer: "University of Leeds", place: null, deadline: "2026-11-10", postedOn: null, text: "Brain-computer interface.", descriptionHtml: null }, "old-lead", "2026-11-01T06:00:00Z");
+    const ended = leadRole({ id: "comp-neuro:OLD", title: "Postdoc BCI old", postedOn: "2026-10-01", link: `${origin(`www.${HOME}`)}/jobs/old` }, { title: "Postdoc BCI old", lab: null, employer: "University of Leeds", place: null, deadline: "2026-11-10", postedOn: null, text: "Brain-computer interface.", descriptionHtml: null, kind: null, missing: [] }, "old-lead", "2026-11-01T06:00:00Z");
     await applyPlan(db, LEADS_ORGANISATION, { outcome: "applied", writes: [{ role: ended, misses: 0, missingSince: null, changeStamp: null }], events: [] });
     await collect({ db, store: memoryStore(), catalogue: [], makeClient: () => internet.client(), requestBuild: null, confirmLive: null, labs: null, leads: true }, "2026-11-20T06:00:00Z");
     const sources = integerField(asFields(await db.prepare("SELECT COUNT(*) AS n FROM sources WHERE organisation_id LIKE 'leads-%' AND checked_at LIKE '2026-11-20%'").first(), "row"), "n", "row");
@@ -287,5 +287,16 @@ describe("a day of the collector over the lists", () => {
     expect(Object.keys(found).filter((id) => id.startsWith("eeglablist:04"))).toHaveLength(150);
     expect(found["comp-neuro:OLDPOST1"]).toBe("rejected");
     expect(internet.calls.some((url) => url.endsWith("/jobs/oldpost"))).toBe(false);
+  }, 60000);
+
+  test("a closing date a page gives without its year is counted from the day of the post that led to it, and its place and kind are read from the page", async () => {
+    const internet = new Internet();
+    const link = `${origin(`www.${HOME}`)}/jobs/plain`;
+    const block = `<div class="thread"><a name="P1" href="/hyperkitty/list/comp-neuro%40lists.cnsorg.org/thread/PLAIN111/" class="thread-title">Position in brain-computer interfaces at Leeds</a><span class="thread-date d-none" title="Nov. 16, 2026, 9:02 p.m."></span><span class="expander collapsed" style="color: #999">We are hiring for a brain-computer interface project. ${link}</span></div>`;
+    internet.answers.set(monthAddress("2026-12-20T06:00:00Z"), `<html><body>${block}</body></html>`);
+    internet.answers.set(link, "<html><head><title>Brain-computer interface researcher</title></head><body><p>Location: Leeds, UK. We are recruiting a postdoctoral researcher for an intracortical brain-computer interface study: brain-computer interface decoding, a brain-computer interface for speech. Apply by 15 January.</p></body></html>");
+    expect(await run(internet, "2026-12-20T06:00:00Z")).toMatchObject({ listed: 1 });
+    const role = (await readOrganisationRoles(db, LEADS_ORGANISATION)).find((stored) => stored.role.applyUrl === link)?.role;
+    expect(role).toMatchObject({ deadline: "2027-01-15", places: ["Leeds, UK"], position: "Postdoc", listedOn: "2026-11-16" });
   }, 60000);
 });

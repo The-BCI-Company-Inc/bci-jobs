@@ -4,7 +4,7 @@ import { asFields, textField, textOrNullField } from "../src/core/door.ts";
 import { admission } from "../src/core/academic.ts";
 import { positionOf } from "../src/core/academic.ts";
 import { daysBetween } from "../src/core/dates.ts";
-import { deadlineOf } from "../src/core/extract.ts";
+import { extractFields, type ExtractedField } from "../src/core/extract.ts";
 import { toBlocks } from "../src/core/html-door.ts";
 import { institutionOf, parseDomains, plainOf } from "../src/core/lab-post.ts";
 import {
@@ -23,7 +23,7 @@ import {
   type ListItem,
 } from "../src/core/leads.ts";
 import { type Lab } from "../src/core/registry.ts";
-import { NOT_STATED, type Role } from "../src/core/role.ts";
+import { NOT_STATED, type Position, type Role } from "../src/core/role.ts";
 import { tagTitle } from "../src/core/tags.ts";
 import { postingIn } from "./adapters/jsonld.ts";
 import { type PoliteClient } from "./conduct.ts";
@@ -221,14 +221,20 @@ export interface PageRead {
   readonly postedOn: string | null;
   readonly text: string;
   readonly descriptionHtml: string | null;
+  readonly kind: Position | null;
+  readonly missing: readonly StatedField[];
 }
+
+type StatedField = Exclude<ExtractedField, "email">;
+
+const STATED_FIELDS: readonly StatedField[] = ["kind", "deadline", "place"];
 
 export interface KnownPage {
   readonly lab: string | null;
   readonly institution: string | null;
 }
 
-export function readPage(body: string, link: string, known: KnownPage | null = null): PageRead | null {
+export function readPage(body: string, link: string, known: KnownPage | null = null, postedOn: string | null = null): PageRead | null {
   const posting = postingIn(body);
   const host = /^https:\/\/([^\s/@?#:]+)/i.exec(link)?.[1]?.toLowerCase() ?? "";
   const employer = posting?.employer ?? known?.institution ?? institutionOf(DOMAINS, host)?.name ?? null;
@@ -236,15 +242,20 @@ export function readPage(body: string, link: string, known: KnownPage | null = n
     return null;
   }
   const text = posting?.descriptionHtml === null || posting?.descriptionHtml === undefined ? plainOfPage(body) : plainOfPage(posting.descriptionHtml);
+  const title = posting?.title ?? (known?.lab === null || known?.lab === undefined ? (pageTitle(body) ?? "") : `Open positions: ${known.lab}`);
+  const found = extractFields(title, text, posting?.postedOn ?? postedOn);
+  const stated = { kind: found.kind, place: posting?.place ?? found.place, deadline: posting?.deadline ?? found.deadline };
   return {
-    title: posting?.title ?? (known?.lab === null || known?.lab === undefined ? (pageTitle(body) ?? "") : `Open positions: ${known.lab}`),
+    title,
     lab: known?.lab ?? null,
     employer,
-    place: posting?.place ?? null,
-    deadline: posting?.deadline ?? deadlineOf(text),
+    place: stated.place,
+    deadline: stated.deadline,
     postedOn: posting?.postedOn ?? null,
     text,
     descriptionHtml: posting?.descriptionHtml ?? null,
+    kind: found.kind,
+    missing: STATED_FIELDS.filter((field) => stated[field] === null),
   };
 }
 
@@ -275,7 +286,7 @@ export function leadRole(lead: Pick<PendingLead, "id" | "title" | "postedOn" | "
     description: blocks,
     drawn: false,
     kind: "academic",
-    position: positionOf(title) ?? positionOf(lead.title),
+    position: positionOf(title) ?? positionOf(lead.title) ?? page.kind,
     deadline: page.deadline,
   };
 }
@@ -316,7 +327,7 @@ export async function resolveLeads(ctx: LeadsContext, events: NewEvent[]): Promi
       await setState(ctx.db, lead.id, attempts >= MAX_ATTEMPTS ? "failed" : "link", `the page could not be read (${answer.kind})`, attempts, lead.roleId, ctx.now);
       continue;
     }
-    const page = readPage(answer.body, lead.link, lead.lab === null && lead.institution === null ? null : { lab: lead.lab, institution: lead.institution });
+    const page = readPage(answer.body, lead.link, lead.lab === null && lead.institution === null ? null : { lab: lead.lab, institution: lead.institution }, lead.postedOn);
     const states = page === null || lead.list !== LAB_PAGE_LIST || statesAnOpening(page.text);
     const verdict = page === null || !states ? "none" : admission(ctx.labs, { institution: page.employer, title: page.title === "" ? lead.title : page.title, lab: null, text: page.text });
     if (page === null || verdict === "none") {
@@ -331,7 +342,7 @@ export async function resolveLeads(ctx: LeadsContext, events: NewEvent[]): Promi
     const heading = page.title === "" ? lead.title : page.title;
     const slug = (lead.roleId === null ? null : await slugOf(ctx.db, lead.roleId)) ?? (await freeSlug(ctx.db, page.employer, heading, lead.id.split(":").join("-")));
     const role = leadRole(lead, page, slug, ctx.now);
-    await applyPlan(ctx.db, LEADS_ORGANISATION, { outcome: "applied", writes: [{ role, misses: 0, missingSince: null, changeStamp: null }], events: [{ at: ctx.now, kind: "lead.listed", roleId: role.id, detail: { lead: lead.id, admitted: verdict, text: plainOf(role.description).length } }] });
+    await applyPlan(ctx.db, LEADS_ORGANISATION, { outcome: "applied", writes: [{ role, misses: 0, missingSince: null, changeStamp: null }], events: [{ at: ctx.now, kind: "lead.listed", roleId: role.id, detail: { lead: lead.id, admitted: verdict, text: plainOf(role.description).length, missing: page.missing.join(",") } }] });
     await setState(ctx.db, lead.id, "listed", null, lead.attempts, role.id, ctx.now);
     listed += 1;
   }

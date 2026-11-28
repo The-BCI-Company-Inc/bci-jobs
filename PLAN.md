@@ -170,10 +170,10 @@ The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academi
   - Problem: a free door for labs, academic roles only, a short form verified by a university email address. 94% of openings are announced in one place only, and labs that announce on their own page alone are the ones nothing else reaches. Fields: title, kind, lab, institution, deadline (optional), apply link or email, description pasted. Confirm and remove by one emailed link each; a post ends at its deadline or after 90 days; no account anywhere; sent from weekly@bci.jobs; no link from the site.
   - Done when: `pnpm exec vitest run tests/academic/lab-door.test.ts`
   - Scope: `worker/lab-door.ts`, `src/core/lab-post.ts`, `worker/migrations/`, `src/pages/post.astro`, `src/browser/lab-door.ts`, `src/adapters/lab-post.ts`, `src/site/`, `data/university-domains.json`
-- [ ] 44. AC13. Deterministic extraction: kind, deadline, place and how to apply, from prose
+- [x] 44. AC13. Deterministic extraction: kind, deadline, place and how to apply, from prose
   - Problem: rules alone found the kind in 97% of 145 job posts, the institution in 69%, a deadline in 62% and an email in 25%. What they miss is shown as missing, never guessed.
   - Done when: `pnpm exec vitest run tests/academic/extract.test.ts`
-  - Scope: `src/core/extract.ts`, `fixtures/academic/`
+  - Scope: `src/core/extract.ts`, `worker/leads.ts`, `fixtures/academic/`
 - [ ] 45. AC14. The audit: an independent capture every month, and recall and lead time computed from it
   - Problem: a list built from our own channels flatters them. A monthly capture by someone who has not read bci.jobs, compared with what bci.jobs lists, gives recall and the days between first public appearance and our listing; capture-recapture says how much neither side holds. Targets from the first measurement: about 5% of the estimated population by feeds, lists and boards alone and about 25% with scheduled search; median lead of 3 days or less for what feeds carry.
   - Done when: `node workshop/audit-academic.ts --fixture`
