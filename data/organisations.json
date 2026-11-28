@@ -1,0 +1,156 @@
+{
+  "organisations": [
+    {
+      "id": "echo-neurotechnologies",
+      "name": "Echo Neurotechnologies",
+      "country": "USA",
+      "segment": "invasive BCI",
+      "vendor": "greenhouse",
+      "token": "echo"
+    },
+    {
+      "id": "inbrain-neuroelectronics",
+      "name": "INBRAIN Neuroelectronics",
+      "country": "Spain",
+      "segment": "invasive BCI",
+      "vendor": "personio",
+      "token": "inbrain-neuroelectronics"
+    },
+    {
+      "id": "neuralink",
+      "name": "Neuralink",
+      "country": "USA",
+      "segment": "invasive BCI",
+      "vendor": "greenhouse",
+      "token": "neuralink"
+    },
+    {
+      "id": "starfish-neuroscience",
+      "name": "Starfish Neuroscience",
+      "country": "USA",
+      "segment": "invasive BCI",
+      "vendor": "greenhouse",
+      "token": "starfishneuroscience"
+    },
+    {
+      "id": "subsense-inc",
+      "name": "Subsense Inc",
+      "country": "USA",
+      "segment": "invasive BCI",
+      "vendor": "lever",
+      "token": "subsense"
+    },
+    {
+      "id": "piramidal",
+      "name": "Piramidal",
+      "country": "USA",
+      "segment": "neural-AI",
+      "vendor": "greenhouse",
+      "token": "piramidalinc"
+    },
+    {
+      "id": "nirx",
+      "name": "NIRx",
+      "country": "USA / Germany",
+      "segment": "neuroimaging-MEG",
+      "vendor": "personio",
+      "token": "nirx"
+    },
+    {
+      "id": "magnus-medical",
+      "name": "Magnus Medical",
+      "country": "USA",
+      "segment": "neurostim-neuromodulation",
+      "vendor": "bamboohr",
+      "token": "magnusmedical"
+    },
+    {
+      "id": "neuropace",
+      "name": "NeuroPace",
+      "country": "USA",
+      "segment": "neurostim-neuromodulation",
+      "vendor": "greenhouse",
+      "token": "neuropace"
+    },
+    {
+      "id": "nia-therapeutics",
+      "name": "Nia Therapeutics",
+      "country": "USA",
+      "segment": "neurostim-neuromodulation",
+      "vendor": "breezy",
+      "token": "nia-therapeutics"
+    },
+    {
+      "id": "saluda-medical",
+      "name": "Saluda Medical",
+      "country": "Australia",
+      "segment": "neurostim-neuromodulation",
+      "vendor": "bamboohr",
+      "token": "saludamedical"
+    },
+    {
+      "id": "brain-products",
+      "name": "Brain Products",
+      "country": "Germany",
+      "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
+      "vendor": "personio",
+      "token": "brainproducts"
+    },
+    {
+      "id": "ceribell",
+      "name": "Ceribell",
+      "country": "USA",
+      "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
+      "vendor": "greenhouse",
+      "token": "ceribell"
+    },
+    {
+      "id": "kandu-neurolutions",
+      "name": "Kandu (Neurolutions)",
+      "country": "USA",
+      "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
+      "vendor": "greenhouse",
+      "token": "kandu"
+    },
+    {
+      "id": "muse",
+      "name": "Muse",
+      "country": "Canada",
+      "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
+      "vendor": "lever",
+      "token": "interaxon"
+    },
+    {
+      "id": "myndlift",
+      "name": "Myndlift",
+      "country": "Israel",
+      "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
+      "vendor": "workable",
+      "token": "myndlift"
+    },
+    {
+      "id": "neuroelectrics",
+      "name": "Neuroelectrics",
+      "country": "Spain",
+      "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
+      "vendor": "personio",
+      "token": "neuroelectrics"
+    },
+    {
+      "id": "pison-technology",
+      "name": "Pison Technology",
+      "country": "USA",
+      "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
+      "vendor": "lever",
+      "token": "pison"
+    },
+    {
+      "id": "synaptrix-labs",
+      "name": "Synaptrix Labs",
+      "country": "USA",
+      "segment": "non-invasive BCI-EEG-EMG-fNIRS-ultrasound",
+      "vendor": "greenhouse",
+      "token": "synaptrixlabs"
+    }
+  ]
+}

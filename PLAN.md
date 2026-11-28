@@ -53,7 +53,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Waiting on: nothing for the skeleton; the real sources wait on the data system (step 11).
   - Done when: `pnpm exec vitest run tests/worker`
   - Scope: `worker/`, `wrangler.jsonc`, `workshop/local-database.ts`
-- [ ] 17. A. Organisation table and tags: who is read, and what a role is tagged
+- [x] 17. A. Organisation table and tags: who is read, and what a role is tagged
   - Problem: coverage and precision are decided by which organisations are read; real roles are shown, so the list must be neurotech only, admitted by organisation, with tags from titles by conservative rules and unknown left out, never guessed.
   - What it holds: `data/organisations.json`, seeded from `bci-web/study/system/data/orgs-companies.csv` with only organisations whose public list endpoint a program can read and whose robots.txt allows it (Greenhouse, Lever, Personio, BambooHR, Workable, Teamtailor, Breezy, SmartRecruiters where allowed); parent-organisation boards excluded; Ashby and Recruitee absent because their robots.txt answers 401 or 403 (counted as disallow); unread organisations simply absent. Tag rules for function, level, modality (only when the title states it), place and country, in `src/core/tags.ts`.
   - Done when: `pnpm exec vitest run tests/core/organisations.test.ts tests/core/tags.test.ts`
@@ -95,7 +95,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Waiting on: the owner's session (Cloudflare account ready, bci.jobs active as a zone, Workers Paid).
   - Done when: `node workshop/check-live.ts`
   - Scope: `wrangler.jsonc`, `workshop/deploy.ts`, `workshop/check-live.ts`
-- [ ] 26. I. Walked live as a visitor, desktop and phone
+- [x] 26. I. Walked live as a visitor, desktop and phone
   - Problem: green checks say the parts work, not that the whole is something a person would live in.
   - Done when: `node workshop/check-pictures.ts`
   - Scope: `docs/pictures/`

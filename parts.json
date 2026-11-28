@@ -139,6 +139,7 @@
     "astro.config.ts": "config",
     "vitest.config.ts": "config",
     "parts.json": "config",
-    "fixtures": "data"
+    "fixtures": "data",
+    "data": "data"
   }
 }
