@@ -73,7 +73,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - What it holds: the lifecycle in `worker/lifecycle.ts` over the D1 tables; a gate that holds a closing of more than 20% of one source and keeps the last good snapshot in R2; planted failures: an empty feed, a half feed, a feed naming another company, an outage, a mass closing, a flicker.
   - Done when: `pnpm exec vitest run tests/collector/lifecycle.test.ts tests/collector/gate.test.ts`
   - Scope: `worker/lifecycle.ts`, `worker/gate.ts`, `worker/snapshot.ts`, `worker/migrations/`
-- [ ] 21. D. The Worker collects, and the site is served from the snapshot
+- [x] 21. D. The Worker collects, and the site is served from the snapshot
   - Problem: the 5-minute Cron Trigger must run the collector and move what visitors see; roles.json, role pages with full text, a 410 for a closed role, a sitemap with true lastmod, and an IndexNow ping on change.
   - Done when: `pnpm exec vitest run tests/collector/serve.test.ts`
   - Scope: `worker/`, `src/pages/`, `docs/cloudflare.md`

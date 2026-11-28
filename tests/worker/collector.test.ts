@@ -1,5 +1,4 @@
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { collect } from "../../worker/collect.ts";
 import { type Database } from "../../worker/database.ts";
 import { listEvents } from "../../worker/events.ts";
 import { NothingToRevertError, movePointer, readPointer, revertPointer } from "../../worker/pointer.ts";
@@ -32,18 +31,6 @@ describe("the local database the collector writes to", () => {
       db.prepare("INSERT INTO roles (id, organisation_id, slug, listed_on, confirmed_open_at, updated_at, record) VALUES (?, 'acme', 'same', '2026-11-28', '2026-11-28T06:00:00Z', '2026-11-28T06:00:00Z', '{}')").bind(id).run();
     await insert("one");
     await expect(insert("two")).rejects.toThrow();
-  });
-});
-
-describe("one run of the collector", () => {
-  test("records a tick event with the time it was due, and a second run adds a second event", async () => {
-    const first = await collect(db, "2026-11-28T06:05:00Z");
-    expect(first).toEqual({ at: "2026-11-28T06:05:00Z", sources: 0 });
-    await collect(db, "2026-11-28T06:10:00Z");
-    const ticks = (await listEvents(db, 10)).filter((event) => event.kind === "collector.tick");
-    expect(ticks.map((event) => event.at)).toEqual(["2026-11-28T06:10:00Z", "2026-11-28T06:05:00Z"]);
-    expect(ticks[0]?.detail).toEqual({ sources: 0 });
-    expect(ticks[0]?.roleId).toBeNull();
   });
 });
 

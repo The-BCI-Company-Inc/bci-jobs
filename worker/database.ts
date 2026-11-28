@@ -33,3 +33,8 @@ export function integerField(fields: Fields, key: string, where: string): number
   }
   return value;
 }
+
+export function changesOf(result: unknown): number {
+  const meta = asFields(asFields(result, "result")["meta"], "result.meta");
+  return integerField(meta, "changes", "result.meta");
+}

@@ -7,3 +7,5 @@ dist
 .scratch
 .vitest
 worker-configuration.d.ts
+data/roles.snapshot.json
+data/roles.snapshot.key

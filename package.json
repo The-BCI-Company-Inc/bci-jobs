@@ -11,6 +11,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "build:production": "ENVIRONMENT=production astro build",
+    "snapshot:fetch": "node workshop/fetch-snapshot.ts",
     "check": "node workshop/check.ts",
     "check:static": "node workshop/check.ts --static",
     "plan": "node workshop/plan-state.ts",

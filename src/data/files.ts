@@ -1,8 +1,12 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export function readRepositoryText(relativePath: string): string {
   return readFileSync(join(process.cwd(), relativePath), "utf8");
+}
+
+export function repositoryFileExists(relativePath: string): boolean {
+  return existsSync(join(process.cwd(), relativePath));
 }
 
 export interface InterFiles {
