@@ -1,0 +1,48 @@
+import { formatShortDate } from "./dates.ts";
+import { placeText } from "./places.ts";
+import { LIST_DESCRIPTION, LIST_TITLE, SITE_NAME } from "./site.ts";
+import { isOpen, listedRole, type Role } from "./role.ts";
+
+export interface PageMeta {
+  readonly title: string;
+  readonly description: string;
+  readonly imageAlt: string;
+}
+
+export const LIST_META: PageMeta = {
+  title: `${LIST_TITLE} | ${SITE_NAME}`,
+  description: LIST_DESCRIPTION,
+  imageAlt: `${LIST_TITLE} in black type on a white background, with ${SITE_NAME} below.`,
+};
+
+export const JOINED_META: PageMeta = {
+  title: `You're on the list | ${SITE_NAME}`,
+  description: "The weekly email of new brain computer interface roles starts on Monday.",
+  imageAlt: LIST_META.imageAlt,
+};
+
+export const NOT_FOUND_META: PageMeta = {
+  title: `Page not found | ${SITE_NAME}`,
+  description: "There is no page at this address. The list of open roles is on the home page.",
+  imageAlt: LIST_META.imageAlt,
+};
+
+export function roleMeta(role: Role): PageMeta {
+  const where = placeText(listedRole(role));
+  const open = isOpen(role);
+  const lead = open
+    ? `${role.employer}, ${where}. Listed ${formatShortDate(role.listedOn)}.`
+    : `${role.employer}, ${where}. No longer open: closed ${formatShortDate(role.closedOn ?? role.listedOn)}.`;
+  return {
+    title: `${role.title} at ${role.employer} | ${SITE_NAME}`,
+    description: lead,
+    imageAlt: `${role.title} at ${role.employer}, ${where}, in black type on a white background, with ${SITE_NAME} below.`,
+  };
+}
+
+export function similarRoles(role: Role, roles: readonly Role[], limit: number): Role[] {
+  return roles
+    .filter((other) => other.id !== role.id && isOpen(other) && other.fn === role.fn)
+    .sort((a, b) => (a.listedOn < b.listedOn ? 1 : a.listedOn > b.listedOn ? -1 : 0))
+    .slice(0, limit);
+}
