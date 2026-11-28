@@ -1,0 +1,154 @@
+import { describe, expect, test } from "vitest";
+import { addressOfPage, hostViolations, htmlViolations, imageViolations, pngDimensions, sitemapViolations, sizeViolations, storageViolations } from "../workshop/dist-rules.ts";
+
+const goodPage = (extra = "", heading = "<h1>Jobs</h1>"): string =>
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Jobs | BCI.JOBS</title><meta name="description" content="Every open role."><link rel="canonical" href="https://bci.jobs/"><meta property="og:image" content="https://bci.jobs/og/index.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">${extra}</head><body>${heading}</body></html>`;
+
+function pngBytes(width: number, height: number): Uint8Array {
+  const bytes = new Uint8Array(33);
+  bytes.set([137, 80, 78, 71, 13, 10, 26, 10], 0);
+  const view = new DataView(bytes.buffer);
+  view.setUint32(16, width);
+  view.setUint32(20, height);
+  return bytes;
+}
+
+describe("every page says what it is", () => {
+  test("a good page passes", () => {
+    expect(htmlViolations("index.html", goodPage())).toEqual([]);
+  });
+
+  test("two headings are refused", () => {
+    expect(htmlViolations("index.html", goodPage("", "<h1>A</h1><h1>B</h1>"))[0]?.message).toContain("2 <h1>");
+  });
+
+  test("no heading is refused", () => {
+    expect(htmlViolations("index.html", goodPage("", ""))[0]?.message).toContain("0 <h1>");
+  });
+
+  test("a missing title is refused", () => {
+    expect(htmlViolations("index.html", goodPage().replace("<title>Jobs | BCI.JOBS</title>", ""))[0]?.message).toContain("title");
+  });
+
+  test("a missing description is refused", () => {
+    expect(htmlViolations("index.html", goodPage().replace('<meta name="description" content="Every open role.">', ""))[0]?.message).toContain("description");
+  });
+
+  test("a canonical that is not the page's own address is refused", () => {
+    expect(htmlViolations("index.html", goodPage().replace('href="https://bci.jobs/"', 'href="https://bci.jobs/other/"'))[0]?.message).toContain("Canonical");
+  });
+
+  test("a role page at an address outside /role/<words>/ is refused", () => {
+    const page = goodPage().replace("https://bci.jobs/", "https://bci.jobs/role/Bad_Slug/");
+    expect(htmlViolations("role/Bad_Slug/index.html", page).some((v) => v.message.includes("not /role/"))).toBe(true);
+  });
+
+  test("a role page at a proper address passes", () => {
+    const page = goodPage().replace("https://bci.jobs/", "https://bci.jobs/role/neuralink-test-engineer/");
+    expect(htmlViolations("role/neuralink-test-engineer/index.html", page)).toEqual([]);
+  });
+
+  test("job markup on a page that shows no description is refused", () => {
+    expect(htmlViolations("index.html", goodPage('<script type="application/ld+json">{"@type": "JobPosting"}</script>'))[0]?.message).toContain("JobPosting");
+  });
+
+  test("addresses are read from the file's place", () => {
+    expect(addressOfPage("role/x/index.html")).toBe("/role/x/");
+    expect(addressOfPage("index.html")).toBe("/");
+    expect(addressOfPage("404.html")).toBe("/404/");
+  });
+});
+
+describe("every address has a link image of exactly 1200x630", () => {
+  test("a PNG of the right size passes", () => {
+    expect(imageViolations("index.html", "/og/index.png", pngBytes(1200, 630))).toEqual([]);
+  });
+
+  test("a PNG of another size is refused with its size", () => {
+    expect(imageViolations("index.html", "/og/index.png", pngBytes(1200, 628))[0]?.message).toContain("1200x628");
+  });
+
+  test("a missing image is refused", () => {
+    expect(imageViolations("index.html", "/og/x.png", undefined)[0]?.message).toContain("not built");
+  });
+
+  test("something that is not a PNG is refused", () => {
+    expect(imageViolations("index.html", "/og/x.png", new Uint8Array(40))[0]?.message).toContain("not a PNG");
+    expect(pngDimensions(new Uint8Array(4))).toBeUndefined();
+  });
+});
+
+describe("no page asks another host for anything", () => {
+  test("a stylesheet, script, image or font from another host in the html is refused", () => {
+    expect(hostViolations("index.html", "html", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2">')).toHaveLength(1);
+    expect(hostViolations("index.html", "html", '<script src="https://cdn.example.net/a.js"></script>')).toHaveLength(1);
+    expect(hostViolations("index.html", "html", '<img src="https://images.example.net/a.png">')).toHaveLength(1);
+  });
+
+  test("an outbound link and the canonical are not requests", () => {
+    expect(hostViolations("index.html", "html", '<a href="https://example.com/jobs/x">Apply</a><link rel="canonical" href="https://other.example/">')).toEqual([]);
+  });
+
+  test("a url() or @import in a stylesheet is refused", () => {
+    expect(hostViolations("a.css", "css", "@font-face{src:url(https://fonts.gstatic.com/a.woff2)}")).toHaveLength(1);
+    expect(hostViolations("a.css", "css", '@import "https://fonts.googleapis.com/x";')).toHaveLength(1);
+    expect(hostViolations("a.css", "css", "a{background:url(/_astro/a.png)}")).toEqual([]);
+  });
+
+  test("a fetch of another host in a script is refused", () => {
+    expect(hostViolations("a.js", "js", 'fetch("https://analytics.example.net/collect")')).toHaveLength(1);
+    expect(hostViolations("a.js", "js", 'const ns="http://www.w3.org/2000/svg"')).toEqual([]);
+  });
+});
+
+describe("the site keeps nothing", () => {
+  test("a shipped script that sets a cookie or uses storage is refused", () => {
+    expect(storageViolations("a.js", 'document.cookie="a=1"')).toHaveLength(1);
+    expect(storageViolations("a.js", 'localStorage.setItem("a","1")')).toHaveLength(1);
+    expect(storageViolations("a.js", "navigator.serviceWorker.register()")).toHaveLength(1);
+    expect(storageViolations("a.js", "const a = 1")).toEqual([]);
+  });
+});
+
+describe("the list page stays small", () => {
+  const budget = { firstView: 100, html: 40, script: 30, font: 60 };
+  const fine = { htmlGzip: 10, cssGzip: 10, scriptGzip: 10, rolesGzip: 50, fontBytes: 40 };
+
+  test("figures inside the budget pass", () => {
+    expect(sizeViolations(fine, budget)).toEqual([]);
+  });
+
+  test("a pre-rendered list that bloats the first response is refused with the fix", () => {
+    expect(sizeViolations({ ...fine, htmlGzip: 60 }, budget).some((v) => v.message.includes("Render only the first page"))).toBe(true);
+  });
+
+  test("a script over its budget is refused", () => {
+    expect(sizeViolations({ ...fine, scriptGzip: 31, rolesGzip: 10 }, budget)[0]?.message).toContain("Script");
+  });
+
+  test("a first view over its budget is refused", () => {
+    expect(sizeViolations({ ...fine, rolesGzip: 90 }, budget)[0]?.message).toContain("first view");
+  });
+});
+
+describe("the sitemap tells the truth", () => {
+  const sitemap = (entries: string): string => `<urlset>${entries}</urlset>`;
+  const entry = (path: string, lastmod = "2026-11-24T00:00:00Z"): string => `<url><loc>https://bci.jobs${path}</loc><lastmod>${lastmod}</lastmod></url>`;
+
+  test("a sitemap that matches the pages passes", () => {
+    expect(sitemapViolations(sitemap(entry("/") + entry("/role/a/")), ["/", "/role/a/"], ["/joined/"])).toEqual([]);
+  });
+
+  test("an indexable page that is missing is refused", () => {
+    expect(sitemapViolations(sitemap(entry("/")), ["/", "/role/a/"], [])[0]?.message).toContain("missing");
+  });
+
+  test("a noindex page that is listed is refused", () => {
+    expect(sitemapViolations(sitemap(entry("/") + entry("/joined/")), ["/"], ["/joined/"])[0]?.message).toContain("noindex");
+  });
+
+  test("an entry with no lastmod, or one in the future, is refused", () => {
+    expect(sitemapViolations(sitemap("<url><loc>https://bci.jobs/</loc></url>"), ["/"], [])[0]?.message).toContain("lastmod");
+    expect(sitemapViolations(sitemap(entry("/", "2999-01-01T00:00:00Z")), ["/"], [])[0]?.message).toContain("future");
+  });
+});

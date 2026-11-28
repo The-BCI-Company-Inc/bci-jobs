@@ -1,0 +1,64 @@
+---
+import { FACET_DEFINITIONS, countText, listHtml, pagerHtml, railHtml } from "../core/markup.ts";
+import { EMPTY_STATE, filterRoles, indexRoles, pageSlice, selectionOf, type FacetId } from "../core/filter.ts";
+import { LIST_TITLE } from "../core/site.ts";
+import { todayUtc } from "../core/dates.ts";
+import { isOpen, listedRole, type Role } from "../core/role.ts";
+
+interface Props {
+  readonly roles: readonly Role[];
+  readonly asOf: string;
+}
+
+const { roles, asOf } = Astro.props;
+const index = indexRoles(roles.filter(isOpen).map(listedRole), todayUtc(Date.parse(asOf)));
+const rows = filterRoles(index, EMPTY_STATE);
+const open = new Set<FacetId>(FACET_DEFINITIONS.filter((facet) => facet.openAtStart).map((facet) => facet.id));
+const rail = railHtml({ index, selection: selectionOf([]), terms: [], typeAhead: { place: "", emp: "" }, showAll: { place: false, emp: false } }, open);
+---
+<section class="view" id="viewList" aria-label="Jobs">
+  <div class="titleblock"><h1>{LIST_TITLE}</h1></div>
+  <div class="searchrow">
+    <div class="field" id="field">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+      <input id="q" name="q" type="search" placeholder="Search roles and organisations" aria-label="Search roles and organisations" autocomplete="off" spellcheck="false" />
+      <button class="xbtn" id="qx" type="button" aria-label="Clear search">&times;</button>
+    </div>
+    <button class="btn btn-outline filtersbtn" id="filtersBtn" type="button" aria-expanded="false" aria-controls="rail">Filters <span class="badge" id="fBadge" hidden></span></button>
+  </div>
+  <div class="cols" id="cols">
+    <aside class="rail" id="rail" aria-label="Filters">
+      <div class="rail-box">
+        <div class="rail-card">
+          <div class="rail-head"><b>Filters</b><button class="clearall" id="clearAll" type="button">Clear all</button></div>
+          <div class="secs" id="secs" set:html={rail}></div>
+          <div class="rail-foot"><button type="button" id="clearAll2">Clear all</button><button type="button" id="hideFilters">Hide filters</button></div>
+        </div>
+      </div>
+    </aside>
+    <div class="results">
+      <div class="bar" id="bar">
+        <div class="bar-top">
+          <span class="count" id="count" aria-live="polite">{countText(rows.length)}</span>
+          <div class="sortwrap">
+            <button class="sortbtn" id="sortBtn" type="button" aria-haspopup="menu" aria-expanded="false">Newest &#9662;</button>
+            <div id="sortpop" role="menu">
+              <button type="button" role="menuitemradio" data-sort="new" aria-checked="true">Newest</button>
+              <button type="button" role="menuitemradio" data-sort="old" aria-checked="false">Oldest</button>
+            </div>
+          </div>
+        </div>
+        <div class="bar-chips" id="barChips">
+          <div>
+            <div class="bar-chips-in">
+              <div class="chips" id="chips"></div>
+              <button class="mailbtn" id="mailBtn" type="button" aria-haspopup="dialog" aria-expanded="false">Email me this search weekly</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="list" id="list" set:html={listHtml(pageSlice(rows, 1), null, "")}></div>
+      <nav class="pager" id="pager" aria-label="Pages" set:html={pagerHtml(rows.length, 1)}></nav>
+    </div>
+  </div>
+</section>

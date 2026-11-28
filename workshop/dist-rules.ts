@@ -1,0 +1,217 @@
+import { gzipSync } from "node:zlib";
+import { isRoleAddress } from "../src/core/address.ts";
+import { SITE_ORIGIN } from "../src/core/site.ts";
+import { type Violation } from "./rules.ts";
+
+export function gzipBytes(content: string | Uint8Array): number {
+  return gzipSync(content, { level: 9 }).length;
+}
+
+export function addressOfPage(distPath: string): string {
+  const withoutIndex = distPath.replace(/index\.html$/, "").replace(/\.html$/, "/");
+  return withoutIndex.startsWith("/") ? withoutIndex : `/${withoutIndex}`;
+}
+
+function attributeOf(tag: string, name: string): string | undefined {
+  const match = new RegExp(`\\s${name}="([^"]*)"`).exec(tag);
+  return match?.[1];
+}
+
+function metaContent(html: string, key: "name" | "property", value: string): string | undefined {
+  for (const tag of html.match(/<meta\s[^>]*>/g) ?? []) {
+    if (attributeOf(tag, key) === value) {
+      return attributeOf(tag, "content");
+    }
+  }
+  return undefined;
+}
+
+export function htmlViolations(page: string, html: string): Violation[] {
+  const found: Violation[] = [];
+  const fail = (message: string): void => {
+    found.push({ file: page, message });
+  };
+  const address = addressOfPage(page);
+  const headings = (html.match(/<h1[\s>]/g) ?? []).length;
+  if (headings !== 1) {
+    fail(`Has ${headings} <h1> elements; every page has exactly one. Make the page's name the only h1.`);
+  }
+  const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "";
+  if (title.trim() === "") {
+    fail("Has no <title>. Every page says what it is in its title.");
+  }
+  const description = metaContent(html, "name", "description") ?? "";
+  if (description.trim() === "") {
+    fail('Has no <meta name="description">. Every page describes itself in one or two sentences.');
+  } else if (description.length > 200) {
+    fail(`Description is ${description.length} characters; keep it to 200 or fewer.`);
+  }
+  const canonical = /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1];
+  if (canonical === undefined) {
+    fail('Has no <link rel="canonical">. Every page names its one address.');
+  } else if (canonical !== `${SITE_ORIGIN}${address}`) {
+    fail(`Canonical is ${canonical} but the page is at ${address}. The canonical is the site origin plus the page's own address.`);
+  }
+  if (address.startsWith("/role/") && !isRoleAddress(address)) {
+    fail(`Role address ${address} is not /role/<lower-case-words-with-hyphens>/.`);
+  }
+  if (!/<html lang="[a-z-]+"/.test(html)) {
+    fail('<html> has no lang attribute.');
+  }
+  if (metaContent(html, "name", "viewport") === undefined) {
+    fail("Has no viewport meta.");
+  }
+  const image = metaContent(html, "property", "og:image");
+  if (!image?.startsWith(`${SITE_ORIGIN}/`)) {
+    fail(`og:image is missing or not an absolute address on ${SITE_ORIGIN}.`);
+  }
+  if (metaContent(html, "property", "og:image:width") !== "1200" || metaContent(html, "property", "og:image:height") !== "630") {
+    fail("og:image:width and og:image:height must be 1200 and 630.");
+  }
+  if (/"@type"\s*:\s*"JobPosting"/.test(html) && !html.includes('class="desc"')) {
+    fail("JobPosting markup is only for a role page that shows the employer's full description.");
+  }
+  return found;
+}
+
+export function imagePathOf(html: string): string | undefined {
+  const image = metaContent(html, "property", "og:image");
+  return image === undefined ? undefined : image.replace(SITE_ORIGIN, "");
+}
+
+export function pngDimensions(bytes: Uint8Array): { readonly width: number; readonly height: number } | undefined {
+  const signature = [137, 80, 78, 71, 13, 10, 26, 10];
+  if (bytes.length < 24 || !signature.every((value, position) => bytes[position] === value)) {
+    return undefined;
+  }
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  return { width: view.getUint32(16), height: view.getUint32(20) };
+}
+
+export function imageViolations(page: string, imagePath: string | undefined, bytes: Uint8Array | undefined): Violation[] {
+  if (imagePath === undefined) {
+    return [{ file: page, message: "Has no link image address (og:image)." }];
+  }
+  if (bytes === undefined) {
+    return [{ file: page, message: `Link image ${imagePath} was not built. Every address has an image at the path its og:image names.` }];
+  }
+  const size = pngDimensions(bytes);
+  if (size === undefined) {
+    return [{ file: page, message: `Link image ${imagePath} is not a PNG.` }];
+  }
+  if (size.width !== 1200 || size.height !== 630) {
+    return [{ file: page, message: `Link image ${imagePath} is ${size.width}x${size.height}; it must be exactly 1200x630.` }];
+  }
+  return [];
+}
+
+const allowedHosts = new Set(["bci.jobs", "bci.inc", "www.bci.inc", "www.w3.org", "www.sitemaps.org"]);
+
+function hostOf(url: string): string {
+  return /^(?:https?:)?\/\/([^/:?#"'\s)]+)/.exec(url)?.[1]?.toLowerCase() ?? "";
+}
+
+export function hostViolations(file: string, kind: "html" | "css" | "js", text: string): Violation[] {
+  const found: Violation[] = [];
+  const check = (url: string, where: string): void => {
+    const host = hostOf(url);
+    if (host !== "" && !allowedHosts.has(host)) {
+      found.push({ file, message: `${where} reaches ${host}. A page makes no request to another host: self-host it.` });
+    }
+  };
+  if (kind === "html") {
+    for (const tag of text.match(/<(?:script|img|source|iframe|video|audio|embed|object|link)\s[^>]*>/g) ?? []) {
+      const rel = attributeOf(tag, "rel") ?? "";
+      if (tag.startsWith("<link") && ["canonical", "alternate"].includes(rel)) {
+        continue;
+      }
+      for (const name of ["src", "href", "srcset", "data"]) {
+        const value = attributeOf(tag, name);
+        if (value !== undefined) {
+          check(value, `<${tag.slice(1, tag.indexOf(" "))} ${name}>`);
+        }
+      }
+    }
+    for (const form of text.match(/<form\s[^>]*>/g) ?? []) {
+      const action = attributeOf(form, "action");
+      if (action !== undefined) {
+        check(action, "<form action>");
+      }
+    }
+  }
+  if (kind === "css") {
+    for (const match of text.matchAll(/(?:url\(\s*["']?|@import\s+["'])(https?:)?\/\/[^"')\s]+/g)) {
+      check(match[0].replace(/^(?:url\(\s*["']?|@import\s+["'])/, ""), "A stylesheet");
+    }
+  }
+  if (kind === "js") {
+    for (const match of text.matchAll(/["'`](https?:\/\/[^"'`\s]+)["'`]/g)) {
+      check(match[1] ?? "", "A script");
+    }
+  }
+  return found;
+}
+
+export function storageViolations(file: string, js: string): Violation[] {
+  const found: Violation[] = [];
+  for (const pattern of [/document\.cookie/, /\blocalStorage\b/, /\bsessionStorage\b/, /\bindexedDB\b/, /serviceWorker/]) {
+    if (pattern.test(js)) {
+      found.push({ file, message: `Shipped script uses ${pattern.source.replace(/\\b/g, "")}. The site sets no cookie and keeps nothing in the browser.` });
+    }
+  }
+  return found;
+}
+
+export interface SizeFigures {
+  readonly htmlGzip: number;
+  readonly cssGzip: number;
+  readonly scriptGzip: number;
+  readonly rolesGzip: number;
+  readonly fontBytes: number;
+}
+
+export function sizeViolations(figures: SizeFigures, budget: { firstView: number; html: number; script: number; font: number }): Violation[] {
+  const found: Violation[] = [];
+  const firstView = figures.htmlGzip + figures.cssGzip + figures.scriptGzip + figures.rolesGzip;
+  if (figures.htmlGzip > budget.html) {
+    found.push({ file: "/", message: `The list page's first response is ${figures.htmlGzip} bytes gzipped; the budget is ${budget.html}. Render only the first page of rows into the HTML.` });
+  }
+  if (firstView > budget.firstView) {
+    found.push({ file: "/", message: `The first view (page, style, script and all roles) is ${firstView} bytes gzipped at 2,000 roles; the budget is ${budget.firstView}. Drop fields from the role list or shrink the script.` });
+  }
+  if (figures.scriptGzip > budget.script) {
+    found.push({ file: "/", message: `Script is ${figures.scriptGzip} bytes gzipped; the budget is ${budget.script}.` });
+  }
+  if (figures.fontBytes > budget.font) {
+    found.push({ file: "/", message: `The font file is ${figures.fontBytes} bytes; the budget is ${budget.font}. Subset it.` });
+  }
+  return found;
+}
+
+export function sitemapViolations(xml: string, indexablePages: readonly string[], noindexPages: readonly string[]): Violation[] {
+  const found: Violation[] = [];
+  const entries = [...xml.matchAll(/<url><loc>([^<]*)<\/loc>(?:<lastmod>([^<]*)<\/lastmod>)?<\/url>/g)].map((match) => ({ loc: match[1] ?? "", lastmod: match[2] }));
+  const locs = new Set(entries.map((entry) => entry.loc.replace(SITE_ORIGIN, "")));
+  for (const page of indexablePages) {
+    if (!locs.has(page)) {
+      found.push({ file: "sitemap.xml", message: `Indexable page ${page} is missing from the sitemap.` });
+    }
+  }
+  for (const page of noindexPages) {
+    if (locs.has(page)) {
+      found.push({ file: "sitemap.xml", message: `Page ${page} is noindex but is in the sitemap. List only pages that may be indexed.` });
+    }
+  }
+  const known = new Set([...indexablePages, ...noindexPages]);
+  for (const entry of entries) {
+    if (!known.has(entry.loc.replace(SITE_ORIGIN, ""))) {
+      found.push({ file: "sitemap.xml", message: `${entry.loc} is in the sitemap but is not a built page.` });
+    }
+    if (entry.lastmod === undefined || Number.isNaN(Date.parse(entry.lastmod))) {
+      found.push({ file: "sitemap.xml", message: `${entry.loc} has no true lastmod (a date and time the page last changed).` });
+    } else if (Date.parse(entry.lastmod) > Date.now()) {
+      found.push({ file: "sitemap.xml", message: `${entry.loc} has a lastmod in the future.` });
+    }
+  }
+  return found;
+}

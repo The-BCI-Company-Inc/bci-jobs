@@ -1,0 +1,69 @@
+---
+import "@fontsource-variable/inter/wght.css";
+import "./styles/site.css";
+import latinFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import { absoluteUrl } from "../core/address.ts";
+import { MAINTAINER_ADDRESS, MAINTAINER_NAME, SITE_NAME } from "../core/site.ts";
+import { type PageMeta } from "../core/pages.ts";
+
+interface Props {
+  readonly meta: PageMeta;
+  readonly path: string;
+  readonly imagePath: string;
+  readonly indexable?: boolean;
+  readonly preloadRoles?: boolean;
+}
+
+const { meta, path, imagePath, indexable = true, preloadRoles = false } = Astro.props;
+const canonical = absoluteUrl(path);
+const image = absoluteUrl(imagePath);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={canonical} />
+    {indexable ? null : <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={meta.imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
+    <meta name="twitter:image" content={image} />
+    <link rel="preload" href={latinFont} as="font" type="font/woff2" crossorigin />
+    {preloadRoles ? <link rel="preload" href="/roles.json" as="fetch" crossorigin /> : null}
+  </head>
+  <body>
+    <div id="app">
+      <header class="top">
+        <a class="brand" id="brand" href="/">{SITE_NAME}</a>
+        <button class="btn btn-primary btn-sm" id="subBtn" type="button" aria-haspopup="dialog" aria-expanded="false">Subscribe</button>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer class="foot"><span>Maintained by&nbsp;<a class="u" href={MAINTAINER_ADDRESS} target="_blank" rel="noopener">{MAINTAINER_NAME}</a></span></footer>
+    </div>
+    <div class="mscrim" id="mscrim"></div>
+    <div class="panel" id="panel" role="dialog" aria-modal="false" aria-labelledby="panelTitle"></div>
+    <div class="dev" id="dev" hidden><button type="button" id="devLink">Open the link in the email</button></div>
+    <script>
+      import "../browser/transitions.ts";
+      import "../browser/mail-panel.ts";
+      import "../browser/chrome.ts";
+    </script>
+  </body>
+</html>

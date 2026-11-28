@@ -1,0 +1,13 @@
+---
+import Layout from "../site/Layout.astro";
+import { NOT_FOUND_META } from "../core/pages.ts";
+---
+<Layout meta={NOT_FOUND_META} path="/404/" imagePath="/og/index.png" indexable={false}>
+  <section class="view role" aria-label="Not found">
+    <div class="joined">
+      <h1>Page not found</h1>
+      <p>There is no page at this address.</p>
+      <a class="btn btn-primary" href="/">See the jobs</a>
+    </div>
+  </section>
+</Layout>

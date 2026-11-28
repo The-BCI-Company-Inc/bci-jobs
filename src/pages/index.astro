@@ -1,0 +1,15 @@
+---
+import Layout from "../site/Layout.astro";
+import ListView from "../site/ListView.astro";
+import { loadRoles } from "../data/source.ts";
+import { LIST_META } from "../core/pages.ts";
+
+const roles = loadRoles();
+const asOf = roles.map((role) => role.confirmedOpenAt).sort().at(-1) ?? "1970-01-01T00:00:00Z";
+---
+<Layout meta={LIST_META} path="/" imagePath="/og/index.png" preloadRoles>
+  <ListView roles={roles} asOf={asOf} />
+  <script>
+    import "../browser/list-page.ts";
+  </script>
+</Layout>

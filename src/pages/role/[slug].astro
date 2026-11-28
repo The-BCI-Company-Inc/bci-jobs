@@ -1,0 +1,26 @@
+---
+import Layout from "../../site/Layout.astro";
+import RoleView from "../../site/RoleView.astro";
+import { loadRoles } from "../../data/source.ts";
+import { roleAddress } from "../../core/address.ts";
+import { isOpen, type Role } from "../../core/role.ts";
+import { roleMeta, similarRoles } from "../../core/pages.ts";
+
+export function getStaticPaths(): { params: { slug: string }; props: Props }[] {
+  const roles = loadRoles();
+  return roles.map((role) => ({ params: { slug: role.slug }, props: { role, alike: similarRoles(role, roles, 3) } }));
+}
+
+interface Props {
+  readonly role: Role;
+  readonly alike: readonly Role[];
+}
+
+const { role, alike } = Astro.props;
+---
+<Layout meta={roleMeta(role)} path={roleAddress(role.slug)} imagePath={`/og/role/${role.slug}.png`} indexable={isOpen(role)} preloadRoles={isOpen(role)}>
+  <RoleView role={role} alike={alike} />
+  <script>
+    import "../../browser/role-page.ts";
+  </script>
+</Layout>

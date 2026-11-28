@@ -1,0 +1,13 @@
+---
+import Layout from "../site/Layout.astro";
+import { JOINED_META } from "../core/pages.ts";
+---
+<Layout meta={JOINED_META} path="/joined/" imagePath="/og/index.png" indexable={false}>
+  <section class="view role" aria-label="Subscribed">
+    <div class="joined">
+      <h1>You&rsquo;re on the list</h1>
+      <p>The first email arrives Monday, Nov 30.</p>
+      <a class="btn btn-primary" href="/">See the jobs</a>
+    </div>
+  </section>
+</Layout>
