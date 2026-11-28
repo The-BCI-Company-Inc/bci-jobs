@@ -1,5 +1,5 @@
 import { isSlug } from "./address.ts";
-import { DoorError, asFields, asList, textField } from "./door.ts";
+import { DoorError, asFields, asList, textField, textOrNullField } from "./door.ts";
 
 export const VENDORS = ["greenhouse", "lever", "personio", "bamboohr", "workable", "breezy", "smartrecruiters"] as const;
 
@@ -10,6 +10,7 @@ export interface CatalogueEntry {
   readonly name: string;
   readonly country: string;
   readonly segment: string;
+  readonly site: string | null;
   readonly vendor: Vendor;
   readonly token: string;
 }
@@ -35,9 +36,14 @@ export function parseCatalogue(raw: unknown): readonly CatalogueEntry[] {
     if (!/^[A-Za-z0-9._%-]{1,80}$/.test(token)) {
       throw new DoorError(`${where}.token`, "expected letters, digits and . _ % - only, so it cannot name another address");
     }
+    const site = textOrNullField(fields, "site", where);
+    if (site !== null && !/^[a-z0-9]+(?:[.-][a-z0-9]+)*\.[a-z]{2,}$/.test(site)) {
+      throw new DoorError(`${where}.site`, "expected a bare domain like example.com");
+    }
     return {
       id,
       name: textField(fields, "name", where),
+      site,
       country: textField(fields, "country", where),
       segment: textField(fields, "segment", where),
       vendor: parseVendor(textField(fields, "vendor", where), where),

@@ -77,7 +77,7 @@ function decodeEntities(text: string): string {
   return current;
 }
 
-function plainText(raw: string): string {
+export function plainText(raw: string): string {
   return decodeEntities(raw).replace(INVISIBLE_CHARACTERS, "").replace(SPACE_CHARACTERS, " ").replace(CONTROL_CHARACTERS, "");
 }
 

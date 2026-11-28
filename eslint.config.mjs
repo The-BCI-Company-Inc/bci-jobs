@@ -150,6 +150,10 @@ export default tseslint.config(
     rules: { "no-restricted-imports": importRules({ allowChildProcess: true, allowFiles: true, refuseFilesInTests: false }) },
   },
   {
+    files: ["worker/adapters/vendor-hosts.ts"],
+    rules: { "no-restricted-syntax": ["error", noCookie, noProcessEnvironment] },
+  },
+  {
     files: ["src/data/environment.ts"],
     rules: { "no-restricted-syntax": syntaxRules({ allowEnvironment: true }) },
   },

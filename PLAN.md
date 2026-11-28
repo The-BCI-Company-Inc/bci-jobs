@@ -58,7 +58,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - What it holds: `data/organisations.json`, seeded from `bci-web/study/system/data/orgs-companies.csv` with only organisations whose public list endpoint a program can read and whose robots.txt allows it (Greenhouse, Lever, Personio, BambooHR, Workable, Teamtailor, Breezy, SmartRecruiters where allowed); parent-organisation boards excluded; Ashby and Recruitee absent because their robots.txt answers 401 or 403 (counted as disallow); unread organisations simply absent. Tag rules for function, level, modality (only when the title states it), place and country, in `src/core/tags.ts`.
   - Done when: `pnpm exec vitest run tests/core/organisations.test.ts tests/core/tags.test.ts`
   - Scope: `data/organisations.json`, `src/core/organisation.ts`, `src/core/tags.ts`
-- [ ] 18. B. Conduct, adapters and the door for employer text
+- [x] 18. B. Conduct, adapters and the door for employer text
   - Problem: each vendor gives different fields; every request must be polite and safe, and employer text is untrusted.
   - What it holds: one request per 2 s per host, robots.txt honoured (401 or 403 on it counts as disallow), a stop on 403 or 429, the User-Agent "bci.jobs open job index, https://bci.jobs", conditional requests; one adapter per vendor parsing the vendor's list into the Role record through the existing door (`toBlocks` for text); the planted text cases already in `tests/core/html-door.test.ts`.
   - Done when: `pnpm exec vitest run tests/collector/conduct.test.ts tests/collector/adapters.test.ts`

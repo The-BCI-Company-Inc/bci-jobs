@@ -34,6 +34,14 @@ describe("the organisation table says who is read", () => {
     expect(() => parseCatalogue(file({ ...entry, token: "a b" }))).toThrow("token");
   });
 
+  test("an organisation's own site is a bare domain, or none", () => {
+    expect(parseCatalogue(file({ ...entry, site: "example.com" }))[0]?.site).toBe("example.com");
+    expect(parseCatalogue(file(entry))[0]?.site).toBeNull();
+    expect(() => parseCatalogue(file({ ...entry, site: "https://example.com/jobs" }))).toThrow("site");
+    expect(() => parseCatalogue(file({ ...entry, site: "Example.COM" }))).toThrow("site");
+    expect(entries.filter((organisation) => organisation.site !== null).length).toBeGreaterThanOrEqual(10);
+  });
+
   test("a repeated id or a board two organisations share is refused", () => {
     expect(() => parseCatalogue(file(entry, { ...entry, token: "other" }))).toThrow("id appears twice");
     expect(() => parseCatalogue(file(entry, { ...entry, id: "acme-two", token: "ACME" }))).toThrow("already another organisation's");
