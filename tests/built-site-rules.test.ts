@@ -50,7 +50,7 @@ describe("every page says what it is", () => {
 
   test("job markup is refused, even on a page that shows the full description", () => {
     const markup = '<script type="application/ld+json">{"@type": "JobPosting"}</script>';
-    expect(htmlViolations("index.html", goodPage(markup))[0]?.message).toContain("consent");
+    expect(htmlViolations("index.html", goodPage(markup))[0]?.message).toContain("no JobPosting markup");
     expect(htmlViolations("index.html", goodPage(markup, '<h1>Role</h1><div class="desc"><p>Full text.</p></div>'))[0]?.message).toContain("JobPosting");
   });
 

@@ -69,7 +69,7 @@ export function htmlViolations(page: string, html: string): Violation[] {
     fail("og:image:width and og:image:height must be 1200 and 630.");
   }
   if (/"@type"\s*:\s*"JobPosting"/.test(html)) {
-    fail("JobPosting markup needs the employer's consent, and the data records none yet (PLAN step 9). Remove it.");
+    fail("This site carries no JobPosting markup. Remove it.");
   }
   const applies = (html.match(/data-apply/g) ?? []).length;
   if (applies > 1) {

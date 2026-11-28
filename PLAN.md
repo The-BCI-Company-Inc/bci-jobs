@@ -36,18 +36,12 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Problem: green checks say the parts work, not that the whole is something a person would live in.
   - Done when: `node workshop/check-pictures.ts`
   - Scope: `docs/pictures/`
-- [ ] 8. The real subscribe adapter
+- [ ] 8. The real subscribe adapter (waiting on platform choice)
   - Problem: Subscribe returns success locally and sends nothing; sending is an act in the owner's name.
-  - Waiting on: the owner (Resend account, DNS approval for the sending domain, a postal address for the email footer).
+  - Waiting on platform choice: whether the whole stack runs on Cloudflare (hosting, a 5-minute collector, D1, email sending). Nothing is built on Resend, Vercel or GitHub Actions until it is chosen. Then the owner's accounts and DNS approval.
   - What it needs: Resend audience and sending from `weekly@bci.jobs`; double opt-in as a signed link whose page has a confirm button (a mail scanner opening the link must not confirm); one-click unsubscribe (`List-Unsubscribe` and `List-Unsubscribe-Post` headers plus a page); no address stored before it is confirmed; a rate limit; the weekly digest built from the dataset by program; the "Open the link in the email" door removed from every page when `subscribeMode` becomes `live`. Source: `bci-web/study/research-ship.md` section 4.
   - Done when: `pnpm exec vitest run tests/adapters/subscribe.test.ts`
   - Scope: `src/adapters/subscribe.ts`, `api/`
-- [ ] 9. Job markup, one consenting organisation at a time
-  - Problem: Google requires the full description on the page and forbids the markup elsewhere, and the employer's text is shown on a public basis, not on consent, so nothing marks up a posting until that employer has said yes.
-  - Waiting on: a recorded consent per organisation (`textBasis: consent`) and the owner's go-ahead.
-  - Today: every role page shows the full text as blocks, and the built-site check refuses `JobPosting` markup on every page.
-  - Done when: `pnpm exec vitest run tests/job-posting.test.ts`
-  - Scope: `src/site/RoleView.astro`, `src/core/pages.ts`, `workshop/dist-rules.ts`
 - [ ] 10. Agent surface: markdown and JSON per role and for the list
   - Problem: agents should read the board without scraping it.
   - Waiting on: the data system's choice of surface (`/.well-known/search`, markdown negotiation, per-role JSON).
@@ -59,34 +53,24 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Waiting on: the data model and pipeline from `bci-web/study/system/`.
   - Done when: `pnpm exec vitest run tests/data-source.test.ts`
   - Scope: `src/data/source.ts`, `src/core/role.ts`, `src/core/parse.ts`, `fixtures/`
-- [ ] 12. Deploy to Vercel and attach the domain
+- [ ] 12. Deploy and attach the domain (waiting on platform choice)
   - Problem: the domain serves nothing today.
-  - Waiting on: the owner (Vercel project, domain attach, repository remote); the workflow file and the build are ready.
+  - Waiting on platform choice (Cloudflare or not); then the owner's project, domain attach and repository remote. Nothing is built on Vercel until it is chosen.
   - Done when: `node workshop/check-live.ts`
   - Scope: `vercel.json`, DNS
-- [ ] 13. Observability without analytics
+- [ ] 13. Observability without analytics (waiting on platform choice)
   - Problem: owners must hear of a failed source, send or deploy before a visitor does, with no cookie and no collector on the page.
-  - Waiting on: the data system's health record, a dead-man's switch account, and the owner's choice of channel.
+  - Waiting on platform choice (what a Cloudflare cron collector can report from), the data system's health record, and the owner's choice of channel.
   - Done when: `node workshop/check-observability.ts`
   - Scope: `src/pages/status.astro`, `workshop/`
 - [x] 14. Role page: layout B (strip and side labels) built; real header facts and live check pending
   - Problem: the role page's layout was chosen on board 11 (B, strip and side labels); what its cells hold for a real posting waits on the data system.
   - Decided and built: top bar with only the back link; centred title block (employer in small capitals, role 28 px semibold, place 15 px grey); a strip of Level, Pay and Function with hairlines (a cell whose fact is unknown is left out and the rest share the width; pay only when the posting states one); one Apply centred 24 px under the strip (44 px high, 48 px full width on a phone); 40 px below it the description as rows with the heading in a 150 px side column when the text has headings (760 px column; on a phone headings sit above their text), one plain 680 px block when it has none, nothing when there is no description; "More roles like this" cards; no footnote and no listed or confirmed line; a drawn description carries `drawn: true` and the production build refuses any role with it.
-  - Waiting on: the data system's field for pay and level (`pay` is an optional text field here so the strip can be built); the description posture (PLAN step 9).
+  - Waiting on: the data system's field for pay and level (`pay` is an optional text field here so the strip can be built).
   - Done when: `pnpm exec vitest run tests/core/role-facts.test.ts tests/core/more-roles.test.ts`
   - Scope: `src/site/RoleView.astro`, `src/site/styles/site.css`, `src/core/pages.ts`, `src/core/describe.ts`
-- [ ] 15. Full text of every posting: blocks, the door, text basis, removal
+- [x] 15. Full text of every posting: blocks, the door, text basis, removal
   - Problem: the owner decided the site shows each employer's full text (bci-web/study/system/decision-full-text.md); that text must never be markup, must be small, and one organisation's text must be removable in one command.
   - Done: `Role.description` is a list of heading, paragraph and list blocks; `toBlocks` in `src/core/html-door.ts` converts an employer's html (links keep their text, images, styles, scripts, comments, hidden elements and every attribute go; 60 KB and 400 blocks at most; zero-width and direction characters removed; a description that is only a link is refused; a body over 6 MB is refused before parsing); each organisation has `textBasis` (none, public or consent; the fixtures are public); `pnpm text:remove -- --org <id>` nulls one organisation's text, sets its basis to none and rebuilds; the role page renders only blocks as escaped text and a check refuses markup injection in it; a role page is held to 5 KB gzipped and the list budgets are unchanged.
   - Done when: `pnpm exec vitest run tests/core/html-door.test.ts tests/core/door.test.ts`
   - Scope: `src/core/html-door.ts`, `src/core/organisation.ts`, `src/core/parse.ts`, `workshop/text-removal.ts`, `workshop/text-remove.ts`
-- [ ] 16. A contact address for removal requests on the site
-  - Problem: an employer or a candidate who wants a posting's text taken down must be able to say so.
-  - Waiting on: the owner supplies the address; nothing is invented here.
-  - Done when: `pnpm exec vitest run tests/removal-contact.test.ts`
-  - Scope: `src/site/Layout.astro`, `src/core/site.ts`
-- [ ] 17. Lawyer gate before the public launch
-  - Problem: showing every posting's full text on a public basis rests on questions only a lawyer can answer; the eight questions are in `bci-web/study/system/research/description-decision.md`.
-  - Waiting on: the owner; a lawyer reads the eight questions and the answers are recorded in `docs/lawyer-gate.md` with the date.
-  - Done when: `node workshop/check-lawyer-gate.ts`
-  - Scope: `docs/lawyer-gate.md`, `workshop/`
