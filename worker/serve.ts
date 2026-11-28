@@ -1,5 +1,6 @@
 import { isRoleAddress } from "../src/core/address.ts";
 import { textOrNullField } from "../src/core/door.ts";
+import { visitOf, type Visit } from "../src/core/visit.ts";
 import { type Database, rowFields } from "./database.ts";
 import { type ObjectStore } from "./object-store.ts";
 import { DATASET_PATHS, DATASET_LICENSE, DATASET_LICENSE_URL, licenseText } from "../src/core/surface.ts";
@@ -13,10 +14,11 @@ export interface ServeEnvironment {
   readonly db: Database;
   readonly store: ObjectStore;
   readonly mail: MailEnvironment | null;
+  readonly record?: (visit: Visit) => void;
 }
 
 export const SNAPSHOT_PATH = "/snapshot.json";
-export const WORKER_FIRST_PATHS = ["/snapshot.json", "/status", "/api/subscribe", "/confirm/", "/unsubscribe/", "/data/*", "/role/*"] as const;
+export const WORKER_FIRST_PATHS = ["/snapshot.json", "/status", "/api/subscribe", "/confirm/", "/unsubscribe/", "/", "/roles.json", "/llms.txt", "/sitemap.xml", "/robots.txt", "/data/*", "/role/*"] as const;
 export const SNAPSHOT_KEY_HEADER = "x-snapshot-key";
 const GONE_PAGE = "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"><title>This role has closed</title><body><p>This role has closed.</p><p><a href=\"/\">See open roles</a></p></body></html>";
 
@@ -55,7 +57,7 @@ async function datasetResponse(env: ServeEnvironment, path: string): Promise<Res
   return body === null ? new Response("This file has not been built yet. It is rebuilt nightly.", { status: 404, headers: { "cache-control": "no-store" } }) : new Response(body, { headers: openDataHeaders(route.type) });
 }
 
-export async function handleRequest(request: Request, env: ServeEnvironment): Promise<Response> {
+async function route(request: Request, env: ServeEnvironment): Promise<Response> {
   const url = new URL(request.url);
   if (url.pathname === SNAPSHOT_PATH) {
     return snapshotResponse(env);
@@ -82,4 +84,21 @@ export async function handleRequest(request: Request, env: ServeEnvironment): Pr
     }
   }
   return env.assets.fetch(request);
+}
+
+function countryOf(request: Request): string | null {
+  const cloudflare: unknown = Reflect.get(request, "cf");
+  const country: unknown = typeof cloudflare === "object" && cloudflare !== null ? Reflect.get(cloudflare, "country") : null;
+  return typeof country === "string" ? country : null;
+}
+
+export async function handleRequest(request: Request, env: ServeEnvironment): Promise<Response> {
+  const response = await route(request, env);
+  if (env.record !== undefined) {
+    const visit = visitOf(request.method, new URL(request.url).pathname, response.status, request.headers.get("user-agent"), countryOf(request));
+    if (visit !== null) {
+      env.record(visit);
+    }
+  }
+  return response;
 }

@@ -13,6 +13,7 @@ import { buildDatasets } from "./datasets.ts";
 import { runWatchdog } from "./watchdog.ts";
 import { DATASET_CRON, DIGEST_CRON, WATCHDOG_CRON } from "./schedule.ts";
 import { makeClient, postRequest } from "./runtime.ts";
+import { recordVisit } from "./analytics.ts";
 import { handleRequest, type ServeEnvironment } from "./serve.ts";
 
 function serveEnvironment(env: Env): ServeEnvironment {
@@ -42,8 +43,9 @@ function collectContext(env: Env): CollectContext {
 }
 
 export default {
-  fetch(request: Request, env: Env): Promise<Response> {
-    return handleRequest(request, serveEnvironment(env));
+  fetch(request: Request, env: Env, context: ExecutionContext): Promise<Response> {
+    const served = serveEnvironment(env);
+    return handleRequest(request, { ...served, record: (visit) => { context.waitUntil(recordVisit(served.db, visit, new Date().toISOString().slice(0, 10))); } });
   },
   scheduled(controller: ScheduledController, env: Env, context: ExecutionContext): void {
     const at = new Date(controller.scheduledTime).toISOString();

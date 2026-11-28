@@ -1,4 +1,5 @@
 import { escapeHtml } from "../src/core/markup.ts";
+import { visitTotals, type VisitTotals } from "./analytics.ts";
 import { type Database } from "./database.ts";
 import { renderPage, type AssetFetcher } from "./page.ts";
 import { assess, type Assessment } from "./watchdog.ts";
@@ -17,7 +18,23 @@ function row(label: string, value: string): string {
   return `<tr><th scope="row">${escapeHtml(label)}</th><td>${escapeHtml(value)}</td></tr>`;
 }
 
-export function statusBody(assessment: Assessment): string {
+export const VISIT_DAYS = 7;
+
+function pairs(entries: readonly (readonly [string, number])[]): string {
+  return entries.length === 0 ? "none yet" : entries.map(([label, n]) => `${label} ${n}`).join(", ");
+}
+
+export function visitsBody(totals: VisitTotals): string {
+  const table = [
+    row(`Visits, last ${totals.days} days`, String(totals.total)),
+    row("By kind of address", pairs(totals.byKind)),
+    row("By kind of visitor", pairs(totals.byClient)),
+    row("By country", pairs(totals.byCountry)),
+  ].join("");
+  return `<h2>Visits</h2><p>Counted by this site itself: the day, the kind of address, the country and the kind of visitor. No address of a visitor and no browser string is kept. Pages and files the site serves from its own store (scripts, styles, images) are not counted here, and a page's visitors are also counted by Cloudflare Web Analytics, without cookies.</p><table>${table}</table>`;
+}
+
+export function statusBody(assessment: Assessment, totals: VisitTotals): string {
   const { pulse, problems } = assessment;
   const summary = problems.length === 0 ? "<p>Everything is running as it should.</p>" : `<ul>${problems.map((problem) => `<li>${escapeHtml(problem.message)}</li>`).join("")}</ul>`;
   const table = [
@@ -28,10 +45,10 @@ export function statusBody(assessment: Assessment): string {
     row("Builds in the last day", String(pulse.buildsToday)),
     row("Closings held in the last day", String(pulse.held.length)),
   ].join("");
-  return `${summary}<table>${table}</table>`;
+  return `${summary}<table>${table}</table>${visitsBody(totals)}`;
 }
 
 export async function statusResponse(db: Database, assets: AssetFetcher, now: string): Promise<Response> {
   const assessment = await assess(db, now);
-  return renderPage(assets, 200, "Status", statusBody(assessment));
+  return renderPage(assets, 200, "Status", statusBody(assessment, await visitTotals(db, now.slice(0, 10), VISIT_DAYS)));
 }
