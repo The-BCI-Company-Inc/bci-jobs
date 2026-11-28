@@ -105,3 +105,16 @@ export function wiringViolations(inputs: {
   }
   return found;
 }
+
+const EMPLOYER_TEXT_FILES = new Set(["src/site/RoleView.astro", "src/core/describe.ts"]);
+
+export function employerTextViolations(file: string, source: string): Violation[] {
+  if (!EMPLOYER_TEXT_FILES.has(file)) {
+    return [];
+  }
+  const pattern = /set:html|innerHTML|insertAdjacentHTML|<Fragment\s+set:|dangerouslySetInnerHTML/;
+  const found = pattern.exec(source);
+  return found === null
+    ? []
+    : [{ file, message: `Uses ${found[0]}. An employer's text reaches the page only as blocks rendered as escaped text; never put it through markup injection.` }];
+}

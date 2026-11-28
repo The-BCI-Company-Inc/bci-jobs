@@ -14,6 +14,7 @@
     "check:static": "node workshop/check.ts --static",
     "plan": "node workshop/plan-state.ts",
     "generate": "node workshop/generate.ts",
+    "text:remove": "node workshop/text-remove.ts",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "devDependencies": {

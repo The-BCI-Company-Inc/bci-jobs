@@ -1,5 +1,4 @@
 import { describe, expect, test } from "vitest";
-import { parseDescription } from "../../src/core/describe.ts";
 import { formatInstant, formatLongDate, formatShortDate, daysBetween } from "../../src/core/dates.ts";
 import { mailPanelHtml, isEmailAddress } from "../../src/core/mail.ts";
 import { escapeHtml, pagerHtml, rowHtml } from "../../src/core/markup.ts";
@@ -34,19 +33,6 @@ describe("a visitor's and an employer's words never become markup", () => {
 
   test("escaping covers every character that can open a tag or an attribute", () => {
     expect(escapeHtml(`<a href="x" onclick='y'>&`)).toBe("&lt;a href=&quot;x&quot; onclick=&#39;y&#39;&gt;&amp;");
-  });
-
-  test("a description with markup stays text in a block", () => {
-    const blocks = parseDescription("## <b>Bold</b>\n<img src=x onerror=alert(1)>\n\n- <script>x</script>\n- two");
-    expect(blocks).toEqual([
-      { kind: "heading", text: "<b>Bold</b>" },
-      { kind: "paragraph", text: "<img src=x onerror=alert(1)>" },
-      { kind: "list", items: ["<script>x</script>", "two"] },
-    ]);
-  });
-
-  test("control characters in a description are dropped", () => {
-    expect(parseDescription("a\u0000b\u001bc")).toEqual([{ kind: "paragraph", text: "abc" }]);
   });
 
   test("the email panel escapes the address typed into it", () => {

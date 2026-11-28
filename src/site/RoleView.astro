@@ -1,7 +1,7 @@
 ---
 import { roleAddress } from "../core/address.ts";
 import { formatShortDate } from "../core/dates.ts";
-import { describedRows, parseDescription } from "../core/describe.ts";
+import { describedRows } from "../core/describe.ts";
 import { roleFacts } from "../core/pages.ts";
 import { placeText } from "../core/places.ts";
 import { isOpen, listedRole, type Role } from "../core/role.ts";
@@ -15,7 +15,7 @@ interface Props {
 const { role, alike, openCount } = Astro.props;
 const open = isOpen(role);
 const eyebrow = (other: Role): string => (other.lab === null ? other.employer : `${other.employer} · ${other.lab}`);
-const blocks = role.description === null ? [] : parseDescription(role.description.text);
+const blocks = role.description;
 const rows = describedRows(blocks);
 const facts = roleFacts(role);
 ---

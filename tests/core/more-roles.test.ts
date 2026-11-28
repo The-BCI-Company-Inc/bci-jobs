@@ -23,7 +23,7 @@ function role(id: string, over: Partial<Role>): Role {
     closedOn: null,
     foundAt: null,
     applyUrl: "https://example.com/jobs/x",
-    description: null,
+    description: [],
     drawn: false,
     ...over,
   };
@@ -74,13 +74,13 @@ describe("more roles like this", () => {
 });
 
 describe("the production build refuses what is drawn", () => {
-  test("a drawn role or a drawn description is refused, and the message names them", () => {
+  test("a drawn role is refused, and the message names it", () => {
     expect(() => { refuseDrawn([role("a", { drawn: true })]); }).toThrow(DrawnRoleError);
-    expect(() => { refuseDrawn([role("b", { description: { text: "x", drawn: true } })]); }).toThrow("b");
+    expect(() => { refuseDrawn([role("c", {}), role("b", { drawn: true })]); }).toThrow("b");
   });
 
   test("real roles pass", () => {
-    expect(() => { refuseDrawn([role("c", {}), role("d", { description: { text: "x", drawn: false } })]); }).not.toThrow();
+    expect(() => { refuseDrawn([role("c", {}), role("d", { description: [{ kind: "paragraph", text: "x" }] })]); }).not.toThrow();
   });
 
   test("loading the fixtures as production fails, anywhere else it works", () => {

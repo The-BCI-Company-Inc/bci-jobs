@@ -1,7 +1,7 @@
-export interface RoleDescription {
-  readonly text: string;
-  readonly drawn: boolean;
-}
+export type Block =
+  | { readonly kind: "heading"; readonly text: string }
+  | { readonly kind: "paragraph"; readonly text: string }
+  | { readonly kind: "list"; readonly items: readonly string[] };
 
 export interface Role {
   readonly id: string;
@@ -21,7 +21,7 @@ export interface Role {
   readonly closedOn: string | null;
   readonly foundAt: string | null;
   readonly applyUrl: string;
-  readonly description: RoleDescription | null;
+  readonly description: readonly Block[];
   readonly drawn: boolean;
 }
 

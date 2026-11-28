@@ -1,5 +1,5 @@
 import { encodeRoleList } from "../src/core/files.ts";
-import { FIRST_VIEW_GZIP_BYTES, FONT_FILE_BYTES, HTML_RESPONSE_GZIP_BYTES, ROLE_COUNT_FOR_SIZE, SCRIPT_GZIP_BYTES } from "./budget.ts";
+import { FIRST_VIEW_GZIP_BYTES, FONT_FILE_BYTES, HTML_RESPONSE_GZIP_BYTES, ROLE_COUNT_FOR_SIZE, ROLE_PAGE_GZIP_BYTES, SCRIPT_GZIP_BYTES } from "./budget.ts";
 import {
   addressOfPage,
   gzipBytes,
@@ -7,6 +7,7 @@ import {
   htmlViolations,
   imagePathOf,
   imageViolations,
+  rolePageViolations,
   sitemapViolations,
   sizeViolations,
   storageViolations,
@@ -19,6 +20,7 @@ const dist = "dist";
 const found: Violation[] = [];
 const pages = listFiles(dist, (path) => path.endsWith(".html"));
 
+const rolePageSizes: { page: string; gzip: number }[] = [];
 const indexable: string[] = [];
 const noindex: string[] = [];
 for (const page of pages) {
@@ -26,10 +28,15 @@ for (const page of pages) {
   const html = readText(page);
   found.push(...htmlViolations(relative, html));
   found.push(...hostViolations(relative, "html", html));
+  if (relative.startsWith("role/")) {
+    rolePageSizes.push({ page: relative, gzip: gzipBytes(html) });
+  }
   const image = imagePathOf(html);
   found.push(...imageViolations(relative, image, image === undefined ? undefined : readBytes(`${dist}${image}`)));
   (html.includes('<meta name="robots" content="noindex"') ? noindex : indexable).push(addressOfPage(relative));
 }
+
+found.push(...rolePageViolations(rolePageSizes, ROLE_PAGE_GZIP_BYTES));
 
 const assets = listFiles(`${dist}/_astro`);
 for (const asset of assets) {
@@ -79,6 +86,8 @@ const figures = {
 found.push(...sizeViolations(figures, { firstView: FIRST_VIEW_GZIP_BYTES, html: HTML_RESPONSE_GZIP_BYTES, script: SCRIPT_GZIP_BYTES, font: FONT_FILE_BYTES }));
 
 const firstView = figures.htmlGzip + figures.cssGzip + figures.scriptGzip + figures.rolesGzip;
+const largestRolePage = Math.max(0, ...rolePageSizes.map((size) => size.gzip));
+console.log(`role pages: ${rolePageSizes.length}, largest ${largestRolePage} B gzip of ${ROLE_PAGE_GZIP_BYTES}`);
 console.log(`pages: ${pages.length} (${indexable.length} indexable, ${noindex.length} noindex)`);
 console.log(`list page gzip: html ${figures.htmlGzip} B, style ${figures.cssGzip} B, script ${figures.scriptGzip} B (budget ${SCRIPT_GZIP_BYTES}), roles at ${ROLE_COUNT_FOR_SIZE} ${figures.rolesGzip} B`);
 console.log(`first view ${firstView} B of ${FIRST_VIEW_GZIP_BYTES}; font ${figures.fontBytes} B (own budget ${FONT_FILE_BYTES}, cached)`);

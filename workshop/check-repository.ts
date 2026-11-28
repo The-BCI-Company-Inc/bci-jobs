@@ -1,7 +1,7 @@
 import { readText, fileExists, listFiles } from "./repository.ts";
 import { run } from "./run.ts";
 import { parsePartsTable } from "./parts.ts";
-import { identityViolations, importViolations, wiringViolations, type Violation } from "./rules.ts";
+import { employerTextViolations, identityViolations, importViolations, wiringViolations, type Violation } from "./rules.ts";
 import { readEnvironment } from "../src/data/environment.ts";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -28,6 +28,7 @@ const sourceFiles = [
 const found: Violation[] = [];
 for (const file of sourceFiles) {
   found.push(...importViolations(table, file, readText(file)));
+  found.push(...employerTextViolations(file, readText(file)));
 }
 
 const hashes = forbiddenHashes();

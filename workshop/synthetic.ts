@@ -46,7 +46,7 @@ export function syntheticRoles(count: number): Role[] {
       closedOn: null,
       foundAt: "greenhouse.io",
       applyUrl: `https://example.com/jobs/${slug}`,
-      description: null,
+      description: [],
       drawn: true,
     };
   });

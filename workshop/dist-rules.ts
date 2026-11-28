@@ -68,8 +68,8 @@ export function htmlViolations(page: string, html: string): Violation[] {
   if (metaContent(html, "property", "og:image:width") !== "1200" || metaContent(html, "property", "og:image:height") !== "630") {
     fail("og:image:width and og:image:height must be 1200 and 630.");
   }
-  if (/"@type"\s*:\s*"JobPosting"/.test(html) && !html.includes('class="desc"')) {
-    fail("JobPosting markup is only for a role page that shows the employer's full description.");
+  if (/"@type"\s*:\s*"JobPosting"/.test(html)) {
+    fail("JobPosting markup needs the employer's consent, and the data records none yet (PLAN step 9). Remove it.");
   }
   const applies = (html.match(/data-apply/g) ?? []).length;
   if (applies > 1) {
@@ -193,6 +193,20 @@ export function sizeViolations(figures: SizeFigures, budget: { firstView: number
     found.push({ file: "/", message: `The font file is ${figures.fontBytes} bytes; the budget is ${budget.font}. Subset it.` });
   }
   return found;
+}
+
+export interface RolePageSize {
+  readonly page: string;
+  readonly gzip: number;
+}
+
+export function rolePageViolations(pages: readonly RolePageSize[], budget: number): Violation[] {
+  return pages
+    .filter((page) => page.gzip > budget)
+    .map((page) => ({
+      file: page.page,
+      message: `A role page is ${page.gzip} bytes gzipped; the budget is ${budget}. The text is longer than a page may carry: shorten the description at the door (src/core/html-door.ts) or raise the budget on purpose.`,
+    }));
 }
 
 export function sitemapViolations(xml: string, indexablePages: readonly string[], noindexPages: readonly string[]): Violation[] {

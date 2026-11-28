@@ -23,7 +23,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Problem: search, filters and live counts must give the same answers as the prototype and answer in under 100 ms at 2,000 roles.
   - Done when: `pnpm exec vitest run tests/core/filter.test.ts`
   - Scope: `src/core/filter.ts`, `src/core/query.ts`, `tests/core/filter.test.ts`
-- [ ] 5. Static site from fixtures: list, role pages, link images, sitemap, robots
+- [x] 5. Static site from fixtures: list, role pages, link images, sitemap, robots
   - Problem: a site that looks and behaves like the prototype, built from the fixtures file.
   - Done when: `pnpm exec astro build` `node workshop/check-dist.ts`
   - Scope: `src/pages/`, `src/site/`, `src/browser/`, `fixtures/roles.json`, `workshop/check-dist.ts`
@@ -42,12 +42,12 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - What it needs: Resend audience and sending from `weekly@bci.jobs`; double opt-in as a signed link whose page has a confirm button (a mail scanner opening the link must not confirm); one-click unsubscribe (`List-Unsubscribe` and `List-Unsubscribe-Post` headers plus a page); no address stored before it is confirmed; a rate limit; the weekly digest built from the dataset by program; the "Open the link in the email" door removed from every page when `subscribeMode` becomes `live`. Source: `bci-web/study/research-ship.md` section 4.
   - Done when: `pnpm exec vitest run tests/adapters/subscribe.test.ts`
   - Scope: `src/adapters/subscribe.ts`, `api/`
-- [ ] 9. Job markup on a role page that has a full description
-  - Problem: Google requires the full description on the page and forbids the markup elsewhere; fabricated markup on drawn roles would be false.
-  - Waiting on: the description posture (full text, excerpt or fields), decided by the owner after the rights hour and the data system.
-  - Today: the page renders an optional description as sanitized text and the built-site check refuses `JobPosting` on any page without one.
+- [ ] 9. Job markup, one consenting organisation at a time
+  - Problem: Google requires the full description on the page and forbids the markup elsewhere, and the employer's text is shown on a public basis, not on consent, so nothing marks up a posting until that employer has said yes.
+  - Waiting on: a recorded consent per organisation (`textBasis: consent`) and the owner's go-ahead.
+  - Today: every role page shows the full text as blocks, and the built-site check refuses `JobPosting` markup on every page.
   - Done when: `pnpm exec vitest run tests/job-posting.test.ts`
-  - Scope: `src/site/RoleView.astro`, `src/core/pages.ts`
+  - Scope: `src/site/RoleView.astro`, `src/core/pages.ts`, `workshop/dist-rules.ts`
 - [ ] 10. Agent surface: markdown and JSON per role and for the list
   - Problem: agents should read the board without scraping it.
   - Waiting on: the data system's choice of surface (`/.well-known/search`, markdown negotiation, per-role JSON).
@@ -75,3 +75,18 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Waiting on: the data system's field for pay and level (`pay` is an optional text field here so the strip can be built); the description posture (PLAN step 9).
   - Done when: `pnpm exec vitest run tests/core/role-facts.test.ts tests/core/more-roles.test.ts`
   - Scope: `src/site/RoleView.astro`, `src/site/styles/site.css`, `src/core/pages.ts`, `src/core/describe.ts`
+- [ ] 15. Full text of every posting: blocks, the door, text basis, removal
+  - Problem: the owner decided the site shows each employer's full text (bci-web/study/system/decision-full-text.md); that text must never be markup, must be small, and one organisation's text must be removable in one command.
+  - Done: `Role.description` is a list of heading, paragraph and list blocks; `toBlocks` in `src/core/html-door.ts` converts an employer's html (links keep their text, images, styles, scripts, comments, hidden elements and every attribute go; 60 KB and 400 blocks at most; zero-width and direction characters removed; a description that is only a link is refused; a body over 6 MB is refused before parsing); each organisation has `textBasis` (none, public or consent; the fixtures are public); `pnpm text:remove -- --org <id>` nulls one organisation's text, sets its basis to none and rebuilds; the role page renders only blocks as escaped text and a check refuses markup injection in it; a role page is held to 5 KB gzipped and the list budgets are unchanged.
+  - Done when: `pnpm exec vitest run tests/core/html-door.test.ts tests/core/door.test.ts`
+  - Scope: `src/core/html-door.ts`, `src/core/organisation.ts`, `src/core/parse.ts`, `workshop/text-removal.ts`, `workshop/text-remove.ts`
+- [ ] 16. A contact address for removal requests on the site
+  - Problem: an employer or a candidate who wants a posting's text taken down must be able to say so.
+  - Waiting on: the owner supplies the address; nothing is invented here.
+  - Done when: `pnpm exec vitest run tests/removal-contact.test.ts`
+  - Scope: `src/site/Layout.astro`, `src/core/site.ts`
+- [ ] 17. Lawyer gate before the public launch
+  - Problem: showing every posting's full text on a public basis rests on questions only a lawyer can answer; the eight questions are in `bci-web/study/system/research/description-decision.md`.
+  - Waiting on: the owner; a lawyer reads the eight questions and the answers are recorded in `docs/lawyer-gate.md` with the date.
+  - Done when: `node workshop/check-lawyer-gate.ts`
+  - Scope: `docs/lawyer-gate.md`, `workshop/`

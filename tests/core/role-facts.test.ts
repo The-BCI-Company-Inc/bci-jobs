@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { describedRows, parseDescription } from "../../src/core/describe.ts";
+import { describedRows } from "../../src/core/describe.ts";
 import { roleFacts } from "../../src/core/pages.ts";
-import { NOT_STATED, type Role } from "../../src/core/role.ts";
+import { NOT_STATED, type Block, type Role } from "../../src/core/role.ts";
 
 function role(changes: Partial<Role>): Role {
   return {
@@ -22,7 +22,7 @@ function role(changes: Partial<Role>): Role {
     closedOn: null,
     foundAt: null,
     applyUrl: "https://example.com/jobs/x",
-    description: null,
+    description: [],
     drawn: false,
     ...changes,
   };
@@ -46,24 +46,28 @@ describe("the strip under the title", () => {
   });
 });
 
+const heading = (text: string): Block => ({ kind: "heading", text });
+const paragraph = (text: string): Block => ({ kind: "paragraph", text });
+const list = (...items: string[]): Block => ({ kind: "list", items });
+
 describe("description rows", () => {
   it("is null when the employer sent no headings, so the text stays one plain block", () => {
-    expect(describedRows(parseDescription("One paragraph.\n\n- and a list"))).toBeNull();
+    expect(describedRows([paragraph("One paragraph."), list("and a list")])).toBeNull();
   });
 
   it("gives each heading a row with the text that follows it", () => {
-    const rows = describedRows(parseDescription("## About\nFirst.\n\n## Duties\n- One\n- Two"));
+    const rows = describedRows([heading("About"), paragraph("First."), heading("Duties"), list("One", "Two")]);
     expect(rows?.map((row) => row.heading)).toEqual(["About", "Duties"]);
     expect(rows?.[1]?.body).toEqual([{ kind: "list", items: ["One", "Two"] }]);
   });
 
   it("keeps text that comes before the first heading as a row with no heading", () => {
-    const rows = describedRows(parseDescription("Opening words.\n\n## Duties\nDo things."));
+    const rows = describedRows([paragraph("Opening words."), heading("Duties"), paragraph("Do things.")]);
     expect(rows?.map((row) => row.heading)).toEqual([null, "Duties"]);
     expect(rows?.[0]?.body).toEqual([{ kind: "paragraph", text: "Opening words." }]);
   });
 
   it("keeps a heading that has no text under it", () => {
-    expect(describedRows(parseDescription("## Alone"))).toEqual([{ heading: "Alone", body: [] }]);
+    expect(describedRows([heading("Alone")])).toEqual([{ heading: "Alone", body: [] }]);
   });
 });

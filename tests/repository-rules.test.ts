@@ -3,7 +3,7 @@ import partsJson from "../parts.json";
 import forbiddenWords from "../workshop/forbidden-words.json";
 import { renderOutputs, staleOutputs } from "../workshop/generated.ts";
 import { parsePartsTable } from "../workshop/parts.ts";
-import { identityViolations, importViolations, sha256, wiringViolations } from "../workshop/rules.ts";
+import { employerTextViolations, identityViolations, importViolations, sha256, wiringViolations } from "../workshop/rules.ts";
 
 const table = parsePartsTable(partsJson);
 
@@ -114,5 +114,15 @@ describe("the three wires are checked", () => {
 
   test("the git hook path is not asked of a CI machine", () => {
     expect(wiringViolations({ ...good, hooksPath: undefined, inCi: true })).toEqual([]);
+  });
+});
+
+describe("an employer's text is never injected as markup", () => {
+  test("set:html or innerHTML in the role page is refused, and the same word elsewhere is not this rule's business", () => {
+    const planted = '<div class="desc" set:html={role.description}></div>';
+    expect(employerTextViolations("src/site/RoleView.astro", planted)[0]?.message).toContain("set:html");
+    expect(employerTextViolations("src/core/describe.ts", "target.innerHTML = text;")[0]?.message).toContain("innerHTML");
+    expect(employerTextViolations("src/site/ListView.astro", planted)).toEqual([]);
+    expect(employerTextViolations("src/site/RoleView.astro", "<p>{block.text}</p>")).toEqual([]);
   });
 });

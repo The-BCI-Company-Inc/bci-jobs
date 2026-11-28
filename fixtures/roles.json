@@ -1,5 +1,72 @@
 {
-  "about": "Fixtures for the first build. The 60 roles with an employer other than a university are the 60 newest on NeuroTechX's BCI list as read on 2026-11-28 (title, employer, place, function, listed date). Modality and level are readings made for the prototype, not data from the source. Roles marked drawn (the university rows, the closed role) and the three descriptions marked drawn are invented for the design and are not real postings. Apply addresses are placeholders on example.com. The last-confirmed time is drawn. One drawn role states a pay. The data system replaces this file.",
+  "about": "Fixtures for the first build. The 60 roles with an employer other than a university are the 60 newest on NeuroTechX's BCI list as read on 2026-11-28 (title, employer, place, function, listed date). Modality and level are readings made for the prototype, not data from the source. Roles marked drawn (the university rows, the closed role) and the three roles with a description are invented for the design and are not real postings. Apply addresses are placeholders on example.com. The last-confirmed time is drawn. One drawn role states a pay. The data system replaces this file.",
+  "organisations": [
+    {
+      "id": "epia-neuro",
+      "name": "Epia Neuro",
+      "textBasis": "public"
+    },
+    {
+      "id": "max-connectivity-neurotech",
+      "name": "Max Connectivity Neurotech",
+      "textBasis": "public"
+    },
+    {
+      "id": "neuralink",
+      "name": "Neuralink",
+      "textBasis": "public"
+    },
+    {
+      "id": "merge-labs",
+      "name": "Merge Labs",
+      "textBasis": "public"
+    },
+    {
+      "id": "carnegie-mellon-university",
+      "name": "Carnegie Mellon University",
+      "textBasis": "public"
+    },
+    {
+      "id": "inbrain-neuroelectronics",
+      "name": "INBRAIN Neuroelectronics",
+      "textBasis": "public"
+    },
+    {
+      "id": "eth-zurich",
+      "name": "ETH Zürich",
+      "textBasis": "public"
+    },
+    {
+      "id": "university-of-washington",
+      "name": "University of Washington",
+      "textBasis": "public"
+    },
+    {
+      "id": "echo-neurotechnologies",
+      "name": "Echo Neurotechnologies",
+      "textBasis": "public"
+    },
+    {
+      "id": "synchron",
+      "name": "Synchron",
+      "textBasis": "public"
+    },
+    {
+      "id": "orbit",
+      "name": "Orbit",
+      "textBasis": "public"
+    },
+    {
+      "id": "subsense",
+      "name": "Subsense",
+      "textBasis": "public"
+    },
+    {
+      "id": "kandu-neurolutions",
+      "name": "Kandu (Neurolutions)",
+      "textBasis": "public"
+    }
+  ],
   "roles": [
     {
       "id": "fx-001",
@@ -13,6 +80,7 @@
       "remote": false,
       "fn": "Clinical, regulatory & quality",
       "level": "Not stated",
+      "pay": null,
       "modality": "Not stated",
       "listedOn": "2026-11-26",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -35,6 +103,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Not stated",
+      "pay": null,
       "modality": "Not stated",
       "listedOn": "2026-11-25",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -57,6 +126,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Intern",
+      "pay": null,
       "modality": "Intracortical",
       "listedOn": "2026-11-24",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -64,11 +134,51 @@
       "closedOn": null,
       "foundAt": "greenhouse.io",
       "applyUrl": "https://example.com/jobs/neuralink-electrical-test-engineer-intern",
-      "description": {
-        "text": "## About the role\nThe team builds and tests the electronics that go inside an implant. You will write test procedures, run them on the bench, and help turn a one-off result into a repeatable one.\n\n## What you will do\n- Build and run test fixtures for boards and assemblies\n- Write procedures others can follow, and record what you find\n- Work with the design engineers to trace a failure to its cause\n- Present a short project to the team at the end of the term\n\n## What we are looking for\n- Studying electrical engineering, bioengineering or a close field\n- Hands-on experience with a bench: scopes, supplies, soldering\n- Comfortable writing short scripts to collect and plot measurements\n- Careful, patient and clear in writing\n\n## Where and when\nA 12-week term starting in January.",
-        "drawn": true
-      },
-      "drawn": false
+      "description": [
+        {
+          "kind": "heading",
+          "text": "About the role"
+        },
+        {
+          "kind": "paragraph",
+          "text": "The team builds and tests the electronics that go inside an implant. You will write test procedures, run them on the bench, and help turn a one-off result into a repeatable one."
+        },
+        {
+          "kind": "heading",
+          "text": "What you will do"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Build and run test fixtures for boards and assemblies",
+            "Write procedures others can follow, and record what you find",
+            "Work with the design engineers to trace a failure to its cause",
+            "Present a short project to the team at the end of the term"
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "What we are looking for"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Studying electrical engineering, bioengineering or a close field",
+            "Hands-on experience with a bench: scopes, supplies, soldering",
+            "Comfortable writing short scripts to collect and plot measurements",
+            "Careful, patient and clear in writing"
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "Where and when"
+        },
+        {
+          "kind": "paragraph",
+          "text": "A 12-week term starting in January."
+        }
+      ],
+      "drawn": true
     },
     {
       "id": "fx-004",
@@ -82,6 +192,7 @@
       "remote": false,
       "fn": "Software, data & ML",
       "level": "Not stated",
+      "pay": null,
       "modality": "Ultrasound & molecular",
       "listedOn": "2026-11-24",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -104,6 +215,7 @@
       "remote": false,
       "fn": "Research & science",
       "level": "Not stated",
+      "pay": null,
       "modality": "Ultrasound & molecular",
       "listedOn": "2026-11-23",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -126,6 +238,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Not stated",
+      "pay": null,
       "modality": "Intracortical",
       "listedOn": "2026-11-23",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -171,6 +284,7 @@
       "remote": false,
       "fn": "Research & science",
       "level": "Lead",
+      "pay": null,
       "modality": "Intracortical",
       "listedOn": "2026-11-20",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -194,6 +308,7 @@
       "remote": false,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "Intracortical",
       "listedOn": "2026-11-20",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -216,6 +331,7 @@
       "remote": false,
       "fn": "Operations & business",
       "level": "Senior",
+      "pay": null,
       "modality": "ECoG",
       "listedOn": "2026-11-20",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -238,6 +354,7 @@
       "remote": false,
       "fn": "Research & science",
       "level": "Not stated",
+      "pay": null,
       "modality": "Ultrasound & molecular",
       "listedOn": "2026-11-20",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -260,6 +377,7 @@
       "remote": false,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "ECoG",
       "listedOn": "2026-11-20",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -282,6 +400,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Not stated",
+      "pay": null,
       "modality": "ECoG",
       "listedOn": "2026-11-20",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -304,6 +423,7 @@
       "remote": false,
       "fn": "Research & science",
       "level": "PhD",
+      "pay": null,
       "modality": "EEG",
       "listedOn": "2026-11-20",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -324,6 +444,7 @@
       "remote": false,
       "fn": "Research & science",
       "level": "Not stated",
+      "pay": null,
       "modality": "Not stated",
       "listedOn": "2026-11-19",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -331,10 +452,16 @@
       "closedOn": null,
       "foundAt": null,
       "applyUrl": "https://example.com/jobs/university-of-washington-research-assistant-neural-interfaces",
-      "description": {
-        "text": "The lab studies how motor signals can be read from a small implanted array. The assistant helps run sessions with study participants, keeps the equipment and data organised, and takes part in weekly lab meetings.\n\nThe role suits someone finishing a degree in engineering, neuroscience or a close field, who is careful with detail and glad to learn on the job.",
-        "drawn": true
-      },
+      "description": [
+        {
+          "kind": "paragraph",
+          "text": "The lab studies how motor signals can be read from a small implanted array. The assistant helps run sessions with study participants, keeps the equipment and data organised, and takes part in weekly lab meetings."
+        },
+        {
+          "kind": "paragraph",
+          "text": "The role suits someone finishing a degree in engineering, neuroscience or a close field, who is careful with detail and glad to learn on the job."
+        }
+      ],
       "drawn": true
     },
     {
@@ -349,6 +476,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Not stated",
+      "pay": null,
       "modality": "Intracortical",
       "listedOn": "2026-11-18",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -371,6 +499,7 @@
       "remote": false,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "Intracortical",
       "listedOn": "2026-11-16",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -393,6 +522,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Not stated",
+      "pay": null,
       "modality": "Intracortical",
       "listedOn": "2026-11-16",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -415,6 +545,7 @@
       "remote": false,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "ECoG",
       "listedOn": "2026-11-16",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -437,6 +568,7 @@
       "remote": false,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "ECoG",
       "listedOn": "2026-11-16",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -459,6 +591,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Senior",
+      "pay": null,
       "modality": "Endovascular",
       "listedOn": "2026-11-15",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -481,6 +614,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Senior",
+      "pay": null,
       "modality": "ECoG",
       "listedOn": "2026-11-13",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -503,6 +637,7 @@
       "remote": false,
       "fn": "Software, data & ML",
       "level": "Senior",
+      "pay": null,
       "modality": "ECoG",
       "listedOn": "2026-11-13",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -525,6 +660,7 @@
       "remote": false,
       "fn": "Research & science",
       "level": "Not stated",
+      "pay": null,
       "modality": "Ultrasound & molecular",
       "listedOn": "2026-11-13",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -532,11 +668,27 @@
       "closedOn": null,
       "foundAt": "ashbyhq.com",
       "applyUrl": "https://example.com/jobs/merge-labs-lab-operations-associate",
-      "description": {
-        "text": "## About the role\nThe lab keeps the building running so the scientists can run their experiments: ordering, safety checks and keeping shared equipment in order.\n\n## What we are looking for\n- Careful and organised, comfortable owning a checklist",
-        "drawn": true
-      },
-      "drawn": false
+      "description": [
+        {
+          "kind": "heading",
+          "text": "About the role"
+        },
+        {
+          "kind": "paragraph",
+          "text": "The lab keeps the building running so the scientists can run their experiments: ordering, safety checks and keeping shared equipment in order."
+        },
+        {
+          "kind": "heading",
+          "text": "What we are looking for"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Careful and organised, comfortable owning a checklist"
+          ]
+        }
+      ],
+      "drawn": true
     },
     {
       "id": "fx-025",
@@ -550,6 +702,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Lead",
+      "pay": null,
       "modality": "Endovascular",
       "listedOn": "2026-11-13",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -572,6 +725,7 @@
       "remote": false,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "Ultrasound & molecular",
       "listedOn": "2026-11-13",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -594,6 +748,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Not stated",
+      "pay": null,
       "modality": "Endovascular",
       "listedOn": "2026-11-11",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -616,6 +771,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Not stated",
+      "pay": null,
       "modality": "Endovascular",
       "listedOn": "2026-11-11",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -638,6 +794,7 @@
       "remote": false,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "ECoG",
       "listedOn": "2026-11-10",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -660,6 +817,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Lead",
+      "pay": null,
       "modality": "Endovascular",
       "listedOn": "2026-11-10",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -682,6 +840,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Lead",
+      "pay": null,
       "modality": "Endovascular",
       "listedOn": "2026-11-09",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -704,6 +863,7 @@
       "remote": false,
       "fn": "Software, data & ML",
       "level": "Senior",
+      "pay": null,
       "modality": "Not stated",
       "listedOn": "2026-11-09",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -726,6 +886,7 @@
       "remote": false,
       "fn": "Software, data & ML",
       "level": "Senior",
+      "pay": null,
       "modality": "Not stated",
       "listedOn": "2026-11-09",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -748,6 +909,7 @@
       "remote": false,
       "fn": "Software, data & ML",
       "level": "Senior",
+      "pay": null,
       "modality": "Not stated",
       "listedOn": "2026-11-09",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -770,6 +932,7 @@
       "remote": false,
       "fn": "Software, data & ML",
       "level": "Senior",
+      "pay": null,
       "modality": "Not stated",
       "listedOn": "2026-11-09",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -792,6 +955,7 @@
       "remote": false,
       "fn": "Software, data & ML",
       "level": "Senior",
+      "pay": null,
       "modality": "Not stated",
       "listedOn": "2026-11-09",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -814,6 +978,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Not stated",
+      "pay": null,
       "modality": "Ultrasound & molecular",
       "listedOn": "2026-11-09",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -836,6 +1001,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Not stated",
+      "pay": null,
       "modality": "Not stated",
       "listedOn": "2026-11-07",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -858,6 +1024,7 @@
       "remote": false,
       "fn": "Research & science",
       "level": "Not stated",
+      "pay": null,
       "modality": "Ultrasound & molecular",
       "listedOn": "2026-11-07",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -880,6 +1047,7 @@
       "remote": false,
       "fn": "Research & science",
       "level": "Not stated",
+      "pay": null,
       "modality": "Ultrasound & molecular",
       "listedOn": "2026-11-07",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -902,6 +1070,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Senior",
+      "pay": null,
       "modality": "Endovascular",
       "listedOn": "2026-11-06",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -924,6 +1093,7 @@
       "remote": false,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "Intracortical",
       "listedOn": "2026-11-06",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -947,6 +1117,7 @@
       "remote": false,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "Intracortical",
       "listedOn": "2026-11-06",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -969,6 +1140,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Not stated",
+      "pay": null,
       "modality": "Intracortical",
       "listedOn": "2026-11-05",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -991,6 +1163,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Not stated",
+      "pay": null,
       "modality": "Intracortical",
       "listedOn": "2026-11-05",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1013,6 +1186,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Not stated",
+      "pay": null,
       "modality": "Intracortical",
       "listedOn": "2026-11-05",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1035,6 +1209,7 @@
       "remote": false,
       "fn": "Software, data & ML",
       "level": "Not stated",
+      "pay": null,
       "modality": "ECoG",
       "listedOn": "2026-11-05",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1055,6 +1230,7 @@
       "remote": true,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "EEG",
       "listedOn": "2026-11-04",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1077,6 +1253,7 @@
       "remote": false,
       "fn": "Research & science",
       "level": "Not stated",
+      "pay": null,
       "modality": "Ultrasound & molecular",
       "listedOn": "2026-11-04",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1099,6 +1276,7 @@
       "remote": false,
       "fn": "Research & science",
       "level": "Not stated",
+      "pay": null,
       "modality": "Ultrasound & molecular",
       "listedOn": "2026-11-03",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1121,6 +1299,7 @@
       "remote": true,
       "fn": "Operations & business",
       "level": "Senior",
+      "pay": null,
       "modality": "Not stated",
       "listedOn": "2026-11-03",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1143,6 +1322,7 @@
       "remote": false,
       "fn": "Software, data & ML",
       "level": "Senior",
+      "pay": null,
       "modality": "Not stated",
       "listedOn": "2026-10-31",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1165,6 +1345,7 @@
       "remote": false,
       "fn": "Software, data & ML",
       "level": "Not stated",
+      "pay": null,
       "modality": "Not stated",
       "listedOn": "2026-10-31",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1187,6 +1368,7 @@
       "remote": false,
       "fn": "Hardware & engineering",
       "level": "Not stated",
+      "pay": null,
       "modality": "Intracortical",
       "listedOn": "2026-10-30",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1209,6 +1391,7 @@
       "remote": false,
       "fn": "Clinical, regulatory & quality",
       "level": "Lead",
+      "pay": null,
       "modality": "ECoG",
       "listedOn": "2026-10-29",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1229,6 +1412,7 @@
       "remote": true,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "EEG",
       "listedOn": "2026-10-29",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1249,6 +1433,7 @@
       "remote": true,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "EEG",
       "listedOn": "2026-10-29",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1269,6 +1454,7 @@
       "remote": true,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "EEG",
       "listedOn": "2026-10-29",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1289,6 +1475,7 @@
       "remote": true,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "EEG",
       "listedOn": "2026-10-29",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1309,6 +1496,7 @@
       "remote": true,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "EEG",
       "listedOn": "2026-10-29",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1329,6 +1517,7 @@
       "remote": true,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "EEG",
       "listedOn": "2026-10-29",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1349,6 +1538,7 @@
       "remote": true,
       "fn": "Operations & business",
       "level": "Not stated",
+      "pay": null,
       "modality": "EEG",
       "listedOn": "2026-10-29",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1369,6 +1559,7 @@
       "remote": true,
       "fn": "Clinical, regulatory & quality",
       "level": "Not stated",
+      "pay": null,
       "modality": "EEG",
       "listedOn": "2026-10-29",
       "confirmedOpenAt": "2026-11-28T06:02:00Z",
@@ -1391,6 +1582,7 @@
       "remote": false,
       "fn": "Research & science",
       "level": "Not stated",
+      "pay": null,
       "modality": "EEG",
       "listedOn": "2026-11-10",
       "confirmedOpenAt": "2026-11-24T06:02:00Z",

@@ -12,15 +12,37 @@ import {
   textOrNullField,
   type Fields,
 } from "./door.ts";
-import { type ListedRole, type Role, type RoleDescription } from "./role.ts";
+import { type Organisation, type RoleDocument, type TextBasis } from "./organisation.ts";
+import { type Block, type ListedRole, type Role } from "./role.ts";
 
-function parseDescription(fields: Fields, where: string): RoleDescription | null {
+export const MAX_BLOCKS = 400;
+
+function parseBlock(raw: unknown, where: string): Block {
+  const fields = asFields(raw, where);
+  const kind = textField(fields, "kind", where);
+  if (kind === "heading" || kind === "paragraph") {
+    return { kind, text: textField(fields, "text", where) };
+  }
+  if (kind === "list") {
+    const items = textListField(fields, "items", where);
+    if (items.length === 0) {
+      throw new DoorError(`${where}.items`, "a list needs at least one item");
+    }
+    return { kind, items };
+  }
+  throw new DoorError(`${where}.kind`, 'expected "heading", "paragraph" or "list"');
+}
+
+function parseDescription(fields: Fields, where: string): readonly Block[] {
   const value = fields["description"];
   if (value === null || value === undefined) {
-    return null;
+    return [];
   }
-  const description = asFields(value, `${where}.description`);
-  return { text: textField(description, "text", `${where}.description`), drawn: flagField(description, "drawn", `${where}.description`) };
+  const blocks = asList(value, `${where}.description`);
+  if (blocks.length > MAX_BLOCKS) {
+    throw new DoorError(`${where}.description`, `${blocks.length} blocks; at most ${MAX_BLOCKS}`);
+  }
+  return blocks.map((block, index) => parseBlock(block, `${where}.description[${index}]`));
 }
 
 function parseApplyUrl(fields: Fields, where: string): string {
@@ -64,8 +86,26 @@ export function parseRole(raw: unknown, where: string): Role {
   };
 }
 
-export function parseRoleFile(raw: unknown): readonly Role[] {
+function parseTextBasis(fields: Fields, where: string): TextBasis {
+  const value = textField(fields, "textBasis", where);
+  if (value === "none" || value === "public" || value === "consent") {
+    return value;
+  }
+  throw new DoorError(`${where}.textBasis`, 'expected "none", "public" or "consent"');
+}
+
+function parseOrganisation(raw: unknown, where: string): Organisation {
+  const fields = asFields(raw, where);
+  const id = textField(fields, "id", where);
+  if (!isSlug(id)) {
+    throw new DoorError(`${where}.id`, "expected lower-case words joined by hyphens");
+  }
+  return { id, name: textField(fields, "name", where), textBasis: parseTextBasis(fields, where) };
+}
+
+export function parseRoleDocument(raw: unknown): RoleDocument {
   const file = asFields(raw, "roles file");
+  const organisations = asList(file["organisations"], "roles file.organisations").map((item, index) => parseOrganisation(item, `organisations[${index}]`));
   const roles = asList(file["roles"], "roles file.roles").map((item, index) => parseRole(item, `roles[${index}]`));
   const seenIds = new Set<string>();
   const seenSlugs = new Set<string>();
@@ -78,8 +118,19 @@ export function parseRoleFile(raw: unknown): readonly Role[] {
     }
     seenIds.add(role.id);
     seenSlugs.add(role.slug);
+    const organisation = organisations.find((candidate) => candidate.name === role.employer);
+    if (organisation === undefined) {
+      throw new DoorError(`role ${role.id}`, `employer "${role.employer}" is not in organisations, so its text basis is unknown`);
+    }
+    if (organisation.textBasis === "none" && role.description.length > 0) {
+      throw new DoorError(`role ${role.id}`, `organisation "${organisation.id}" has text basis none, so its roles may not carry a description`);
+    }
   }
-  return roles;
+  return { about: textField(file, "about", "roles file"), organisations, roles };
+}
+
+export function parseRoleFile(raw: unknown): readonly Role[] {
+  return parseRoleDocument(raw).roles;
 }
 
 export function parseListedRoles(raw: unknown): readonly ListedRole[] {

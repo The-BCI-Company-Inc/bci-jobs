@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { addressOfPage, hostViolations, htmlViolations, imageViolations, pngDimensions, sitemapViolations, sizeViolations, storageViolations } from "../workshop/dist-rules.ts";
+import { addressOfPage, hostViolations, htmlViolations, imageViolations, pngDimensions, rolePageViolations, sitemapViolations, sizeViolations, storageViolations } from "../workshop/dist-rules.ts";
 
 const goodPage = (extra = "", heading = "<h1>Jobs</h1>"): string =>
   `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Jobs | BCI.JOBS</title><meta name="description" content="Every open role."><link rel="canonical" href="https://bci.jobs/"><meta property="og:image" content="https://bci.jobs/og/index.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">${extra}</head><body>${heading}</body></html>`;
@@ -48,8 +48,10 @@ describe("every page says what it is", () => {
     expect(htmlViolations("role/neuralink-test-engineer/index.html", page)).toEqual([]);
   });
 
-  test("job markup on a page that shows no description is refused", () => {
-    expect(htmlViolations("index.html", goodPage('<script type="application/ld+json">{"@type": "JobPosting"}</script>'))[0]?.message).toContain("JobPosting");
+  test("job markup is refused, even on a page that shows the full description", () => {
+    const markup = '<script type="application/ld+json">{"@type": "JobPosting"}</script>';
+    expect(htmlViolations("index.html", goodPage(markup))[0]?.message).toContain("consent");
+    expect(htmlViolations("index.html", goodPage(markup, '<h1>Role</h1><div class="desc"><p>Full text.</p></div>'))[0]?.message).toContain("JobPosting");
   });
 
   test("a second Apply button is refused", () => {
@@ -138,6 +140,16 @@ describe("the list page stays small", () => {
 
   test("a first view over its budget is refused", () => {
     expect(sizeViolations({ ...fine, rolesGzip: 90 }, budget)[0]?.message).toContain("first view");
+  });
+});
+
+describe("a role page stays small", () => {
+  test("pages at or under the budget pass, one byte over is refused with the fix and its address", () => {
+    expect(rolePageViolations([{ page: "role/a/index.html", gzip: 5120 }], 5120)).toEqual([]);
+    const found = rolePageViolations([{ page: "role/a/index.html", gzip: 100 }, { page: "role/b/index.html", gzip: 5121 }], 5120);
+    expect(found).toHaveLength(1);
+    expect(found[0]?.file).toBe("role/b/index.html");
+    expect(found[0]?.message).toContain("html-door");
   });
 });
 
