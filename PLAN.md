@@ -36,34 +36,6 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Problem: green checks say the parts work, not that the whole is something a person would live in.
   - Done when: `node workshop/check-pictures.ts`
   - Scope: `docs/pictures/`
-- [ ] 8. The weekly email and Subscribe, on Cloudflare
-  - Problem: Subscribe returns success locally and sends nothing; sending is an act in the owner's name.
-  - Waiting on: the owner (Cloudflare account and Workers Paid, a sending address on bci.jobs).
-  - What it needs: Cloudflare Email Sending from a Worker (public beta since 2026-04-16; 3,000 a month included on Workers Paid, then $0.35 per 1,000); subscribers in D1; double opt-in as a signed link whose page has a confirm button (a mail scanner opening the link must not confirm); one-click unsubscribe (`List-Unsubscribe` and `List-Unsubscribe-Post` headers plus a page); no address stored before it is confirmed; a rate limit; the weekly digest built from the dataset by program; the "Open the link in the email" door removed from every page when `subscribeMode` becomes `live`. Source: `bci-web/study/research-ship.md` section 4 and `bci-web/study/system/decision-cloudflare.md`.
-  - Done when: `pnpm exec vitest run tests/adapters/subscribe.test.ts`
-  - Scope: `src/adapters/subscribe.ts`, `worker/`
-- [ ] 10. Agent surface: markdown and JSON per role and for the list
-  - Problem: agents should read the board without scraping it.
-  - Waiting on: the data system's choice of surface (`/.well-known/search`, markdown negotiation, per-role JSON).
-  - Today: all open roles as one file, `/roles.json`.
-  - Done when: `pnpm exec vitest run tests/agent-surface.test.ts`
-  - Scope: `src/pages/`
-- [ ] 11. Swap the fixtures for D1 and R2, behind the same door
-  - Problem: the fixtures are 60 read rows plus drawn ones; real roles, real apply addresses and real confirmation times come from the collector, which writes them to D1; the site reads the published snapshot from R2.
-  - Waiting on: the data model and pipeline from `bci-web/study/system/` (the local tables in `worker/migrations/` are a minimal start, not the model).
-  - Done when: `pnpm exec vitest run tests/data-source.test.ts`
-  - Scope: `src/data/source.ts`, `src/core/role.ts`, `src/core/parse.ts`, `fixtures/`, `worker/`
-- [ ] 12. Deploy to Cloudflare and attach the domain
-  - Problem: the domain serves nothing today.
-  - Waiting on: the owner (Cloudflare account and Workers Paid; adding bci.jobs to Cloudflare and changing its nameservers at Vercel, where it is registered). `wrangler.jsonc` and the build are ready; production runs `pnpm check` then `pnpm build:production`, which refuses drawn roles.
-  - Done when: `node workshop/check-live.ts`
-  - Scope: `wrangler.jsonc`, DNS
-- [ ] 13. Observability without analytics, on Cloudflare
-  - Problem: owners must hear of a failed source, send or deploy before a visitor does, with no cookie and no collector on the page.
-  - Waiting on: the owner (Cloudflare account, the address alerts go to); the data system's health record.
-  - What it needs: the status page, and a second Cron Trigger that checks the first run's timestamp and emails the owner; no outside account.
-  - Done when: `node workshop/check-observability.ts`
-  - Scope: `src/pages/status.astro`, `worker/`
 - [x] 14. Role page: layout B (strip and side labels) built; real header facts and live check pending
   - Problem: the role page's layout was chosen on board 11 (B, strip and side labels); what its cells hold for a real posting waits on the data system.
   - Decided and built: top bar with only the back link; centred title block (employer in small capitals, role 28 px semibold, place 15 px grey); a strip of Level, Pay and Function with hairlines (a cell whose fact is unknown is left out and the rest share the width; pay only when the posting states one); one Apply centred 24 px under the strip (44 px high, 48 px full width on a phone); 40 px below it the description as rows with the heading in a 150 px side column when the text has headings (760 px column; on a phone headings sit above their text), one plain 680 px block when it has none, nothing when there is no description; "More roles like this" cards; no footnote and no listed or confirmed line; a drawn description carries `drawn: true` and the production build refuses any role with it.
@@ -81,3 +53,49 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Waiting on: nothing for the skeleton; the real sources wait on the data system (step 11).
   - Done when: `pnpm exec vitest run tests/worker`
   - Scope: `worker/`, `wrangler.jsonc`, `workshop/local-database.ts`
+- [ ] 17. A. Organisation table and tags: who is read, and what a role is tagged
+  - Problem: coverage and precision are decided by which organisations are read; real roles are shown, so the list must be neurotech only, admitted by organisation, with tags from titles by conservative rules and unknown left out, never guessed.
+  - What it holds: `data/organisations.json`, seeded from `bci-web/study/system/data/orgs-companies.csv` with only organisations whose public list endpoint a program can read and whose robots.txt allows it (Greenhouse, Lever, Personio, BambooHR, Workable, Teamtailor, Breezy, SmartRecruiters where allowed); parent-organisation boards excluded; Ashby and Recruitee absent because their robots.txt answers 401 or 403 (counted as disallow); unread organisations simply absent. Tag rules for function, level, modality (only when the title states it), place and country, in `src/core/tags.ts`.
+  - Done when: `pnpm exec vitest run tests/core/organisations.test.ts tests/core/tags.test.ts`
+  - Scope: `data/organisations.json`, `src/core/organisation.ts`, `src/core/tags.ts`
+- [ ] 18. B. Conduct, adapters and the door for employer text
+  - Problem: each vendor gives different fields; every request must be polite and safe, and employer text is untrusted.
+  - What it holds: one request per 2 s per host, robots.txt honoured (401 or 403 on it counts as disallow), a stop on 403 or 429, the User-Agent "bci.jobs open job index, https://bci.jobs", conditional requests; one adapter per vendor parsing the vendor's list into the Role record through the existing door (`toBlocks` for text); the planted text cases already in `tests/core/html-door.test.ts`.
+  - Done when: `pnpm exec vitest run tests/collector/conduct.test.ts tests/collector/adapters.test.ts`
+  - Scope: `worker/conduct.ts`, `worker/adapters/`
+- [ ] 19. B2. The feeds, tried from a Cloudflare Worker
+  - Problem: vendors may treat Cloudflare's addresses differently from this laptop's; the public feeds must answer a Worker before anything is built on them.
+  - Waiting on: the owner's session logging wrangler in on this machine (a probe Worker, no data, removed afterwards).
+  - Done when: `node workshop/check-feeds-from-worker.ts`
+  - Scope: `workshop/probe/`, `docs/cloudflare.md`
+- [ ] 20. C. Lifecycle events, the gate and the snapshot, written to D1 and R2
+  - Problem: a role's life (first seen, changed by hash of what is shown, missing counted, closed on two misses, reopened) is the one truth every view reads; a bad run must never publish a drop of more than 20%.
+  - What it holds: the lifecycle in `worker/lifecycle.ts` over the D1 tables; a gate that holds a closing of more than 20% of one source and keeps the last good snapshot in R2; planted failures: an empty feed, a half feed, a feed naming another company, an outage, a mass closing, a flicker.
+  - Done when: `pnpm exec vitest run tests/collector/lifecycle.test.ts tests/collector/gate.test.ts`
+  - Scope: `worker/lifecycle.ts`, `worker/gate.ts`, `worker/snapshot.ts`, `worker/migrations/`
+- [ ] 21. D. The Worker collects, and the site is served from the snapshot
+  - Problem: the 5-minute Cron Trigger must run the collector and move what visitors see; roles.json, role pages with full text, a 410 for a closed role, a sitemap with true lastmod, and an IndexNow ping on change.
+  - Done when: `pnpm exec vitest run tests/collector/serve.test.ts`
+  - Scope: `worker/`, `src/pages/`, `docs/cloudflare.md`
+- [ ] 22. E. The weekly email on Cloudflare Email Sending
+  - Problem: subscribe with a double opt-in link whose page has a confirm button, one-click unsubscribe, a rate limit, nothing stored before confirmation, a weekly digest built from the dataset by program; sender weekly@bci.jobs. The first send to real subscribers is an act in the owner's name: proved to test addresses only.
+  - Waiting on: the sending domain onboarded on Cloudflare (owner).
+  - Done when: `pnpm exec vitest run tests/collector/subscribe.test.ts tests/collector/digest.test.ts`
+  - Scope: `src/adapters/subscribe.ts`, `worker/subscribe.ts`, `worker/digest.ts`
+- [ ] 23. F. Agent surface and the dataset files
+  - Problem: agents should read the board without scraping it: /roles.json, a JSON and a markdown twin per role, /llms.txt, and the events and roles dataset (CC BY 4.0) rebuilt nightly into R2 and served from the site.
+  - Done when: `pnpm exec vitest run tests/collector/surface.test.ts`
+  - Scope: `worker/surface.ts`, `src/pages/`
+- [ ] 24. G. Observability without analytics
+  - Problem: owners must hear of a stale collector or a held mass closing before a visitor does, with no outside account.
+  - Done when: `pnpm exec vitest run tests/collector/watchdog.test.ts`
+  - Scope: `src/pages/status.astro`, `worker/watchdog.ts`
+- [ ] 25. H. Deploy, rollback, and the live check
+  - Problem: the domain serves nothing today.
+  - Waiting on: the owner's session (Cloudflare account ready, bci.jobs active as a zone, Workers Paid).
+  - Done when: `node workshop/check-live.ts`
+  - Scope: `wrangler.jsonc`, `workshop/deploy.ts`, `workshop/check-live.ts`
+- [ ] 26. I. Walked live as a visitor, desktop and phone
+  - Problem: green checks say the parts work, not that the whole is something a person would live in.
+  - Done when: `node workshop/check-pictures.ts`
+  - Scope: `docs/pictures/`
