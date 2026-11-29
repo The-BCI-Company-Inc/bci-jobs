@@ -3,6 +3,7 @@ import labsFile from "../../data/labs.json";
 import organisationsFile from "../../data/organisations.json";
 import jobBank from "../../fixtures/academic/jobbank-feed.json";
 import ucsf from "../../fixtures/academic/uc-recruit-ucsf.json";
+import { asFields, textField } from "../../src/core/door.ts";
 import { parseCatalogue, type CatalogueEntry } from "../../src/core/catalogue.ts";
 import { parseRoleDocument } from "../../src/core/parse.ts";
 import { parseLabs } from "../../src/core/registry.ts";
@@ -164,6 +165,7 @@ describe("a day of the collector over the two feeds", () => {
     const campuses = await readOrganisationRoles(db, campus.id);
     expect(campuses.map((entry) => entry.role.title)).toEqual(["Chang Lab - Postdoctoral Scholar"]);
     expect(campuses[0]?.role).toMatchObject({ employer: "University of California, San Francisco", kind: "academic", position: "Postdoc", applyUrl: `${home}/JPF09999` });
+    expect(textField(asFields(await db.prepare("SELECT etag FROM sources WHERE organisation_id = 'rules'").first(), "rules"), "etag", "rules")).toHaveLength(16);
   }, 60000);
 
   test("the published document has an organisation for every institution, so it reads back", async () => {

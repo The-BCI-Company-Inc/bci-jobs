@@ -50,6 +50,8 @@ const MODALITIES: readonly Rule[] = [
   { label: "Endovascular", pattern: /\bendovascular\b/i },
 ];
 
+export const TAG_RULES_TEXT: string = [...STRONG_FUNCTIONS, ...LEVELS, ...MODALITIES].map((rule) => `${rule.label}${rule.pattern.source}`).join("\n") + FIELD_SALES.source + WEAK_OPERATIONS.source;
+
 function functionOf(title: string): string {
   if (FIELD_SALES.test(title)) {
     return "Operations & business";

@@ -107,7 +107,7 @@ Each step: the problem, what makes it done (commands in backticks), and the path
   - Problem: visits should be counted without a cookie, an address stored, or a script of ours. Cloudflare injects its beacon into HTML when it may: no response of ours may say `Cache-Control: no-transform`, any content policy must allow `static.cloudflareinsights.com` and `cloudflareinsights.com`, and the page budget must still pass with the beacon added. If it is still not injected 15 minutes after enabling, the site token is fetched and the snippet added to the layout with the token as a public build variable.
   - Done when: `pnpm exec vitest run tests/collector/analytics.test.ts` `node workshop/check-live.ts`
   - Scope: `worker/serve.ts`, `src/site/Layout.astro`, `workshop/check-live.ts`
-- [x] 29. K2. Our own anonymous daily counters, shown on /status
+- [ ] 29. K2. Our own anonymous daily counters, shown on /status
   - Problem: Web Analytics cannot count what is not a page (data files, role json and markdown, llms.txt, sitemap, agents). Per day, per kind of path, per country and per class of client (browser, a known crawler by name, agent-like, other) the Worker adds one to a D1 counter: no address and no user-agent string is stored, only the class. Static files the Worker never sees are not counted by us; Web Analytics counts the pages.
   - Done when: `pnpm exec vitest run tests/collector/analytics.test.ts`
   - Scope: `worker/analytics.ts`, `worker/migrations/`, `worker/status.ts`
@@ -188,10 +188,10 @@ The academic side. Ported on 2026-11-28 from the study at `bci-web/study/academi
   - Scope: `docs/pictures/academic/`, `workshop/check-walked-live.ts`
 - [x] 48. AC17. Scheduled web search finds what no feed carries
   - Problem: web search found 67 of the 83 gold openings with 89% of its hits real, all announced only on a lab page, an HR page or a social post. A hit is a lead: the page is read through the same conduct rules and admitted by the same rule, never listed on its snippet. Needs `EXA_API_KEY`.
-  - Done: `EXA_API_KEY` is a production Worker secret; the first live run (2026-11-28 22:55 UTC) asked 3 queries a run, found about 126 pages, listed 5 as academic roles and rejected 47 on the admission rule; a hard limit of 2,000 searches a month is counted from the events.
+  - Waiting on: the key as a Worker secret (`pnpm exec wrangler secret put EXA_API_KEY --env production`); the code is live and records `search.not-configured` until then.
   - Done when: `pnpm exec vitest run tests/academic/search.test.ts`
   - Scope: `worker/search.ts`, `src/core/search.ts`, `worker/leads.ts`, `data/search-queries.json`, `fixtures/academic/`
-- [ ] 49. AC19. The funding signal is recorded for a year, so the question can be answered
+- [x] 49. AC19. The funding signal is recorded for a year, so the question can be answered
   - Problem: hiring is expected to follow funding and papers; the study could pair 4 US openings with a funded PI and found no defensible lead. New award starts and posting dates per lab are kept as events; after a year the program prints the share of labs with a new award that post within 180 days against labs without one.
   - Waiting on: the first weekly registry run (Wednesday 2026-12-02 05:00 UTC) to be seen recording `award.started`, and a year of them.
   - Done when: `pnpm exec vitest run tests/academic/funding-signal.test.ts`

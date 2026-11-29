@@ -13,7 +13,10 @@ import { endLeadRoles, runLeads } from "./leads.ts";
 import { type ObjectStore } from "./object-store.ts";
 import { readOrganisation, type SourceReport } from "./read-source.ts";
 import { publishSnapshot, type PublishResult } from "./snapshot.ts";
-import { isDue, readSources } from "./sources.ts";
+import { POSITION_RULES_TEXT } from "../src/core/academic.ts";
+import { TAG_RULES_TEXT } from "../src/core/tags.ts";
+import { sha256Hex } from "./shadow.ts";
+import { forgetMarkersWhenRulesChange, isDue, readSources } from "./sources.ts";
 import { recordEvents } from "./store.ts";
 
 export const LOCK_NAME = "collector-lock";
@@ -71,6 +74,7 @@ export async function collect(ctx: CollectContext, now: string): Promise<Collect
     return { at: now, skipped: true, reports: [], published: null };
   }
   try {
+    await forgetMarkersWhenRulesChange(ctx.db, (await sha256Hex(`${TAG_RULES_TEXT}\n${POSITION_RULES_TEXT}`)).slice(0, 16));
     const sources = await readSources(ctx.db);
     const due = ctx.catalogue.filter((organisation) => isDue(sources.get(organisation.id), now, organisation.cadence));
     await recordEvent(ctx.db, { at: now, kind: "collector.tick", roleId: null, detail: { sources: due.length } });

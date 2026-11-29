@@ -48,3 +48,16 @@ export function isDue(state: SourceState | undefined, now: string, cadence: Cade
   const interval = cadence === "daily" ? DAILY_INTERVAL_MILLISECONDS : READ_INTERVAL_MILLISECONDS;
   return state?.checkedAt === null || state === undefined || Date.parse(now) - Date.parse(state.checkedAt) >= interval;
 }
+
+export async function forgetMarkersWhenRulesChange(db: Database, signature: string): Promise<boolean> {
+  const row = await db.prepare("SELECT etag FROM sources WHERE organisation_id = 'rules'").first();
+  const known = typeof row === "object" && row !== null && "etag" in row && typeof row.etag === "string" ? row.etag : null;
+  if (known === signature) {
+    return false;
+  }
+  await db.batch([
+    db.prepare("UPDATE sources SET etag = NULL WHERE organisation_id != 'rules'"),
+    db.prepare("INSERT INTO sources (organisation_id, etag, checked_at, last_ok_at, status, open_count) VALUES ('rules', ?, NULL, NULL, 'rules', 0) ON CONFLICT(organisation_id) DO UPDATE SET etag = excluded.etag").bind(signature),
+  ]);
+  return true;
+}

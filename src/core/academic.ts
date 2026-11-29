@@ -10,6 +10,8 @@ const POSITION_RULES: readonly (readonly [Position, RegExp])[] = [
   ["Staff", /\b(specialist|professional researcher|project scientist|research scientist|research (?:assistant|associate|coordinator|technician)|lab(?:oratory)? (?:manager|technician|coordinator)|technician|coordinator|research specialist|clinical research|project manager|administrator)\b/i],
 ];
 
+export const POSITION_RULES_TEXT: string = POSITION_RULES.map(([position, pattern]) => `${position}${pattern.source}`).join("\n");
+
 export function positionOf(title: string): Position | null {
   for (const [position, pattern] of POSITION_RULES) {
     if (pattern.test(title)) {

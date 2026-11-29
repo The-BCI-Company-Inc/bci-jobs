@@ -12,7 +12,7 @@ import { type Database } from "../../worker/database.ts";
 import { listEvents } from "../../worker/events.ts";
 import { LEADS_ORGANISATION } from "../../worker/leads.ts";
 import { QUERIES_PER_RUN, SEARCHES_PER_MONTH, SEARCH, runSearch } from "../../worker/search.ts";
-import { readOrganisationRoles, recordEvents } from "../../worker/store.ts";
+import { readOrganisationRoles } from "../../worker/store.ts";
 import { openLocalDatabase, type LocalDatabase } from "../../workshop/local-database.ts";
 
 const labs = parseLabs(labsFile);
@@ -175,8 +175,10 @@ describe("a week of the scheduled search", () => {
   }, 60000);
 
   test("past the month's limit nothing is asked and the day is told once; the next month asks again", async () => {
-    const spent = Array.from({ length: SEARCHES_PER_MONTH - 1 }, () => ({ at: "2027-03-01T05:00:00Z", kind: "search.asked", roleId: null, detail: { query: 0, hits: 0, new: 0 } }));
-    await recordEvents(db, spent);
+    await db
+      .prepare("WITH RECURSIVE spent(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM spent WHERE n < ?) INSERT INTO events (at, kind, role_id, detail) SELECT '2027-03-01T05:00:00Z', 'search.asked', NULL, '{}' FROM spent")
+      .bind(SEARCHES_PER_MONTH - 1)
+      .run();
     const internet = new Internet();
     expect(await runSearch({ db, client: internet.client(), labs, apiKey: "test-key", now: "2027-03-02T06:00:00Z" })).toMatchObject({ asked: 1 });
     expect(await runSearch({ db, client: internet.client(), labs, apiKey: "test-key", now: "2027-03-02T06:05:00Z" })).toMatchObject({ asked: 0 });
