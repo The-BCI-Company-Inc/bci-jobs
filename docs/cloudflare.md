@@ -51,6 +51,8 @@ The first hook builds failed, and cost 2 min 34 s and 3 min 13 s each: the produ
 
 If a build fails (any static check, the snapshot fetch, the built-site check, or the deploy), nothing is deployed and the last good deploy keeps serving. The pointer has moved, so the next request cannot be made for that snapshot (it is marked requested); the stale-collector alert (step G) fires when a published snapshot has not become live within 60 minutes, which is how a failing build is noticed. Fixing the cause and pushing a commit starts a build from the git connection.
 
+A build that fails in about 6 seconds with "build token that belongs to a user who has left your organization" never reached our code: the Builds API token is tied to the person who created it, and it dies when that person leaves the organisation or revokes it. It happened on 2026-12-22 (every hook build had failed since 2026-11-28, so the live site served the 28 November list for 24 days; the `not-live` alert mailed every few hours and its link, the status page, did not say why). To fix it: Workers & Pages, `bci-jobs`, Settings, Builds, API token, Create new token, Save, then Retry build on the latest failed build under Deployments. Create the token as the owner who will stay, and check Builds, API token after anyone leaves the organisation.
+
 Dashboard click-path (the owner does these once; an agent never does):
 
 1. Workers & Pages, the Worker `bci-jobs`, Settings, Builds, Connect. Choose GitHub, install Cloudflare's GitHub app on the organisation (a permission grant for the owner to give), select the repository `The-BCI-Company-Inc/bci-jobs`, production branch `main`.
